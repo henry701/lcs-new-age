@@ -115,7 +115,7 @@
   "Marxist": "Marxista",
   "Miscellaneous Loot": "Outros Espólios",
   "Newport, RI": "Newport, Rhode Island",
-  "News from our {gender} in the White House: Under intense pressure from the President, {position:color} {lastName:color} has agreed to adopt {alignment:color} policies. (male)": "Notícias do nosso {gender} na Casa Branca: Sob intensa pressão do Presidente, {position} {lastName} concordou em adotar {alignment} políticas.",
+  "News from our {gender} in the White House: Under intense pressure from the President, {position:color} {lastName:color} has agreed to adopt {alignment:color} policies. (male)": "Notícias do nosso {gender} na Casa Branca: Sob intensa pressão do Presidente, {position} {lastName} concordou em adotar políticas {alignment}.",
   "No Prior Authorization": "Nenhuma Autorização prévia",
   "North Charleston, SC": "North Charleston, Carolina do Sul",
   "Nurse (nonbinary)": "Enfermeire",

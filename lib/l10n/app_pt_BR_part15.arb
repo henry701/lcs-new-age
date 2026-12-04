@@ -209,6 +209,7 @@
   "{last}, {suffix}": "{last}, {suffix}",
   "{letter} - ": "{letter} - ",
   "{name} cannot manage any subordinates, but still has {meetingCount} {meetingLabel} scheduled.": "{name} não pode gerenciar subordinados, mas ainda tem {meetingCount} {meetingLabel} na agenda.",
+  "{name} caused a scare by breaking into a CIA network.": "{name} invadiu uma rede da CIA, causando alarme.",
   "{name} collapses lifelessly.": "{name} colapsa sem vida.",
   "{name} is burned! (nonbinary)": "{name} é queimade!",
   "{name} is due to be executed in {months} months.": "A execução de {name} está marcada para daqui a {months} meses.",

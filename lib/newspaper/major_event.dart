@@ -540,21 +540,35 @@ MajorEventContent generateMajorEventContent(
         );
       case View.freeSpeech:
         String protagonist = firstName();
-        final adjective = LcsI18n.tr(
-          [
-            "Mysterious", "Magical", "Golden", "Invisible", //
-            "Wondrous", "Amazing", "Secret",
-          ].random,
-        );
-        final noun = LcsI18n.tr(
-          [
-            "School", "Castle", "Forest", "Wizard", //
-            "Thing", "Object", "Friend",
-          ].random,
-        );
-        String bookTitle = LcsI18n.processString(
-          "{protagonist} and the {adjective} {noun}",
-          {"protagonist": protagonist, "adjective": adjective, "noun": noun},
+        final (adjectiveKey, feminineAdjectiveKey) = [
+          ("Mysterious", "Mysterious (feminine book title)"),
+          ("Magical", "Magical (feminine book title)"),
+          ("Golden", "Golden (feminine book title)"),
+          ("Invisible", "Invisible (feminine book title)"),
+          ("Wondrous", "Wondrous (feminine book title)"),
+          ("Amazing", "Amazing (feminine book title)"),
+          ("Secret", "Secret (feminine book title)"),
+        ].random;
+        final (nounKey, feminine) = [
+          ("School", true),
+          ("Castle", false),
+          ("Forest", true),
+          ("Wizard", false),
+          ("Thing", true),
+          ("Object", false),
+          ("Friend", false),
+        ].random;
+        final bookTitle = LcsI18n.processString(
+          feminine
+              ? "{protagonist} and the {adjective} {noun} (feminine book title)"
+              : "{protagonist} and the {adjective} {noun}",
+          {
+            "protagonist": protagonist,
+            "adjective": LcsI18n.tr(
+              feminine ? feminineAdjectiveKey : adjectiveKey,
+            ),
+            "noun": LcsI18n.tr(nounKey),
+          },
         );
         FullName author = generateFullName();
         String authorName =

@@ -682,17 +682,21 @@ class LcsI18n {
 /// The marker check avoids touching legitimate Portuguese text such as
 /// "PÂNICO"; decoding is attempted only for byte-shaped mojibake sequences.
 String repairLegacyMojibake(String value) {
-  final hasUtf8MojibakeMarker = RegExp(
+  final utf8MojibakeMarker = RegExp(
     r'(?:Ã[\u0080-\u00BF]|Â[\u0080-\u00BF]|â[\u0080-\u00BF]{2})',
-  ).hasMatch(value);
-  if (!hasUtf8MojibakeMarker) return value;
-
-  try {
-    final repaired = utf8.decode(latin1.encode(value));
-    return repaired == value ? value : repaired;
-  } on FormatException {
-    return value;
-  } on ArgumentError {
-    return value;
+  );
+  var repaired = value;
+  for (var pass = 0; pass < 2; pass++) {
+    if (!utf8MojibakeMarker.hasMatch(repaired)) break;
+    try {
+      final decoded = utf8.decode(latin1.encode(repaired));
+      if (decoded == repaired) break;
+      repaired = decoded;
+    } on FormatException {
+      break;
+    } on ArgumentError {
+      break;
+    }
   }
+  return repaired;
 }

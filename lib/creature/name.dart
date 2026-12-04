@@ -9,8 +9,13 @@ part 'name.g.dart';
 @JsonSerializable()
 class FullName {
   FullName(this.first, this.middle, this.last, this.gender);
-  factory FullName.fromJson(Map<String, dynamic> json) =>
-      _$FullNameFromJson(json);
+  factory FullName.fromJson(Map<String, dynamic> json) {
+    final name = _$FullNameFromJson(json);
+    name.first = repairLegacyMojibake(name.first);
+    name.middle = repairLegacyMojibake(name.middle);
+    name.last = repairLegacyMojibake(name.last);
+    return name;
+  }
   Map<String, dynamic> toJson() => _$FullNameToJson(this);
   String first;
   String middle;

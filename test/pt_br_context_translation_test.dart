@@ -2099,7 +2099,7 @@ void main() {
     );
     expect(
       catalog['tampering with lab animals'],
-      'maus-tratos a animais de laboratório',
+      'manipulação indevida de animais de laboratório',
     );
     expect(catalog['an end.&r'], 'de vez.&r');
     expect(catalog['One vehicle crashed.  '], 'Um veículo bateu.  ');

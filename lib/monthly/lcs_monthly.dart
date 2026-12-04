@@ -447,15 +447,6 @@ Future<void> printNews(LootType li, Iterable<Creature> publishers) async {
         {"name": leadersName, "article": article},
       );
       story += LcsI18n.tr(
-        "The information is taken up by watchdog groups but never really catches on.",
-      );
-      return basePotency ~/ 4;
-    } else if (power < 15) {
-      story += LcsI18n.processString(
-        "{name}'s {article} about this gets more views than usual. ",
-        {"name": leadersName, "article": article},
-      );
-      story += LcsI18n.tr(
         "A prominent journalist investigates further, but can't prove it's true.",
       );
       return basePotency ~/ 3;

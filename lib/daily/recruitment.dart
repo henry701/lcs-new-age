@@ -317,15 +317,18 @@ Future<bool> completeRecruitMeeting(RecruitmentSession r, Creature p) async {
       if (c == Key.a) {
         difficulty -= 5;
 
-        mvaddstr(
-          y++,
+        addparagraph(
+          y,
           0,
           "{recruiter} shares {topic}.",
+          y2: 19,
+          x2: console.width - 1,
           params: {
             "recruiter": p.name,
             "topic": LcsI18n.tr(_issueEventStrings.random),
           },
         );
+        y = console.y;
 
         await getKey();
       } else {

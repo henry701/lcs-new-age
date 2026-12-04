@@ -17,126 +17,162 @@ import 'package:lcs_new_age/utils/colors.dart';
 import 'package:lcs_new_age/utils/lcsrandom.dart';
 
 Future<bool> doYouComeHereOften(Creature a, Creature tk) async {
-  int y = 12;
   clearSceneAreas();
-  mvaddstrc(9, 1, white, "{name} says, ", params: {"name": a.name});
-  move(10, 1);
+  setColor(white);
+  addparagraph(9, 1, "{name} says, ", params: {"name": a.name});
   setColor(lightGreen);
   int line;
   if (noProfanity) {
     line = lcsRandom(3);
     switch (line) {
       case 0:
-        addstr("\"[What church do you go to?]\"");
+        addparagraph(console.y, 1, "\"[What church do you go to?]\"");
       case 1:
-        addstr("\"[Will you marry me?]\"");
+        addparagraph(console.y, 1, "\"[Will you marry me?]\"");
       case 2:
-        addstr("\"[Do you believe in abstinence education?]\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"[Do you believe in abstinence education?]\"",
+        );
     }
   } else {
     line = lcsRandom(47);
     switch (line) {
       case 0:
-        addstr("\"Hey baby, you're kinda ugly.  I like that.\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"Hey baby, you're kinda ugly.  I like that.\"",
+        );
       case 1:
-        addstr("\"I lost my phone number.  Could I have yours?\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"I lost my phone number.  Could I have yours?\"",
+        );
       case 2:
-        addstr("\"Hey, you wanna go rub one off?\"");
+        addparagraph(console.y, 1, "\"Hey, you wanna go rub one off?\"");
       case 3:
         String honey = switch (tk.gender) {
           Gender.female => "honey",
           Gender.male => "boy",
           _ => "buddy",
         };
-        addstr(
+        addparagraph(
+          console.y,
+          1,
           "\"Hot damn.  You're built like a brick shithouse, {honey}.\"",
           params: {"honey": honey},
         );
       case 4:
-        addstr("\"I know I've seen you on the back of a milk carton, ");
-        move(11, 1);
-        y++;
-        addstr("cuz you've been missing from my life.\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"I know I've seen you on the back of a milk carton, ",
+        );
+        addparagraph(console.y, 1, "cuz you've been missing from my life.\"");
       case 5:
-        addstr("\"I'm big where it counts.\"");
+        addparagraph(console.y, 1, "\"I'm big where it counts.\"");
       case 6:
         String girl = switch (tk.gender) {
           Gender.male => "boy",
           Gender.female => "girl",
           _ => "yo",
         };
-        addstr(
+        addparagraph(
+          console.y,
+          1,
           "\"Daaaaaamn {girl}, I want to wrap your legs around my face and ",
           params: {"girl": girl},
         );
-        move(11, 1);
-        y++;
-        addstr("wear you like a feed bag!\""); // Bill Hicks
+        addparagraph(console.y, 1, "wear you like a feed bag!\""); // Bill Hicks
       case 7:
         if (a.gender == Gender.male) {
-          addstr("\"Let's play squirrel.  I'll bust a nut in your hole.\"");
+          addparagraph(
+            console.y,
+            1,
+            "\"Let's play squirrel.  I'll bust a nut in your hole.\"",
+          );
         } else if (tk.gender == Gender.male) {
-          addstr(
+          addparagraph(
+            console.y,
+            1,
             "\"Let's play squirrel.  I'll let you bust a nut in my hole.\"",
           );
         } else {
           // Female to female
-          addstr(
+          addparagraph(
+            console.y,
+            1,
             "\"Let's flip a coin.  Heads, you're mine, tails, I'm yours.\"",
           );
         }
       case 8:
-        addstr("\"You know, if I were you, I'd have sex with me.\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"You know, if I were you, I'd have sex with me.\"",
+        );
       case 9:
         String chick = switch (tk.gender) {
           Gender.male => "guy",
           Gender.female => "chick",
           _ => "person",
         };
-        addstr(
+        addparagraph(
+          console.y,
+          1,
           "\"You don't sweat much for a fat {chick}.\"",
           params: {"chick": chick},
         );
       case 10:
-        addstr("\"Fuck me if I'm wrong but you want to kiss me, right?\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"Fuck me if I'm wrong but you want to kiss me, right?\"",
+        );
       case 11:
         if (a.gender == Gender.male) {
-          addstr("\"Are you a communist?");
-          mvaddstr(
-            11,
+          addparagraph(console.y, 1, "\"Are you a communist?");
+          addparagraph(
+            console.y,
             1,
             "'Cause you're inspiring an uprising in my lower class.\"",
           );
-          y++;
         } else if (tk.gender == Gender.male) {
-          addstr("\"Are you a communist?");
-          mvaddstr(
-            11,
+          addparagraph(console.y, 1, "\"Are you a communist?");
+          addparagraph(
+            console.y,
             1,
             "'Cause I seem to be inspiring an uprising in your lower class.\"",
           );
-          y++;
         } else {
-          addstr("\"Are you a communist?");
-          mvaddstr(
-            11,
+          addparagraph(console.y, 1, "\"Are you a communist?");
+          addparagraph(
+            console.y,
             1,
             "'Cause you're bringing some heat to my lower class.\"",
           );
-          y++;
         }
       case 12:
-        addstr(
+        addparagraph(
+          console.y,
+          1,
           "\"Let's play trains...  you can sit on my face and I will chew chew chew.\"",
         );
       case 13:
-        addstr("\"Is it hot in here or is it just you?\"");
+        addparagraph(console.y, 1, "\"Is it hot in here or is it just you?\"");
       case 14:
-        addstr(
+        addparagraph(
+          console.y,
+          1,
           "\"I may not be Fred Flintstone, but I can make your bed rock!\"",
         );
       case 15:
-        addstr(
+        addparagraph(
+          console.y,
+          1,
           "\"What do you say we go behind a rock and get a little boulder?\"",
         );
       case 16:
@@ -145,117 +181,199 @@ Future<bool> doYouComeHereOften(Creature a, Creature tk) async {
           Gender.female => "panties",
           _ => "underwear",
         };
-        addstr(
+        addparagraph(
+          console.y,
+          1,
           "\"Do you have stars on your {panties}?  Your ass is outta this world!\"",
           params: {"panties": panties},
         );
       case 17:
-        addstr("\"Those pants would look great on the floor of my bedroom.\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"Those pants would look great on the floor of my bedroom.\"",
+        );
       case 18:
-        addstr(
+        addparagraph(
+          console.y,
+          1,
           "\"If I said you had a nice body, would you hold it against me?\"",
         );
       case 19:
-        addstr(
+        addparagraph(
+          console.y,
+          1,
           "\"Are you tired?  You've been running around in my thoughts all day.\"",
         );
       case 20:
-        addstr(
+        addparagraph(
+          console.y,
+          1,
           "\"If I could change the alphabet baby, I would put the U and I together!\"",
         );
       case 21:
-        addstr("\"Your lips look sweet.  Can I taste them?\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"Your lips look sweet.  Can I taste them?\"",
+        );
       case 22:
-        addstr("\"Nice shoes.  Wanna fuck?\"");
+        addparagraph(console.y, 1, "\"Nice shoes.  Wanna fuck?\"");
       case 23:
-        addstr("\"Your sexuality makes me nervous and this frustrates me.\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"Your sexuality makes me nervous and this frustrates me.\"",
+        );
       case 24:
-        addstr("\"Are you Jamaican?  Cuz Jamaican me horny.\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"Are you Jamaican?  Cuz Jamaican me horny.\"",
+        );
       case 25:
         if (a.gender == Gender.female && tk.gender == Gender.male) {
-          addstr("\"Hey pop tart, fancy coming in my toaster of love?\"");
+          addparagraph(
+            console.y,
+            1,
+            "\"Hey pop tart, fancy coming in my toaster of love?\"",
+          );
         } else if (a.gender == Gender.male && tk.gender == Gender.female) {
-          addstr(
+          addparagraph(
+            console.y,
+            1,
             "\"Hey, fancy letting my pop tart into your toaster of love?\"",
           );
         } else {
-          addstr("\"Bi~ the way, are you free tonight?\"");
+          addparagraph(console.y, 1, "\"Bi~ the way, are you free tonight?\"");
         }
       case 26:
-        addstr("\"Wanna play army?  You lie down and I'll blow you away.\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"Wanna play army?  You lie down and I'll blow you away.\"",
+        );
       case 27:
-        addstr("\"Can I lick your forehead?\"");
+        addparagraph(console.y, 1, "\"Can I lick your forehead?\"");
       case 28:
-        addstr("\"I have a genital rash.  Will you rub this ointment on me?\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"I have a genital rash.  Will you rub this ointment on me?\"",
+        );
       case 29:
-        addstr("\"What's your sign?\"");
+        addparagraph(console.y, 1, "\"What's your sign?\"");
       case 30:
-        addstr("\"Do you work for the post office? ");
-        move(11, 1);
-        y++;
+        addparagraph(console.y, 1, "\"Do you work for the post office? ");
         if (a.gender == Gender.male) {
-          addstr(
+          addparagraph(
+            console.y,
+            1,
             "Because I could have sworn you were checking out my package.\"",
           );
         } else if (tk.gender == Gender.male) {
-          addstr("Because I can't help but check out your package.\"");
+          addparagraph(
+            console.y,
+            1,
+            "Because I can't help but check out your package.\"",
+          );
         } else {
-          addstr(
+          addparagraph(
+            console.y,
+            1,
             "\"Because I could have sworn you were checking out my packages.\"",
           );
         }
       case 31:
-        addstr("\"I'm not the most attractive person in here, ");
-        move(11, 1);
-        y++;
-        addstr("but I'm the only one talking to you.\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"I'm not the most attractive person in here, ",
+        );
+        addparagraph(console.y, 1, "but I'm the only one talking to you.\"");
       case 32:
-        addstr("\"Hi.  I suffer from amnesia.  Do I come here often?\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"Hi.  I suffer from amnesia.  Do I come here often?\"",
+        );
       case 33:
-        addstr(
+        addparagraph(
+          console.y,
+          1,
           "\"I'm new in town.  Could you give me directions to your apartment?\"",
         );
       case 34:
-        addstr("\"Stand still so I can pick you up!\"");
+        addparagraph(console.y, 1, "\"Stand still so I can pick you up!\"");
       case 35:
-        addstr(
+        addparagraph(
+          console.y,
+          1,
           "\"Your daddy must have been a baker, cuz you've got a nice set of buns.\"",
         );
       case 36:
-        addstr("\"If you were a laser, you'd be set on 'stunning'.\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"If you were a laser, you'd be set on 'stunning'.\"",
+        );
       case 37:
-        addstr(
+        addparagraph(
+          console.y,
+          1,
           "\"Is that a keg in your pants?  Cuz I'd love to tap that ass.\"",
         );
       case 38:
-        addstr("\"If I could be anything, I'd love to be your bathwater.\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"If I could be anything, I'd love to be your bathwater.\"",
+        );
       case 39:
-        addstr("\"Stop, drop and roll, baby.  You are on fire.\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"Stop, drop and roll, baby.  You are on fire.\"",
+        );
       case 40:
         if (a.gender == Gender.male) {
-          addstr("\"Do you want to see something swell?\"");
+          addparagraph(console.y, 1, "\"Do you want to see something swell?\"");
         } else {
-          addstr("\"I'd love to see something swell.\"");
+          addparagraph(console.y, 1, "\"I'd love to see something swell.\"");
         }
       case 41:
-        addstr("\"Excuse me.  Do you want to fuck or should I apologize?\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"Excuse me.  Do you want to fuck or should I apologize?\"",
+        );
       case 42:
-        addstr("\"Say, did we go to different schools together?\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"Say, did we go to different schools together?\"",
+        );
       case 43:
-        addstr("\"You smell...  Let's go take a shower.\"");
+        addparagraph(console.y, 1, "\"You smell...  Let's go take a shower.\"");
       case 44:
-        addstr("\"Roses are red, violets are blue,");
-        move(11, 1);
-        y++;
-        addstr("All my base, are belong to you.\"");
+        addparagraph(console.y, 1, "\"Roses are red, violets are blue,");
+        addparagraph(console.y, 1, "All my base, are belong to you.\"");
       case 45:
-        addstr("\"Did it hurt when you fell from heaven?\"");
+        addparagraph(
+          console.y,
+          1,
+          "\"Did it hurt when you fell from heaven?\"",
+        );
       case 46:
-        addstr(
+        addparagraph(
+          console.y,
+          1,
           "\"Holy shit you're hot!  I want to have sex with you RIGHT NOW.\"",
         );
     }
   }
+
+  int y = console.y + 1;
 
   await getKey();
 
@@ -327,13 +445,14 @@ Future<bool> doYouComeHereOften(Creature a, Creature tk) async {
   }
   if ((tk.type.animal && !animalsArePeopleToo && !a.type.animal) ||
       tk.type.tank) {
-    mvaddstrc(
-      y++,
+    setColor(white);
+    addparagraph(
+      y,
       1,
-      white,
       "{name} says,",
       params: {"name": localizedCreatureName(tk)},
     );
+    y = console.y;
     move(y, 1);
     setColor(red);
     if (tk.type.tank) {
@@ -388,13 +507,14 @@ Future<bool> doYouComeHereOften(Creature a, Creature tk) async {
   a.train(Skill.seduction, 10);
 
   if (a.clothing.type.police && tk.type.id == CreatureTypeIds.sexWorker) {
-    mvaddstrc(
-      y++,
+    setColor(white);
+    addparagraph(
+      y,
       1,
-      white,
       "{name} responds, ",
       params: {"name": localizedCreatureName(tk)},
     );
+    y = console.y;
     setColor(red);
     move(y++, 1);
 
@@ -421,13 +541,14 @@ Future<bool> doYouComeHereOften(Creature a, Creature tk) async {
 
     tk.isWillingToTalk = false;
   } else if (tk.name == "Prisoner") {
-    mvaddstrc(
-      y++,
+    setColor(white);
+    addparagraph(
+      y,
       1,
-      white,
       "{name} responds, ",
       params: {"name": localizedCreatureName(tk)},
     );
+    y = console.y;
     move(y++, 1);
     setColor(red);
     addstr(
@@ -450,16 +571,17 @@ Future<bool> doYouComeHereOften(Creature a, Creature tk) async {
     if (a.indecent) {
       responds = "openly stares";
     }
-    mvaddstrc(
-      y++,
+    setColor(white);
+    addparagraph(
+      y,
       1,
-      white,
       "{name} {response}",
       params: {
         "name": localizedCreatureName(tk),
         "response": LcsI18n.tr(responds),
       },
     );
+    y = console.y;
     setColor(lightBlue);
     move(y++, 1);
 
@@ -711,21 +833,23 @@ Future<bool> doYouComeHereOften(Creature a, Creature tk) async {
     encounter.remove(tk);
   } else {
     if (a.indecent) {
-      mvaddstrc(
-        y++,
+      setColor(white);
+      addparagraph(
+        y,
         1,
-        white,
         "{name} looks away",
         params: {"name": localizedCreatureName(tk)},
       );
+      y = console.y;
     } else {
-      mvaddstrc(
-        y++,
+      setColor(white);
+      addparagraph(
+        y,
         1,
-        white,
         "{name} responds",
         params: {"name": localizedCreatureName(tk)},
       );
+      y = console.y;
     }
     setColor(red);
     move(y++, 1);

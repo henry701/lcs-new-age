@@ -77,6 +77,30 @@ void main() {
     tile.special = TileSpecial.none;
   });
 
+  test('safe labels are translated on both map layouts', () {
+    final squad = Squad.temporary();
+    gameState.lcs.squads.add(squad);
+    activeSquad = squad;
+    final tile = levelMap[locx][locy][locz]..known = true;
+
+    for (final special in [
+      TileSpecial.ceoSafe,
+      TileSpecial.corporateFiles,
+      TileSpecial.nursingHomeFiles,
+      TileSpecial.insuranceFiles,
+    ]) {
+      tile.special = special;
+      erase();
+      printSiteMap(locx, locy, locz);
+      expect(_line(24), contains('Cofre'), reason: '$special full');
+
+      erase();
+      printSiteMapSmall(locx, locy, locz);
+      expect(_line(23), contains('Cofre'), reason: '$special compact');
+    }
+    tile.special = TileSpecial.none;
+  });
+
   test('site special labels avoid the Portuguese command legend', () {
     mode = GameMode.site;
     final squad = Squad.temporary();

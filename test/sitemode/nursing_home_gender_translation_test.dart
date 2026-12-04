@@ -77,6 +77,67 @@ void main() {
     }
   });
 
+  test('patient theft and verbal abuse use natural prepositions', () {
+    for (final pronoun in ['ela', 'ele', 'elu']) {
+      expect(
+        LcsI18n.processString(
+          '{first} confides in {helper} that one of the aides steals from {him}.',
+          {'first': 'Alison', 'helper': 'Kris', 'him': pronoun},
+        ),
+        'Alison conta a Kris que um assessor furta bens pertencentes a $pronoun.',
+      );
+      expect(
+        LcsI18n.processString(
+          '{helper} talks with {first} and learns the aides verbally abuse {him}.',
+          {'first': 'Alison', 'helper': 'Kris', 'him': pronoun},
+        ),
+        'Kris conversa com Alison e descobre que os assessores dirigem ofensas verbais a $pronoun.',
+      );
+    }
+  });
+
+  test('real theft scenes render correct patient pronouns', () async {
+    final found = <String>{};
+    for (var x = 33; x <= 40 && found.length < 2; x++) {
+      locx = x;
+      for (var seed = 0; seed < 128 && found.length < 2; seed++) {
+        nextRngSeed = seed;
+        currentTile.special = TileSpecial.nursingHomePatient;
+        console.injectedKeys.clear();
+        console
+          ..injectKey(' ')
+          ..injectKey(' ');
+        erase();
+        await specialNursingHomePatient();
+        final output = console.buffer
+            .map((row) => row.map((cell) => cell.glyph).join())
+            .join('\n')
+            .replaceAll(RegExp(r'\s+'), ' ');
+        if (output.contains('furta bens pertencentes a')) {
+          for (final pronoun in ['ela', 'ele']) {
+            if (output.contains('pertencentes a $pronoun.')) {
+              found.add(pronoun);
+            }
+          }
+          expect(output, isNot(contains('rouba de ela')));
+          expect(output, isNot(contains('rouba de ele')));
+        }
+      }
+    }
+    expect(found, {'ela', 'ele'});
+  });
+
+  test('English patient dialogue remains unchanged', () async {
+    await LcsI18n.initialize('en_US');
+    expect(
+      LcsI18n.processString(
+        '{first} confides in {helper} that one of the aides steals from {him}.',
+        {'first': 'Alison', 'helper': 'Kris', 'him': 'her'},
+      ),
+      'Alison confides in Kris that one of the aides steals from her.',
+    );
+  });
+
   test(
     'a real patient encounter displays the loneliness translation',
     () async {

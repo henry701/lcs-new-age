@@ -77,7 +77,7 @@ void main() {
     await printNews(lootTypes[LootTypeIds.judgeFiles]!, publishers);
     expect(
       gameState.newsArchive.single.body,
-      contains('\n\nA peça de The squad'),
+      contains('\n\nA peça de autoria coletiva'),
     );
   });
 
@@ -92,6 +92,22 @@ void main() {
     expect(
       gameState.newsArchive.single.body,
       contains("\n\nAnya's article about this transforms the media narrative."),
+    );
+  });
+
+  test('English fallback retains the squad as the author', () async {
+    await LcsI18n.initialize('en_US');
+    final publishers = List.generate(4, (i) {
+      final publisher = Creature.fromId(CreatureTypeIds.hippie)
+        ..activity = Activity(ActivityType.writeGuardian);
+      publisher.rawSkill[Skill.writing] = -100;
+      return publisher;
+    });
+    console.injectKey('Enter');
+    await printNews(lootTypes[LootTypeIds.judgeFiles]!, publishers);
+    expect(
+      gameState.newsArchive.single.body,
+      contains("\n\nThe squad's piece about this doesn't have much impact."),
     );
   });
 }

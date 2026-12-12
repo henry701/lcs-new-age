@@ -51,7 +51,7 @@ void main(List<String> args) async {
       '  --no-modify                Do not modify ARB files (print summary only)',
     );
     print(
-      '  --prune-dead               Remove catalog keys absent from the extracted live key set',
+      '  --prune-dead               Remove unreferenced keys after a full scan',
     );
     print(
       '  --generate-arb             Generate ARB JSON for untranslated strings',
@@ -159,6 +159,10 @@ void main(List<String> args) async {
   final fileGlobs = globArgs.isNotEmpty
       ? globArgs.map((arg) => arg.split('=')[1]).toList()
       : null;
+  if (pruneDead && fileGlobs != null) {
+    stderr.writeln('Error: --prune-dead requires a full scan without --glob.');
+    exit(1);
+  }
 
   // Read existing ARB files to check what's already translated
   final existingTranslations =
@@ -383,8 +387,12 @@ void main(List<String> args) async {
     }
   }
 
-  if (fileGlobs == null ||
-      fileGlobs.any((glob) => _matchesGlob('sitemode/shop.dart', glob))) {
+  bool includes(String path) =>
+      fileGlobs == null || fileGlobs.any((glob) => _matchesGlob(path, glob));
+  if (includes('creature/creature_type_xml.dart')) {
+    await _extractCreatureNames(libDir.parent, stringInfo);
+  }
+  if (includes('sitemode/shop.dart')) {
     await _extractPurchasableXmlStrings(
       projectRoot: libDir.parent,
       stringInfo: stringInfo,
@@ -424,8 +432,53 @@ void main(List<String> args) async {
       targetLocale == 'all' ? null : targetLocale,
       l10nPath,
       hashShards,
-      pruneDead,
+      pruneDead ? await _catalogReferences(libDir) : null,
     );
+  }
+}
+
+// Loading analyzer adds several seconds to each ordinary extraction. Only
+// the destructive mode needs the extra pass over indirect references.
+Future<Set<String>> _catalogReferences(Directory libDir) async {
+  final result = await Process.run(Platform.resolvedExecutable, [
+    Platform.script.resolve('src/catalog_references.dart').toFilePath(),
+    libDir.absolute.path,
+  ]);
+  if (result.exitCode != 0) {
+    throw StateError(
+      'Cannot verify references before pruning. ${result.stderr}',
+    );
+  }
+  return (jsonDecode(result.stdout as String) as List<dynamic>)
+      .cast<String>()
+      .map(_normalizeArbKey)
+      .toSet();
+}
+
+Future<void> _extractCreatureNames(
+  Directory projectRoot,
+  Map<String, StringInfo> stringInfo,
+) async {
+  final file = File.fromUri(
+    projectRoot.uri.resolve('assets/xml/creatures.xml'),
+  );
+  if (!file.existsSync()) return;
+  final source = await file.readAsString();
+  final document = XmlDocument.parse(source);
+  for (final type in document.rootElement.findElements('creaturetype')) {
+    for (final field in type.childElements) {
+      if (field.localName != 'type_name' &&
+          field.localName != 'encounter_name') {
+        continue;
+      }
+      _recordXmlString(
+        stringInfo: stringInfo,
+        file: file,
+        source: source,
+        element: field,
+        context: 'creature-xml.${field.localName}',
+      );
+    }
   }
 }
 
@@ -1108,7 +1161,7 @@ Future<void> _modifyArbFiles(
   String? targetLocale,
   String l10nPath,
   int hashShards,
-  bool pruneDead,
+  Set<String>? referencedKeys,
 ) async {
   final localesToProcess = targetLocale != null
       ? [targetLocale]
@@ -1128,10 +1181,19 @@ Future<void> _modifyArbFiles(
     final files = localeFileLists[locale] ?? [];
     int addedToThisLocale = 0;
     int prunedFromThisLocale = 0;
-    if (pruneDead) {
-      final liveKeys = sortedStrings.map((info) => info.text).toSet();
+    if (referencedKeys != null) {
+      final liveKeys = {
+        ...referencedKeys,
+        for (final info in sortedStrings) info.text,
+      };
+      final genderSuffix = RegExp(r' \((male|female|nonbinary)\)$');
       final deadKeys = existingArb.keys
-          .where((key) => !key.startsWith('@') && !liveKeys.contains(key))
+          .where(
+            (key) =>
+                !key.startsWith('@') &&
+                !liveKeys.contains(key) &&
+                !liveKeys.contains(key.replaceFirst(genderSuffix, '')),
+          )
           .toList();
       for (final key in deadKeys) {
         existingArb.remove(key);

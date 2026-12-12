@@ -40,8 +40,15 @@ dart run scripts/find_translatable_strings.dart --hash-shards=32
 Notes:
 - Additive sync is the default: existing translated values are preserved and
   dead source keys are not pruned automatically.
-- `--prune-dead` is opt-in and removes only non-metadata keys absent from the
-  current extraction; review `--json` output and generated-template omissions first.
+- `--prune-dead` requires a full scan. Combining it with `--glob` fails before
+  writing any catalogs. Review generated templates and the resulting diff.
+- Existing translations referenced by Dart literals, including adjacent strings
+  and gender variants of referenced base keys, survive pruning even when the
+  extractor misses a wrapper. This extra check runs only during pruning and
+  does not add arbitrary internal strings to the translation queue.
+- The extractor includes `type_name` and every `encounter_name` from
+  `assets/xml/creatures.xml`. To review just that source and its loader, use
+  `--json --glob=creature/creature_type_xml.dart`.
 - Detects wrapper literals plus random-list literals (`.random`, `[lcsRandom(...)]`).
 - Detects `LcsI18n.tr(...)` literals used for dynamic inserted values.
 - Detects `LcsI18n.processString(...)` templates, including triple-quoted multiline templates, as one complete catalog key. Use that form for generated multi-paragraph prose; do not concatenate translated paragraphs before layout.

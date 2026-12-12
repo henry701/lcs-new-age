@@ -72,6 +72,8 @@ const Set<String> structuralTranslationKeys = {
   'CEO',
   'CPA',
   'Auditor',
+  'Barista',
+  'Socialite',
   'Cuba',
   'DNA',
   'DEO VINDICE',

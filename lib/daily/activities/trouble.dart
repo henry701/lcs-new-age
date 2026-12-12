@@ -215,7 +215,12 @@ Future<void> doActivityTrouble(List<Creature> trouble) async {
           juiceval = 1;
         }
       default:
-        message = "{actor} protested against the game being buggy!";
+        message = switch (issue) {
+          View.housing => "{actor} rallied for affordable housing!",
+          View.healthcare => "{actor} marched for universal healthcare!",
+          View.retirement => "{actor} marched for a dignified retirement!",
+          _ => "{actor} protested against the game being buggy!",
+        };
         if (noProfanity) {
           juiceval = 2;
           crime = Crime.unlawfulSpeech;

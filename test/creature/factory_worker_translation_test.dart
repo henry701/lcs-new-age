@@ -33,8 +33,8 @@ void main() {
       localizedCreatureNameValue('Union Worker', 'Factory Worker'),
     ]) {
       expect(
-        strLenX('Willy Snook fala com $name (50s, Masculino):'),
-        lessThanOrEqualTo(CONSOLE_WIDTH),
+        strLenX('Willy Snook fala com $name (Masculino, na casa dos 50):'),
+        lessThanOrEqualTo(CONSOLE_WIDTH - 1),
       );
     }
   });

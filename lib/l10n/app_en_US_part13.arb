@@ -13,6 +13,8 @@
   "\"Oh, man...  just don't tell anybody I'm seeing you.\"": "\"Oh, man...  just don't tell anybody I'm seeing you.\"",
   "\"White genocide\"": "\"White genocide\"",
   "\"Yes. Nice and easy.\"": "\"Yes. Nice and easy.\"",
+  "({age}, {gender})": "({age}, {gender})",
+  "({age}, {gender}, Trans)": "({age}, {gender}, Trans)",
   "+1 Firearms, AK-102": "+1 Firearms, AK-102",
   "+Med": "+Med",
   "-Flee, ": "-Flee, ",

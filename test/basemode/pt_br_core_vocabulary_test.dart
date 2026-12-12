@@ -13,6 +13,7 @@ import 'package:lcs_new_age/creature/attributes.dart';
 import 'package:lcs_new_age/creature/body.dart';
 import 'package:lcs_new_age/creature/creature.dart';
 import 'package:lcs_new_age/creature/creature_type.dart';
+import 'package:lcs_new_age/creature/gender.dart';
 import 'package:lcs_new_age/creature/skills.dart';
 import 'package:lcs_new_age/creature/sort_creatures.dart';
 import 'package:lcs_new_age/engine/engine.dart';
@@ -30,7 +31,9 @@ import 'package:lcs_new_age/location/city.dart';
 import 'package:lcs_new_age/location/location_type.dart';
 import 'package:lcs_new_age/location/siege.dart';
 import 'package:lcs_new_age/location/site.dart';
+import 'package:lcs_new_age/newspaper/news_story.dart';
 import 'package:lcs_new_age/politics/alignment.dart';
+import 'package:lcs_new_age/sitemode/sitemode.dart';
 import 'package:lcs_new_age/title_screen/world.dart';
 import 'package:lcs_new_age/utils/colors.dart';
 import 'package:lcs_new_age/vehicles/vehicle.dart';
@@ -858,6 +861,7 @@ void main() {
 
     await planSiteVisit();
 
+    expect(_consoleCells(0, 0, 80).trimRight(), 'Para onde o Esquadrão vai?');
     final rendered = _consoleText();
     for (final expected in [
       'Comércio',
@@ -903,10 +907,79 @@ void main() {
 
     await planSiteVisit();
 
+    expect(_consoleCells(0, 0, 80).trimRight(), 'Para onde o Esquadrão vai?');
     final row = 10 + visibleSites.indexOf(warehouse);
     expect(_consoleCells(row, 60, 68), contains('9000'));
     expect(_consoleCells(row, 67, 68), equals(' '));
     expect(_consoleCells(row, 68, 80), startsWith('Sigilo:'));
+  });
+
+  test('Portuguese site talk asks for a speaker and a target', () async {
+    _founder().base = _homelessCamp;
+    pool.add(
+      Creature()
+        ..name = 'Alex'
+        ..align = Alignment.liberal
+        ..type = creatureTypes[CreatureTypeIds.thief]!
+        ..base = _homelessCamp
+        ..squad = activeSquad,
+    );
+    final cafe = sites.firstWhere((site) => site.type == SiteType.internetCafe)
+      ..mapseed = 42;
+    sitestory = NewsStory.unpublished(NewsStories.squadSiteAction)..loc = cafe;
+
+    final previousFlush = console.flush;
+    addTearDown(() {
+      console.flush = previousFlush;
+      console.injectedKeys.clear();
+    });
+    late String speakers;
+    late String targets;
+    late String conversation;
+    console.flush = () {
+      switch (console.injectedKeys.firstOrNull) {
+        case '0':
+          // Entering a site clears encounters. Add two people before the redraw.
+          encounter.addAll([
+            Creature()
+              ..name = 'Journalist'
+              ..type = creatureTypes[CreatureTypeIds.journalist]!
+              ..gender = Gender.female
+              ..birthDate = DateTime(year - 35),
+            Creature()
+              ..name = 'College Student'
+              ..type = creatureTypes[CreatureTypeIds.collegeStudent]!
+              ..gender = Gender.male
+              ..genderAssignedAtBirth = Gender.female
+              ..birthDate = DateTime(year - 18),
+          ]);
+        case '1':
+          speakers = _consoleText();
+        case 'a':
+          targets = _consoleText();
+        case 'c':
+          conversation = _consoleCells(9, 1, 80).trimRight();
+        case null:
+          fail('Unexpected site prompt:\n${_consoleText()}');
+      }
+    };
+    for (final key in ['0', 't', '1', 'a', 'c', 'w']) {
+      console.injectKey(key);
+    }
+
+    await siteMode(cafe);
+
+    expect(speakers, contains('Qual Liberal vai falar?'));
+    expect(targets, contains('A quem?'));
+    expect(speakers, contains('(Recrutas/Máx)'));
+    expect(speakers, contains('(Amantes/Máx)'));
+    const journalist = 'Jornalista (Feminino, na casa dos 30)';
+    expect(targets, contains(journalist));
+    expect(
+      targets,
+      contains('Estudante Universitário (Masculino, 18 anos?, pessoa trans)'),
+    );
+    expect(conversation, 'Justin Arafata fala com $journalist:');
   });
 
   test('Portuguese locations localize city names in composite labels', () {

@@ -10,6 +10,9 @@ import 'package:lcs_new_age/i18n/catalog_layout.dart';
 import 'package:xml/xml.dart';
 
 final _placeholderPattern = RegExp(r'\{(\w+)(?::(\w+))?\}');
+final _ratioLabelPattern = RegExp(r'^\([a-zA-Z]+/[a-zA-Z]+\)$');
+final _compactEstimatePattern = RegExp(r'^\{\w+\}[s?]$');
+final _conditionalLabelPattern = RegExp(r'''^\s*[?:]\s*(?=["']\()''');
 const _escapedDollarSentinel = '\u0000';
 
 String _normalizeColorizedPlaceholders(String template) => template
@@ -280,6 +283,8 @@ void main(List<String> args) async {
             final stringLiteral = _unescapeStringLiteral(raw);
             final allowSingleWord =
                 function == 'LcsI18n.tr' ||
+                (function == 'LcsI18n.processString' &&
+                    _compactEstimatePattern.hasMatch(stringLiteral)) ||
                 function == 'displayCenteredNewsFont' ||
                 function == 'headline' ||
                 function == '_Question' ||
@@ -314,8 +319,12 @@ void main(List<String> args) async {
           i,
           multilineContextPatterns,
         );
+        // Parenthesized descriptions can be selected by a conditional.
+        final literalLine = contextFunction == 'processString'
+            ? line.replaceFirst(_conditionalLabelPattern, '')
+            : line;
         for (final pattern in multilineQuotedPatterns) {
-          for (final match in pattern.allMatches(line)) {
+          for (final match in pattern.allMatches(literalLine)) {
             final raw = match.group(1);
             if (raw == null) continue;
             final stringLiteral = _unescapeStringLiteral(raw);
@@ -1004,6 +1013,9 @@ bool _isUserFacing(
 
   // Empty or whitespace only
   if (str.trim().isEmpty) return false;
+
+  // Parenthesized column labels such as (Recruits/Max) contain a slash.
+  if (_ratioLabelPattern.hasMatch(str)) return true;
 
   // Strings that look like file paths or URLs
   if (str.contains('/') || str.contains('\\')) return false;

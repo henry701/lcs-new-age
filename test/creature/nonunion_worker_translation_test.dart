@@ -29,8 +29,8 @@ void main() {
     );
 
     expect(
-      strLenX('Willy Snook fala com $target (50s, Masculino):'),
-      lessThanOrEqualTo(CONSOLE_WIDTH),
+      strLenX('Willy Snook fala com $target (Masculino, na casa dos 50):'),
+      lessThanOrEqualTo(CONSOLE_WIDTH - 1),
     );
   });
 

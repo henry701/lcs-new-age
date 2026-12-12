@@ -14,6 +14,8 @@
   "\"Oh, man...  just don't tell anybody I'm seeing you.\"": "\"Cara... não conte a ninguém que estou vendo você.\"",
   "\"White genocide\"": "\"Genocídio branco\"",
   "\"Yes. Nice and easy.\"": "\"Sim. Com calma.\"",
+  "({age}, {gender})": "({gender}, {age})",
+  "({age}, {gender}, Trans)": "({gender}, {age}, pessoa trans)",
   "+1 Firearms, AK-102": "+1 Armas de Fogo, AK-102",
   "+Med": "+Méd",
   "-Flee, ": "-Fugir, ",

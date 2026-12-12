@@ -26,8 +26,8 @@ void main() {
     final target = localizedCreatureNameValue('Mail Carrier', 'Mail Carrier');
 
     expect(
-      strLenX('Denise Smyth fala com $target (50s, Masculino):'),
-      lessThanOrEqualTo(CONSOLE_WIDTH),
+      strLenX('Denise Smyth fala com $target (Masculino, na casa dos 50):'),
+      lessThanOrEqualTo(CONSOLE_WIDTH - 1),
     );
   });
 

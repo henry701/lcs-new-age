@@ -416,7 +416,8 @@ Future<void> printNews(LootType li, Iterable<Creature> publishers) async {
           }
           return best;
         });
-    String leadersName = leader?.name ?? "The squad";
+    String leadersName =
+        leader?.name ?? LcsI18n.tr("guardian collective author");
     String article = switch (skillUsed) {
       Skill.writing => LcsI18n.tr("guardian article"),
       Skill.persuasion => LcsI18n.tr("guardian stream"),
@@ -435,15 +436,6 @@ Future<void> printNews(LootType li, Iterable<Creature> publishers) async {
     } else if (power < 10) {
       story += LcsI18n.processString(
         "{name}'s {article} about this doesn't have much impact. ",
-        {"name": leadersName, "article": article},
-      );
-      story += LcsI18n.tr(
-        "The information is taken up by watchdog groups but never really catches on.",
-      );
-      return basePotency ~/ 4;
-    } else if (power < 15) {
-      story += LcsI18n.processString(
-        "{name}'s {article} about this gets more views than usual. ",
         {"name": leadersName, "article": article},
       );
       story += LcsI18n.tr(

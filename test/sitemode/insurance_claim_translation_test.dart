@@ -21,7 +21,7 @@ void main() {
         'Emergency Room Visit': 'Visita ao pronto-socorro',
         'Depression Counseling': 'Aconselhamento sobre depressão',
         'Assistive Device': 'Dispositivo Assistivo',
-        'HIV Treatment': 'Tratamento do VIH',
+        'HIV Treatment': 'Tratamento do HIV',
         'Comprehensive Bloodwork': 'Sangue Abrangente',
         "Alzheimer's Treatment": 'Tratamento de Alzheimer',
         'MRI Scan': 'Exame de ressonância magnética',
@@ -81,6 +81,19 @@ void main() {
       expect(approval.length, lessThanOrEqualTo(80));
     },
   );
+
+  test('HIV claim uses the same Brazilian abbreviation when approved', () {
+    final claim = LcsI18n.processString('Claim: {claim}.', {
+      'claim': LcsI18n.tr('HIV Treatment'),
+    });
+    final approval = LcsI18n.processString(
+      '{name} approves the {claim} claim.',
+      {'name': 'Faye Zapata', 'claim': LcsI18n.tr('HIV treatment')},
+    );
+
+    expect(claim, 'Solicitação: Tratamento do HIV.');
+    expect(approval, 'Faye Zapata aprova a solicitação de Tratamento do HIV.');
+  });
 
   test(
     'insurance claim terminal localizes dynamic values before noTranslate render',

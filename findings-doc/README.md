@@ -3,6 +3,28 @@
 Exploratory translation and layout review of the local `feature/localization`
 build, played in Brazilian Portuguese.
 
+## Next pt-BR playthrough
+
+Keep both reports below in the reproduction queue. Record the build commit,
+locale, keys pressed and visible console text at each step. A passing automated
+test alone does not close either report.
+
+1. **Custom slogan loses its final letter (unconfirmed).** When the player
+   next changes the slogan, compare the submitted text with the base screen,
+   the next ordinary save and a newspaper quotation. In a disposable game,
+   enter `Liberdade em todas as frentes` using the base's S option, then
+   save and reopen it. Check where, if anywhere, the final `s` disappears.
+   Keep custom text exactly as typed.
+2. **Site and conversation prompts appear in English (unconfirmed).** Check
+   both district and site selection. At a site with multiple squad members and
+   contacts, press T and check both selection screens. Expect
+   `Para onde o Esquadrão vai?`, `Qual Liberal vai falar?` and `A quem?`.
+   Record which screen and which prompt reverted to English, if any.
+
+Separately, the **blank screen after recruitment** remains open. After B or
+D, note whether the next screen is the base or a news story. If the screen
+is blank, capture the console text and display before pressing another key.
+
 ## Sessions
 
 - Dates: 2026-07-18 through 2026-07-26

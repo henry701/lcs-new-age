@@ -781,7 +781,16 @@ Future<void> sleeperRecruit(Creature cr, Map<View, int> libpower) async {
                 "positionColor": oldAlignColor,
                 "lastName": politics.execName[positionToFill]!.last,
                 "lastNameColor": oldAlignColor,
-                "alignment": LcsI18n.tr(bestPossibleAlign.label),
+                "alignment": LcsI18n.tr(switch (bestPossibleAlign) {
+                  DeepAlignment.archConservative =>
+                    "Arch Conservative (policy adjective)",
+                  DeepAlignment.conservative =>
+                    "Conservative (policy adjective)",
+                  DeepAlignment.moderate => "moderate (policy adjective)",
+                  DeepAlignment.liberal => "Liberal (policy adjective)",
+                  DeepAlignment.eliteLiberal =>
+                    "Elite Liberal (policy adjective)",
+                }),
                 "alignmentColor": newAlignColor,
               },
               gender: cr.gender,

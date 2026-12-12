@@ -2099,7 +2099,7 @@ void main() {
     );
     expect(
       catalog['tampering with lab animals'],
-      'maus-tratos a animais de laboratório',
+      'manipulação indevida de animais de laboratório',
     );
     expect(catalog['an end.&r'], 'de vez.&r');
     expect(catalog['One vehicle crashed.  '], 'Um veículo bateu.  ');
@@ -2197,9 +2197,9 @@ void main() {
       catalog['cheerfully describing foreign corporate sweatshops.'],
       'descrevendo alegremente oficinas exploradoras corporativas no exterior.',
     );
-    expect(catalog['guardian article'], 'o artigo');
-    expect(catalog['guardian stream'], 'a transmissão');
-    expect(catalog['guardian piece'], 'a peça');
+    expect(catalog['guardian article'], 'O artigo');
+    expect(catalog['guardian stream'], 'A transmissão');
+    expect(catalog['guardian piece'], 'A peça');
     expect(
       catalog["{name}'s {article} about this is electrifying. "],
       '{article} de {name} sobre isso é eletrizante. ',

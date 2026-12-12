@@ -252,6 +252,39 @@ Future<void> renderMonthEnd() async {
   );
 
   test(
+    'live keys include site prompts, capacity labels and target descriptions',
+    () async {
+      final result = await Process.run('dart', [
+        'run',
+        'scripts/find_translatable_strings.dart',
+        '--json',
+        '--glob=basemode/plan_site_visit.dart',
+        '--glob=sitemode/sitemode.dart',
+        '--glob=common_display/print_creature_info.dart',
+      ]);
+
+      expect(result.exitCode, 0, reason: result.stderr.toString());
+      final entries = jsonDecode(result.stdout.toString()) as List<dynamic>;
+      final keys = entries.cast<Map<String, dynamic>>().map((e) => e['text']);
+      expect(
+        keys,
+        containsAll([
+          'Where will the Squad go?',
+          'Which Liberal will speak?',
+          'To whom?',
+          '(Recruits/Max)',
+          '(Lovers/Max)',
+          '{age}s',
+          '{age}?',
+          '({age}, {gender})',
+          '({age}, {gender}, Trans)',
+        ]),
+      );
+    },
+    timeout: const Timeout(Duration(minutes: 2)),
+  );
+
+  test(
     'extractor captures encounter-message literals',
     () async {
       await fixture.writeAsString(r'''

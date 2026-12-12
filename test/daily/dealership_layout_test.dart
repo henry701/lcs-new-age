@@ -63,6 +63,35 @@ void main() {
     expect(right, isNot(contains('esquadrão#')));
   });
 
+  test('purchased car is parked at the buyer safehouse', () async {
+    final safehouse = sites.firstWhere(
+      (site) => site.type == SiteType.homelessEncampment,
+    );
+    final buyer = Creature()
+      ..name = 'Joana'
+      ..base = safehouse
+      ..location = safehouse;
+    pool.add(buyer);
+    final customers = Squad()..members.add(buyer);
+    squads.add(customers);
+    activeSquad = customers;
+    ledger.forceSetFunds(100000);
+    final dealershipSite = sites.firstWhere(
+      (site) => site.type == SiteType.carDealership,
+    );
+
+    console
+      ..injectKey('g')
+      ..injectKey('a')
+      ..injectKey('a')
+      ..injectKey('Enter');
+    await dealership(dealershipSite);
+
+    expect(vehiclePool, hasLength(1));
+    expect(buyer.preferredCar, same(vehiclePool.single));
+    expect(vehiclePool.single.location, same(safehouse));
+  });
+
   test(
     'Portuguese car-dealer choice prompts use contextual articles',
     () async {

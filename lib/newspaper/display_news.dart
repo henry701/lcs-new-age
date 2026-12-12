@@ -1134,29 +1134,60 @@ void displayNewsStory(
     List<String> line = [];
     int lineLength = 0;
     for (String word in words) {
-      int lineY = min(y + lines.length, storyXStart.length - 1);
-      int span = storyXEnd[lineY] - storyXStart[lineY] + 1;
-      if (lineLength + line.length + word.length + 1 > span) {
-        int spacesNeeded = span - lineLength;
-        while (spacesNeeded > 0) {
-          for (int i = 0; i < line.length - 1; i++) {
-            int remainingInLine = line.length - 1 - i;
-            if (line[i] != " " &&
-                (spacesNeeded > remainingInLine ||
-                    lcsRandom(remainingInLine) <= spacesNeeded)) {
-              line[i] += " ";
-              spacesNeeded--;
-              if (spacesNeeded == 0) break;
+      while (true) {
+        int lineY = min(y + lines.length, storyXStart.length - 1);
+        int span = max(1, storyXEnd[lineY] - storyXStart[lineY] + 1);
+        int wordLength = strLenX(word);
+
+        if (line.isNotEmpty && lineLength + line.length + wordLength > span) {
+          int spacesNeeded = span - lineLength;
+          while (spacesNeeded > 0 && line.length > 1) {
+            bool addedSpace = false;
+            for (int i = 0; i < line.length - 1; i++) {
+              int remainingInLine = line.length - 1 - i;
+              if (line[i] != " " &&
+                  (spacesNeeded > remainingInLine ||
+                      lcsRandom(remainingInLine) <= spacesNeeded)) {
+                line[i] += " ";
+                spacesNeeded--;
+                addedSpace = true;
+                if (spacesNeeded == 0) break;
+              }
+            }
+            if (!addedSpace &&
+                line.take(line.length - 1).every((word) => word == " ")) {
+              break;
             }
           }
+          lines.add(line.join());
+          centered.add(isCentered);
+          line = [];
+          lineLength = 0;
+          continue;
         }
-        lines.add(line.join());
-        centered.add(isCentered);
-        line = [word];
-        lineLength = word.length;
-      } else {
-        lineLength += word.length;
+
+        if (line.isEmpty && wordLength > span) {
+          int end = 0;
+          int visible = 0;
+          while (end < word.length && visible < span) {
+            if ((word[end] == '&' || word[end] == '^') &&
+                end + 1 < word.length &&
+                colorMap.containsKey(word[end + 1])) {
+              end += 2;
+            } else {
+              visible++;
+              end++;
+            }
+          }
+          lines.add(word.substring(0, end));
+          centered.add(isCentered);
+          word = word.substring(end);
+          continue;
+        }
+
+        lineLength += wordLength;
         line.add(word);
+        break;
       }
     }
     lines.add(line.join(' '));

@@ -44,8 +44,8 @@ const Map<int, String> saveMenuHeaders = {
 const String saveMenuFooterPrompt = "Press &B+&w to import a save.";
 const String saveMenuBackButtonText = "Enter - Return to main menu";
 
-Future<void> initStorage() async {
-  _storage = createGameStorage();
+Future<void> initStorage({GameStorage? storage}) async {
+  _storage = storage ?? createGameStorage();
   await _storage.init();
 
   // Check if we've already migrated
@@ -520,6 +520,7 @@ int compareVersionStrings(String a, String b) {
 void applyBugFixes(String version) {
   _repairLegacyMojibakeInLoadedState();
   gameState.uniqueCreatures.syncWithPool();
+  gameState.uniqueCreatures.reconcileFormerPresidentSleepers();
   for (RecruitmentSession recruitmentSession in gameState.recruitmentSessions) {
     recruitmentSession.recruiter = pool.firstWhere(
       (p) => p.id == recruitmentSession.recruiterId,

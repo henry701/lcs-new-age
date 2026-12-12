@@ -72,8 +72,11 @@ dart run scripts/find_translatable_strings.dart --json > /tmp/live-i18n-keys.jso
 dart run scripts/find_translatable_strings.dart --prune-dead
 ```
 
-`--prune-dead` is deliberately opt-in because the extractor is not semantic;
-keep the JSON evidence and preserve any verified generated templates first.
+`--prune-dead` requires a full scan and rejects `--glob`. It also protects
+existing keys referenced by Dart literals and their gender variants. The JSON
+output lists extraction candidates. A key absent from that output may still
+survive pruning. Review generated templates and inspect the catalog diff
+before committing, since keys computed at runtime can escape both checks.
 
 For the all-lib review corpus (including diagnostics and internal formatting), use:
 

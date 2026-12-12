@@ -1,4 +1,31 @@
-# Localization Scripts
+# Project Scripts
+
+## Clean up save exports
+
+`scripts/cleanup_save_exports.dart` identifies `lcsna_*.json` files directly in
+`~/Downloads`, validates their save metadata, and keeps the most recently played
+export. This is a **global** cleanup across campaigns, not one save per campaign.
+Use `--directory PATH` to choose a different folder; subdirectories are not scanned.
+
+```bash
+# Preview the files that would be deleted; this is the default
+dart run scripts/cleanup_save_exports.dart
+
+# Permanently delete all matching exports except the newest
+dart run scripts/cleanup_save_exports.dart --apply
+
+# Preview a different directory
+dart run scripts/cleanup_save_exports.dart --directory /path/to/exports
+```
+
+The script orders saves by their `lastPlayed` field, then by file modification
+time and filename to break ties. It refuses to proceed if a matching entry is a
+symlink, malformed, lacks a valid timestamp, or has inconsistent game IDs. It
+checks metadata again before deleting; run it only when no other process is
+modifying those exports. Unrelated names are untouched. The operation is not
+transactional: a filesystem error during deletion can leave a partial cleanup.
+
+## Localization scripts
 
 Canonical ARB layout rules:
 - Keys are split by deterministic key hash (not by file size).
@@ -40,8 +67,15 @@ dart run scripts/find_translatable_strings.dart --hash-shards=32
 Notes:
 - Additive sync is the default: existing translated values are preserved and
   dead source keys are not pruned automatically.
-- `--prune-dead` is opt-in and removes only non-metadata keys absent from the
-  current extraction; review `--json` output and generated-template omissions first.
+- `--prune-dead` requires a full scan. Combining it with `--glob` fails before
+  writing any catalogs. Review generated templates and the resulting diff.
+- Existing translations referenced by Dart literals, including adjacent strings
+  and gender variants of referenced base keys, survive pruning even when the
+  extractor misses a wrapper. This extra check runs only during pruning and
+  does not add arbitrary internal strings to the translation queue.
+- The extractor includes `type_name` and every `encounter_name` from
+  `assets/xml/creatures.xml`. To review just that source and its loader, use
+  `--json --glob=creature/creature_type_xml.dart`.
 - Detects wrapper literals plus random-list literals (`.random`, `[lcsRandom(...)]`).
 - Detects `LcsI18n.tr(...)` literals used for dynamic inserted values.
 - Detects `LcsI18n.processString(...)` templates, including triple-quoted multiline templates, as one complete catalog key. Use that form for generated multi-paragraph prose; do not concatenate translated paragraphs before layout.

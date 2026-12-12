@@ -13,6 +13,7 @@ import 'package:lcs_new_age/newspaper/display_news.dart';
 import 'package:lcs_new_age/newspaper/news_story.dart';
 import 'package:lcs_new_age/politics/alignment.dart';
 import 'package:lcs_new_age/saveload/load_cpc_images.dart';
+import 'package:lcs_new_age/utils/lcsrandom.dart';
 
 import 'test_support.dart';
 
@@ -180,7 +181,7 @@ void main() {
     expect(adoption, contains('concordou em adotar'));
     expect(adoption, contains('&RSecretário de Estado&w'));
     expect(adoption, contains('&RRoe&w'));
-    expect(adoption, contains('&GLiberal de Elite&w políticas.'));
+    expect(adoption, contains('políticas &Gliberais de elite&w.'));
 
     final vicePresident = _presidentRender(
       'News from our {gender} in the White House: Under '
@@ -275,6 +276,29 @@ void main() {
     expect(losAngelesStory.body, startsWith('Los Angeles, Califórnia -'));
   });
 
+  testWidgets('animal release reports do not accuse the squad of abuse', (
+    tester,
+  ) async {
+    final site = await _addStorySite('Los Angeles, CA');
+    addTearDown(() => gameState.cities.remove(site.city));
+
+    reseedRNG(seed: 97);
+    console.injectKey('Enter');
+    final story = NewsStory.unpublished(NewsStories.squadSiteAction)
+      ..publication = Publication.times
+      ..page = 40
+      ..loc = site
+      ..drama = [Drama.freeRabbits, Drama.unlockedDoor];
+
+    await displayStory(story, null);
+
+    expect(
+      story.body,
+      contains('manipulação indevida de animais de laboratório'),
+    );
+    expect(story.body, isNot(contains('maus-tratos a animais de laboratório')));
+  });
+
   test('PT-450 workplace article uses business head, not surname', () {
     final city = City('Seattle, WA', 'SEA', 'Test city');
     gameState.cities.add(city);
@@ -332,7 +356,7 @@ String _presidentRender(
     'oldLast': 'Roe',
     'lastName': 'Roe',
     'newFirstLast': 'Alex Roe',
-    'alignment': LcsI18n.tr('Elite Liberal'),
+    'alignment': LcsI18n.tr('Elite Liberal (policy adjective)'),
     'positionColor': 'R',
     'lastNameColor': 'R',
     'oldLastColor': 'R',

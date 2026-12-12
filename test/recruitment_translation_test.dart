@@ -77,7 +77,7 @@ void main() {
     expect(
       '"$firstLine $secondLine"',
       equals(
-        '"O sistema prisional não ajuda criminosos fornecendo reabilitação, então quando são libertados, a maioria se torna criminosos novamente."',
+        '"O sistema prisional não oferece reabilitação às pessoas presas, por isso, após a soltura, a maioria volta a cometer crimes."',
       ),
     );
     expect(LcsI18n.tr('"What?"'), equals('"O quê?"'));

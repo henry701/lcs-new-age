@@ -416,7 +416,8 @@ Future<void> printNews(LootType li, Iterable<Creature> publishers) async {
           }
           return best;
         });
-    String leadersName = leader?.name ?? "The squad";
+    String leadersName =
+        leader?.name ?? LcsI18n.tr("guardian collective author");
     String article = switch (skillUsed) {
       Skill.writing => LcsI18n.tr("guardian article"),
       Skill.persuasion => LcsI18n.tr("guardian stream"),

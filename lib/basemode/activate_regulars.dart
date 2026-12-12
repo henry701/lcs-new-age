@@ -1160,7 +1160,8 @@ void _activityFooter(Creature cr, {bool visible = true}) {
           23,
           3,
           midGray,
-          "Quickly and safely gains experience for \$30/day.",
+          "Quickly and safely gains experience for {price}/day.",
+          params: {"price": LcsI18n.currencyAmount(30)},
         );
       case ActivityType.writeGuardian:
         mvaddstrc(23, 3, midGray, "Uses Writing and various knowledge skills.");

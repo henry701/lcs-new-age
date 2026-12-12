@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:collection/collection.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:lcs_new_age/basemode/activities.dart';
 import 'package:lcs_new_age/basemode/blind_time_log.dart';
 import 'package:lcs_new_age/common_actions/common_actions.dart';
@@ -56,7 +57,7 @@ Future<void> advanceDay() async {
   await _doRent();
   await meetWithPotentialRecruits();
   if (!disbanding) await doDates();
-  await _ageThings();
+  await ageThings();
   await runNewsCycle();
   cleanGoneSquads();
   await siegeTurn();
@@ -273,7 +274,8 @@ Future<void> _carUpSquad(Squad squad, List<Vehicle> vehiclesInUse) async {
   }
 }
 
-Future<void> _ageThings() async {
+@visibleForTesting
+Future<void> ageThings() async {
   gameState.date = gameState.date.add(const Duration(days: 1));
   for (Creature c in pool) {
     c.stunned = 0;
@@ -285,6 +287,7 @@ Future<void> _ageThings() async {
           c.permanentHealthDamage = c.permanentHealthDamage + 1;
         } else {
           c.die();
+          erase();
           mvaddstrc(
             8,
             1,
@@ -301,6 +304,7 @@ Future<void> _ageThings() async {
     }
     if (month == c.birthDate.month && day == c.birthDate.day) {
       if (!disbanding && canSeeThings) {
+        erase();
         mvaddstrc(
           8,
           1,
@@ -325,6 +329,7 @@ Future<void> _ageThings() async {
           if (!c.imprisoned) {
             c.location = c.base;
           }
+          erase();
           mvaddstrc(
             8,
             1,

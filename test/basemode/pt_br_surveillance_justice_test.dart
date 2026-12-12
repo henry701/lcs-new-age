@@ -12,7 +12,11 @@ import 'package:lcs_new_age/location/site.dart';
 
 import '../test_support.dart';
 
-String row(int y) => console.buffer[y].map((c) => c.glyph).join().trimRight();
+String row(int y, [int start = 0, int? end]) => console.buffer[y]
+    .getRange(start, end ?? console.width)
+    .map((c) => c.glyph)
+    .join()
+    .trim();
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -50,8 +54,8 @@ void main() {
       () {
         warehouse.extraHeatFromCorps = example.heat;
         printSafehouseSecurityBox(warehouse);
-        expect(row(12), contains(example.first));
-        expect(row(13), contains(example.second));
+        expect(row(12, 2, 18), example.first);
+        expect(row(13, 2, 18), example.second);
         expect(console.buffer[12][18].glyph, '│');
         expect(console.buffer[13][18].glyph, '│');
       },
@@ -81,7 +85,7 @@ void main() {
           ),
         );
         await reviewMode(ReviewMode.justice);
-        expect(row(2), contains(example.expected));
+        expect(row(2, 57), example.expected);
         expect(row(2), isNot(contains('Month')));
         expect(row(2).length, lessThanOrEqualTo(console.width));
       },
@@ -92,15 +96,15 @@ void main() {
     warehouse.extraHeatFromCorps = 4;
     printSafehouseSecurityBox(warehouse);
     expect(row(12), contains('└────────────────┘'));
-    expect(row(13).trim(), isEmpty);
+    expect(row(13), isEmpty);
   });
 
   test('English surveillance and justice labels remain readable', () async {
     await LcsI18n.initialize('en_US');
     warehouse.extraHeatFromCorps = 14;
     printSafehouseSecurityBox(warehouse);
-    expect(row(12), contains('Overt'));
-    expect(row(13), contains('Surveillance'));
+    expect(row(12, 2, 18), 'Overt');
+    expect(row(13, 2, 18), 'Surveillance');
 
     pool.add(
       Creature()
@@ -117,6 +121,6 @@ void main() {
       ),
     );
     await reviewMode(ReviewMode.justice);
-    expect(row(2), contains('DEATH ROW: 28 months'));
+    expect(row(2, 57), 'DEATH ROW: 28 months');
   });
 }

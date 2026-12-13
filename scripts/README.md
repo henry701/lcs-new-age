@@ -1,5 +1,13 @@
 # Project Scripts
 
+## Headless playtest
+
+Start with `dart scripts/playtest.dart brief "$save"` for an offline summary.
+Use `dart scripts/playtest.dart roster "$save" 'Site47|persuasion'` to find people.
+For a live session, `dart scripts/playtest.dart "$session"` reads the screen and
+prints the ID needed for the next key. See the [short controller guide](../findings-doc/headless-playtest.md#compact-controller)
+for guarded batches, row changes, full maps and handoffs.
+
 ## Clean up save exports
 
 `scripts/cleanup_save_exports.dart` identifies `lcsna_*.json` files directly in

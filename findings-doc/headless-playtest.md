@@ -1,5 +1,96 @@
 # Headless playtest capture
 
+## Compact controller
+
+Run from the repository root after `flutter pub get`. The controller prints
+Portuguese summaries. It never opens a game, imports an export or edits a save.
+
+### Start offline
+
+```bash
+dart scripts/playtest.dart brief "$save"
+dart scripts/playtest.dart brief "$save" "$previous"
+dart scripts/playtest.dart roster "$save" 'Site47|persuasion|sleeperRecruit'
+```
+
+Use explicit export paths, newest first. Compare before cleaning up older
+exports. The brief separates issue opinion, LCS approval and the elite seats
+needed for victory. A zero-day timer counts as an alert. The saved personal heat
+is a lower bound. Confirm actual heat, availability and threats in the game.
+The roster matches a case-insensitive regex on each displayed row. It shows up
+to 12 living, located Liberals, with juice (`J`) and recruiter (`←`).
+
+### Inspect, then act
+
+Only after resuming play, use the confirmed headless session on a
+`?playtest=1` page. See [bridge setup](#bridge-setup) for launch settings.
+Only one controller should operate a campaign. The session lock covers this
+script across checkouts on the same account. Other tools can still send keys.
+
+```bash
+dart scripts/playtest.dart "$session"
+dart scripts/playtest.dart "$session" --menu
+dart scripts/playtest.dart "$session" --full
+```
+
+The first field is a checksum of the session and exact console text. Copy it
+from the screen you inspected into `id`. It detects changed text, not hidden
+state or a return to identical text. The following are **independent examples**
+starting at the Portuguese title screen. Use the first for an unfamiliar menu.
+
+```bash
+dart scripts/playtest.dart "$session" "$id" o
+dart scripts/playtest.dart "$session" "$id" o 'OPÇÕES DE JOGO' i 'OPÇÕES DE INTERFACE'
+```
+
+- Default output omits right padding. Small changes use `Δ` with 1-based row
+  numbers, e.g. `5|texto` replaces row 5 and `5|-` clears it. A round trip can
+  return `= mesma tela`. Read again without a key if you lack the previous view.
+- Append `--menu` for shortcut rows only on known menus. It may omit warnings,
+  instructions and unlabeled choices. Use `--full` for maps, alignment or bug
+  evidence. The 25 original rows follow the header. For a blank screen, keep
+  that capture before any further input.
+- Batch only known menu transitions. Every key in a multi-key command needs a
+  resulting screen regex. A single key without a regex only checks for a stable
+  change. Stop on any error. Keys already sent may have taken effect. A `?`
+  after a key means delivery is uncertain. Inspect the screen before deciding.
+
+### Guarded JSON plans
+
+Use `dart scripts/playtest.dart "$session" "$id" --plan plan.json` or
+`--plan -` for stdin. The controller accepts the guarded subset of the old
+`lcs-batch.mjs` plans. For example, from the Portuguese title screen
+
+```json
+{
+  "stops": ["Alerta", "Confirma"],
+  "steps": [
+    {"before":"Seleção de Idioma", "choice":"([A-Z]) - Opções de Jogo", "after":"OPÇÕES DE JOGO"},
+    {"before":"OPÇÕES DE JOGO", "key":"i", "after":"OPÇÕES DE INTERFACE"}
+  ]
+}
+```
+
+Use 1–30 steps. Patterns are case-sensitive Unicode regexes on the untrimmed
+buffer. A leading `(?m)` enables multiline anchors. A choice must match once
+and capture a single alphanumeric key in group 1. The entire plan is checked
+before input. Each step checks the screen again when queuing the key through
+the bridge. It waits for two identical changed readings. Defaults are
+`pollMs=120` and `timeoutMs=5000`. Stops apply to observed frames. Very short
+transitions may be missed. Unchanged screens and automatic retries are disabled.
+
+### Handoff
+
+Keep one short note per campaign. Replace the checkpoint, date, export path
+and checksum, build, live session if any, last confirmed action, next decision
+and unresolved findings at each export. Recompute totals with `brief`.
+Keep history separate. For [open translation checks](README.md#next-pt-br-playthrough),
+record the actual keys and full text, including any unexpected screen.
+
+Run offline tests with `flutter test test/scripts test/console_playtest_input_test.dart`.
+
+## Bridge setup
+
 The Flutter web build exposes an opt-in DOM bridge for automation. Start the
 web server as usual, then open:
 

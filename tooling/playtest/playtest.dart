@@ -4,11 +4,11 @@ import 'dart:io';
 import 'src/playtest_brief.dart';
 import 'src/playtest_screen.dart';
 
-const _usage = '''dart scripts/playtest.dart brief EXPORT [ANTERIOR]
-dart scripts/playtest.dart roster EXPORT FILTRO
-dart scripts/playtest.dart SESSÃO [--menu|--full]
-dart scripts/playtest.dart SESSÃO ID TECLA [RESULTADO [TECLA RESULTADO]...] [--menu|--full]
-dart scripts/playtest.dart SESSÃO ID --plan ARQUIVO [--menu|--full]''';
+const _usage = '''dart tooling/playtest/playtest.dart brief EXPORT [ANTERIOR]
+dart tooling/playtest/playtest.dart roster EXPORT FILTRO
+dart tooling/playtest/playtest.dart SESSÃO [--menu|--full]
+dart tooling/playtest/playtest.dart SESSÃO ID TECLA [RESULTADO [TECLA RESULTADO]...] [--menu|--full]
+dart tooling/playtest/playtest.dart SESSÃO ID --plan ARQUIVO [--menu|--full]''';
 
 class _Browser {
   _Browser(this.session);
@@ -23,7 +23,7 @@ class _Browser {
       'agent-browser',
       [
         '--config',
-        File.fromUri(Platform.script.resolve('../agent-browser.json')).path,
+        File.fromUri(Platform.script.resolve('agent-browser.json')).path,
         '--session',
         session,
         '--json',

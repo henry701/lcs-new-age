@@ -5,7 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   late Directory downloads;
-  final script = File('scripts/cleanup_save_exports.dart').absolute.path;
+  final script = File(
+    'tooling/playtest/cleanup_save_exports.dart',
+  ).absolute.path;
 
   setUp(() async {
     downloads = Directory.systemTemp.createTempSync('lcs-save-cleanup-');

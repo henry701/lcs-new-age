@@ -17,7 +17,7 @@ void main(List<String> args) {
           directory = args[++i];
         case '--help':
           stdout.writeln(
-            'Usage: dart run scripts/cleanup_save_exports.dart '
+            'Usage: dart run tooling/playtest/cleanup_save_exports.dart '
             '[--directory PATH] [--apply]\n'
             'Lists old lcsna_*.json exports. --apply permanently deletes them.',
           );

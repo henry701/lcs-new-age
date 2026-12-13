@@ -1,37 +1,6 @@
 # Project Scripts
 
-## Headless playtest
-
-Start with `dart scripts/playtest.dart brief "$save"` for an offline summary.
-Use `dart scripts/playtest.dart roster "$save" 'Site47|persuasion'` to find people.
-For a live session, `dart scripts/playtest.dart "$session"` reads the screen and
-prints the ID needed for the next key. See the [short controller guide](../findings-doc/headless-playtest.md#compact-controller)
-for guarded batches, row changes, full maps and handoffs.
-
-## Clean up save exports
-
-`scripts/cleanup_save_exports.dart` identifies `lcsna_*.json` files directly in
-`~/Downloads`, validates their save metadata, and keeps the most recently played
-export. This is a **global** cleanup across campaigns, not one save per campaign.
-Use `--directory PATH` to choose a different folder; subdirectories are not scanned.
-
-```bash
-# Preview the files that would be deleted; this is the default
-dart run scripts/cleanup_save_exports.dart
-
-# Permanently delete all matching exports except the newest
-dart run scripts/cleanup_save_exports.dart --apply
-
-# Preview a different directory
-dart run scripts/cleanup_save_exports.dart --directory /path/to/exports
-```
-
-The script orders saves by their `lastPlayed` field, then by file modification
-time and filename to break ties. It refuses to proceed if a matching entry is a
-symlink, malformed, lacks a valid timestamp, or has inconsistent game IDs. It
-checks metadata again before deleting; run it only when no other process is
-modifying those exports. Unrelated names are untouched. The operation is not
-transactional: a filesystem error during deletion can leave a partial cleanup.
+See [playtest tools](../tooling/playtest/README.md) for headless controls and save export cleanup.
 
 ## Localization scripts
 

@@ -68,5 +68,5 @@ state and hybrid GUI agents:
 
 - `findings.md`: prioritized findings with evidence and reproduction steps
 - `play-log.md`: explored paths and observed screens
-- `headless-playtest.md`: DOM buffer and option-capture workflow for automation
+- [Playtest tools](../tooling/playtest/README.md) and [headless observations](headless-playtest.md)
 - `screenshots/`: visual evidence referenced by the findings

@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lcs_new_age/politics/views.dart';
 
-import '../../scripts/src/playtest_screen.dart';
+import '../src/playtest_screen.dart';
 
 void main() {
   const menu = '  Escolha   \nA - Nome\nB - Outra\nC - Caixa\nD - Sair\n     ';
@@ -221,7 +221,7 @@ void main() {
     }
 
     Future<ProcessResult> brief(File file, [File? old]) => Process.run('dart', [
-      'scripts/playtest.dart',
+      'tooling/playtest/playtest.dart',
       'brief',
       file.path,
       if (old != null) old.path,
@@ -258,7 +258,7 @@ void main() {
       'filters the roster by activity without dumping the rest of the team',
       () async {
         final result = await Process.run('dart', [
-          'scripts/playtest.dart',
+          'tooling/playtest/playtest.dart',
           'roster',
           save('team').path,
           'PERSUASION',

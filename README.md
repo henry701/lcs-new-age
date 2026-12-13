@@ -33,7 +33,8 @@ Liberal Crime Squad: New Age welcomes the efforts of Liberal Freedom Fighters wh
 
 ## Testing
 
-Run tests with `flutter test`.
+Run game tests with `flutter test`. Include the [playtest tools](tooling/playtest/README.md)
+with `flutter test test tooling/playtest/test`.
 
 Run focused suites with:
 `flutter test test/politics/alignment_test.dart test/utils/interface_options_test.dart`

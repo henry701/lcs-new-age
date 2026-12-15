@@ -166,19 +166,19 @@ Future<bool> completeRecruitMeeting(RecruitmentSession r, Creature p) async {
   final locationInfo = inPerson
       ? LcsI18n.tr(r.recruit.location!.name)
       : LcsI18n.tr("via video chat.");
-  mvaddstrcFitted(
+  final fundsText = fundsDisplayText();
+  mvaddstrc(
     0,
     0,
     lightGray,
-    "Meeting with {name}, {type}, {location}",
-    60,
-    params: {
-      "name": recruitName,
-      "type": LcsI18n.tr(r.recruit.type.name),
-      "location": locationInfo,
-    },
+    _fitRecruitmentMeetingHeader(
+      name: recruitName,
+      type: LcsI18n.tr(r.recruit.type.name),
+      location: locationInfo,
+      maxWidth: console.width - strLenX(fundsText) - 2,
+    ),
+    noTranslate: true,
   );
-
   setColor(lightGray);
   printFunds();
 
@@ -424,6 +424,92 @@ Future<bool> completeRecruitMeeting(RecruitmentSession r, Creature p) async {
     }
     if (c == Key.d) return true;
   }
+}
+
+const _meetingHeaderTemplate = "Meeting with {name}, {type}, {location}";
+const _compactMeetingHeaderTemplate =
+    "Meeting with {name}, {type}, {location} (compact header)";
+const _meetingTypeConnectors = {"de", "do", "da", "dos", "das", "e"};
+
+List<String> _meetingTypeVariants(String type) {
+  final variants = <String>[type];
+  final words = type.trim().split(RegExp(r'\s+'));
+  for (var count = words.length - 1; count > 0; count--) {
+    if (_meetingTypeConnectors.contains(words[count - 1].toLowerCase())) {
+      continue;
+    }
+    variants.add(words.take(count).join(' '));
+  }
+  return variants;
+}
+
+String _fitRecruitmentMeetingHeader({
+  required String name,
+  required String type,
+  required String location,
+  required int maxWidth,
+}) {
+  String render(String template, String typeLabel) => LcsI18n.processString(
+    template,
+    {"name": name, "type": typeLabel, "location": location},
+  );
+
+  final templates = [_meetingHeaderTemplate, _compactMeetingHeaderTemplate];
+  for (final template in templates) {
+    final candidate = render(template, type);
+    if (strLenX(candidate) <= maxWidth) return candidate;
+  }
+
+  final typeVariants = _meetingTypeVariants(type);
+  final shortenedTypes = typeVariants.skip(1);
+  for (final template in templates) {
+    for (final typeLabel in shortenedTypes) {
+      final candidate = render(template, typeLabel);
+      if (strLenX(candidate) <= maxWidth) return candidate;
+    }
+  }
+
+  const typeMarker = "\uE000";
+  for (final template in templates) {
+    final probe = LcsI18n.processString(template, {
+      "name": name,
+      "type": typeMarker,
+      "location": location,
+    });
+    if (!probe.contains(typeMarker)) continue;
+    final typeBudget = maxWidth - (strLenX(probe) - 1);
+    if (typeBudget < 1) continue;
+    final candidate = render(template, fitConsoleText(type, typeBudget));
+    if (strLenX(candidate) <= maxWidth) return candidate;
+  }
+
+  final shortest = render(templates.last, typeVariants.last);
+  final locationIndex = location.isEmpty ? -1 : shortest.lastIndexOf(location);
+  if (locationIndex > 0) {
+    final suffix = shortest.substring(locationIndex + location.length).trim();
+    final suffixWidth = strLenX(suffix);
+    final prefixBudget =
+        maxWidth - strLenX(location) - suffixWidth - (suffix.isEmpty ? 1 : 2);
+    if (prefixBudget >= 1) {
+      final prefix = shortest.substring(0, locationIndex).trimRight();
+      final fittedPrefix = fitConsoleText(prefix, prefixBudget);
+      final result = StringBuffer(fittedPrefix);
+      if (suffix.isEmpty) {
+        result
+          ..write(' ')
+          ..write(location);
+      } else {
+        result
+          ..write(' ')
+          ..write(location)
+          ..write(' ')
+          ..write(suffix);
+      }
+      final candidate = result.toString();
+      if (strLenX(candidate) <= maxWidth) return candidate;
+    }
+  }
+  return fitConsoleText(shortest, maxWidth);
 }
 
 // Prompt to turn new recruit into a sleeper

@@ -134,13 +134,16 @@ Future<void> doActivityTeach(List<Creature> teachers) async {
       }
     }
     if (workload == 0) {
-      await showMessage(
-        "{name} has no students and will stop {activity}.",
-        params: {
-          "name": teacher.name,
-          "activity": teacher.activity.description,
-        },
-      );
+      final messageTemplate = switch (teacher.activity.type) {
+        ActivityType.teachLiberalArts =>
+          "{name} has no students and will stop Teaching Liberal Arts.",
+        ActivityType.teachCovert =>
+          "{name} has no students and will stop Teaching Covert Ops.",
+        ActivityType.teachFighting =>
+          "{name} has no students and will stop Teaching Fighting.",
+        _ => throw StateError("Unexpected teaching activity."),
+      };
+      await showMessage(messageTemplate, params: {"name": teacher.name});
       teacher.activity = Activity(ActivityType.none);
     }
   }

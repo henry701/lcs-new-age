@@ -234,6 +234,7 @@
   "{name} can manage {subordinateCount} more {subordinateLabel}, and has {meetingCount} {meetingLabel} scheduled.": "{name} pode gerenciar mais {subordinateCount} {subordinateLabel} e tem {meetingCount} {meetingLabel} na agenda.",
   "{name} crashed the {target}.": "{name} derrubou o {target}.",
   "{name} explains why {pronoun} disagrees.": "{name} explica por que {pronoun} discorda.",
+  "{name} has no students and will stop Teaching Liberal Arts.": "{name} não tem alunos e vai parar de ensinar Artes Liberais.",
   "{name} is haunted by the memory of the {action}.": "{name} fica assombrado pela lembrança do {action}.",
   "{name} is immune to the attack!": "{name} é imune ao ataque!",
   "{name} is quickly blocked.": "{name} é rapidamente bloqueado.",

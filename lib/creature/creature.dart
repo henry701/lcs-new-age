@@ -255,7 +255,8 @@ class Creature {
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
-  bool get hospitalized => site?.type == SiteType.universityHospital;
+  bool get hospitalized =>
+      !sleeperAgent && site?.type == SiteType.universityHospital;
   bool get away => hospitalized || vacationDaysLeft > 0 || hidingDaysLeft > 0;
   @JsonKey(includeFromJson: false, includeToJson: false)
   bool get inTown => vacationDaysLeft == 0 && hidingDaysLeft == 0;

@@ -172,25 +172,25 @@
     },
     {
       "file": "creature/creature.dart",
-      "line": 556,
+      "line": 557,
       "text": "${skill.name} check: $result >= $difficulty",
       "reason": "Developer diagnostic or commented-out diagnostic; never rendered to players."
     },
     {
       "file": "creature/creature.dart",
-      "line": 778,
+      "line": 779,
       "text": "Invalid weapon type passed to giveWeaponAndAmmo: $weaponTypeString",
       "reason": "Developer diagnostic or commented-out diagnostic; never rendered to players."
     },
     {
       "file": "creature/creature.dart",
-      "line": 801,
+      "line": 802,
       "text": "Give weapon: ${weapon.getName()}, stackSize: ${weapon.stackSize}",
       "reason": "Developer diagnostic or commented-out diagnostic; never rendered to players."
     },
     {
       "file": "creature/creature.dart",
-      "line": 934,
+      "line": 935,
       "text": "$name - Fear: $fear, Courage: $courage",
       "reason": "Developer diagnostic or commented-out diagnostic; never rendered to players."
     },
@@ -262,37 +262,37 @@
     },
     {
       "file": "daily/advance_day.dart",
-      "line": 856,
+      "line": 857,
       "text": "ribs(${b.ribs}/${b.maxRibs})",
       "reason": "Developer diagnostic or commented-out diagnostic; never rendered to players."
     },
     {
       "file": "daily/advance_day.dart",
-      "line": 866,
+      "line": 867,
       "text": "[HOSP] ${p.name} day=${p.daysHospitalized} ",
       "reason": "Developer diagnostic or commented-out diagnostic; never rendered to players."
     },
     {
       "file": "daily/advance_day.dart",
-      "line": 867,
+      "line": 868,
       "text": "ct=${clinictime(p)} blood=${p.blood}/${p.maxBlood} ",
       "reason": "Developer diagnostic or commented-out diagnostic; never rendered to players."
     },
     {
       "file": "daily/advance_day.dart",
-      "line": 868,
+      "line": 869,
       "text": "med=${medical[p.site]} canon=${identical(canonical, p.site)} ",
       "reason": "Developer diagnostic or commented-out diagnostic; never rendered to players."
     },
     {
       "file": "daily/advance_day.dart",
-      "line": 869,
+      "line": 870,
       "text": "site=${p.site?.idString}(${p.site?.type.name}) ",
       "reason": "Developer diagnostic or commented-out diagnostic; never rendered to players."
     },
     {
       "file": "daily/advance_day.dart",
-      "line": 870,
+      "line": 871,
       "text": "inj=$inj nasty=$nasty",
       "reason": "Developer diagnostic or commented-out diagnostic; never rendered to players."
     },

@@ -382,6 +382,7 @@ Future<void> _squadDepart(Squad s) async {
       c = Key.s;
     } else {
       eraseLine(8);
+      eraseLine(9);
       mvaddstrc(
         8,
         1,

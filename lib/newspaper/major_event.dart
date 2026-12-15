@@ -49,6 +49,34 @@ String translateMilitaryIncident(String incident) {
   return LcsI18n.tr(incident);
 }
 
+/// Builds an AM radio title from context-aware labels.
+///
+/// The generic `Show` translation is a verb in Portuguese (`Mostrar`), while
+/// this generator needs the noun `Programa`.  Keeping the modifier and noun
+/// labels separate lets the Portuguese template also reorder them naturally.
+String localizedAmRadioShowName(String first, String second) {
+  final localizedFirst = switch (first) {
+    "Morning" => LcsI18n.tr("AM radio show modifier: Morning"),
+    "Commuter" => LcsI18n.tr("AM radio show modifier: Commuter"),
+    "Jam" => LcsI18n.tr("AM radio show modifier: Jam"),
+    "Talk" => LcsI18n.tr("AM radio show modifier: Talk"),
+    "Radio" => LcsI18n.tr("AM radio show modifier: Radio"),
+    _ => first,
+  };
+  final localizedSecond = switch (second) {
+    "Swamp" => LcsI18n.tr("AM radio show noun: Swamp"),
+    "Jolt" => LcsI18n.tr("AM radio show noun: Jolt"),
+    "Club" => LcsI18n.tr("AM radio show noun: Club"),
+    "Show" => LcsI18n.tr("AM radio show noun: Show"),
+    "Fandango" => LcsI18n.tr("AM radio show noun: Fandango"),
+    _ => second,
+  };
+  return LcsI18n.processString("AM radio show title: {first} {second}", {
+    "first": localizedFirst,
+    "second": localizedSecond,
+  });
+}
+
 NewsStory randomMajorEventStory() {
   NewsStory ns = NewsStory.unpublished(NewsStories.majorEvent);
   while (true) {
@@ -2370,14 +2398,10 @@ MajorEventContent generateMajorEventContent(
         );
       case View.amRadio:
         FullName shockJock = generateFullName(Gender.male);
-        String showName = LcsI18n.processString("{first} {second}", {
-          "first": LcsI18n.tr(
-            ["Morning", "Commuter", "Jam", "Talk", "Radio"].random,
-          ),
-          "second": LcsI18n.tr(
-            ["Swamp", "Jolt", "Club", "Show", "Fandango"].random,
-          ),
-        });
+        String showName = localizedAmRadioShowName(
+          ["Morning", "Commuter", "Jam", "Talk", "Radio"].random,
+          ["Swamp", "Jolt", "Club", "Show", "Fandango"].random,
+        );
         String shockingBehavior = LcsI18n.tr(switch (laws[Law.freeSpeech]) {
           DeepAlignment.eliteLiberal => [
             "fucked",

@@ -49,6 +49,11 @@ void main() {
     expect(LcsI18n.tr('NursingHome'), equals('Casa de repouso'));
     expect(LcsI18n.tr('White House'), equals('Casa Branca'));
     expect(LcsI18n.tr('Juice Bar'), equals('Bar de Sucos'));
+    expect(LcsI18n.tr('Nuclear Power Plant'), equals('Usina Nuclear'));
+    expect(
+      LcsI18n.tr('Nuclear Waste Center'),
+      equals('Centro de Resíduos Nucleares'),
+    );
     expect(
       LcsI18n.tr('{adjective} {noun} Juice Bar'),
       equals('Bar de Sucos {noun} {adjective}'),

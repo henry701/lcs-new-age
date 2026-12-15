@@ -153,6 +153,59 @@ void main() {
     },
   );
 
+  test('Portuguese base upgrade labels stay distinct on the status row', () {
+    final previousGameState = gameState;
+    final previousActiveSafehouse = activeSafehouse;
+    try {
+      gameState = GameState();
+      final city = City('Seattle, WA', 'SEA', '');
+      gameState.cities = [city];
+      final district = city.addDistrict('Comércio', 'Comércio');
+      final site = Site(SiteType.warehouse, city, district);
+      district.sites.add(site);
+      site
+        ..compound.fortified = true
+        ..compound.videoRoom = true
+        ..compound.hackerDen = true
+        ..businessFront = true;
+      activeSafehouse = site;
+
+      baseModeSquadSafehouseDisplay(site);
+
+      final upgradeRow = _consoleLine(4);
+      expect(upgradeRow, contains('COMPLEXO FORTIFICADO'));
+      expect(upgradeRow, contains('ESTÚDIO DE VÍDEO'));
+      expect(upgradeRow, contains('COVIL DE HACKERS'));
+      expect(upgradeRow, contains('FRENTE DE NEGÓCIOS'));
+      expect(upgradeRow, isNot(contains('ESTÚDIO DE VÍDEO COVIL')));
+      expect(upgradeRow, isNot(contains('HACKERSFRENTE')));
+      expect(upgradeRow, isNot(contains('…')));
+      expect(_consoleCells(4, 21, 24), equals('   '));
+      expect(_consoleCells(4, 40, 42), equals('  '));
+      expect(_consoleCells(4, 58, 60), equals('  '));
+      expect(upgradeRow.length, lessThanOrEqualTo(console.width));
+
+      final bunker = Site(SiteType.bunker, city, district)
+        ..compound.fortified = true
+        ..compound.videoRoom = true
+        ..compound.hackerDen = true;
+      district.sites.add(bunker);
+      activeSafehouse = bunker;
+      erase();
+      baseModeSquadSafehouseDisplay(bunker);
+
+      final discreetRow = _consoleLine(4);
+      expect(discreetRow, contains('LOCALIZAÇÃO OCULTA'));
+      expect(discreetRow, isNot(contains('HACKERSLOCALIZAÇÃO')));
+      expect(discreetRow, isNot(contains('…')));
+      expect(_consoleCells(4, 58, 60), equals('  '));
+      expect(discreetRow.length, lessThanOrEqualTo(console.width));
+    } finally {
+      gameState = previousGameState;
+      activeSafehouse = previousActiveSafehouse;
+    }
+  });
+
   test('Portuguese safehouse names stay inside the security box', () {
     final previousGameState = gameState;
     try {

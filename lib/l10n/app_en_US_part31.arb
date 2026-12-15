@@ -222,6 +222,7 @@
   "{name} can manage {subordinateCount} more {subordinateLabel}, and has {meetingCount} {meetingLabel} scheduled.": "{name} can manage {subordinateCount} more {subordinateLabel}, and has {meetingCount} {meetingLabel} scheduled.",
   "{name} crashed the {target}.": "{name} crashed the {target}.",
   "{name} explains why {pronoun} disagrees.": "{name} explains why {pronoun} disagrees.",
+  "{name} has no students and will stop Teaching Liberal Arts.": "{name} has no students and will stop Teaching Liberal Arts.",
   "{name} is haunted by the memory of the {action}.": "{name} is haunted by the memory of the {action}.",
   "{name} is immune to the attack!": "{name} is immune to the attack!",
   "{name} is quickly blocked.": "{name} is quickly blocked.",

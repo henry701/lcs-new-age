@@ -249,7 +249,6 @@
   "{name} couldn't {action}!": "{name} couldn't {action}!",
   "{name} fiddles with the lock with no luck.": "{name} fiddles with the lock with no luck.",
   "{name} has left the {site}.": "{name} has left the {site}.",
-  "{name} has no students and will stop {activity}.": "{name} has no students and will stop {activity}.",
   "{name} is gone.": "{name} is gone.",
   "{name} is left to be captured.": "{name} is left to be captured.",
   "{name} is still on your tail!": "{name} is still on your tail!",

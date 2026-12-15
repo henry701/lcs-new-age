@@ -59,6 +59,7 @@ Future<void> _selectRecruitTarget(Creature cr) async {
 }
 
 Future<void> soloActivities(bool disbanding) async {
+  eraseLine(9);
   Map<ActivityType, List<Creature>> activities = {};
   for (Creature p in pool) {
     p.income = 0;

@@ -173,34 +173,48 @@ void main() {
     },
   );
 
-  test('long Portuguese daily result messages end with an ellipsis', () {
-    showAdvanceDayMessage(
-      8,
-      1,
-      lightGray,
-      '{squad} decided {site} was too hot to risk.',
-      params: {
-        'squad': 'O Esquadrão do Crime Liberal',
-        'site': 'Estação Velho',
-      },
-    );
+  test('long Portuguese daily result messages wrap without an ellipsis', () {
+    const params = {
+      'squad': 'O Esquadrão do Crime Liberal',
+      'site': 'Estação Velho',
+    };
+    const template = '{squad} decided {site} was too hot to risk.';
+    showAdvanceDayMessage(8, 1, lightGray, template, params: params);
 
-    final line = _consoleLine(8);
-    expect(line, endsWith('…'));
-    expect(line.length, lessThanOrEqualTo(console.width));
+    final lines = [_consoleLine(8).trim(), _consoleLine(9).trim()];
+    expect(
+      lines.where((line) => line.isNotEmpty).join(' '),
+      equals(LcsI18n.processString(template, params)),
+    );
+    expect(lines.join(' '), isNot(contains('…')));
+    for (final line in lines) {
+      expect(line.length, lessThanOrEqualTo(console.width));
+    }
   });
 
-  test('Portuguese squad arrival messages stay inside the console width', () {
+  test('Portuguese squad arrival messages wrap inside the console width', () {
+    const squadName = 'O Esquadrão do Crime Liberal';
+    const siteName = 'Loja de Departamentos de Buckman';
     showSquadArrivalMessage(
-      squadName: 'O Esquadrão do Crime Liberal',
-      siteName: 'Loja de Departamentos de Buckman',
+      squadName: squadName,
+      siteName: siteName,
       sameBase: false,
     );
 
-    final line = _consoleLine(8);
-    expect(line, endsWith('…'));
-    expect(line, contains('O Esquadrão do Crime Liberal chegou ao destino'));
-    expect(line.length, lessThanOrEqualTo(console.width));
+    final lines = [_consoleLine(8).trim(), _consoleLine(9).trim()];
+    expect(
+      lines.where((line) => line.isNotEmpty).join(' '),
+      equals(
+        LcsI18n.processString('{squad} has arrived at {site}.', {
+          'squad': squadName,
+          'site': siteName,
+        }),
+      ),
+    );
+    expect(lines.join(' '), isNot(contains('…')));
+    for (final line in lines) {
+      expect(line.length, lessThanOrEqualTo(console.width));
+    }
   });
 
   test('Portuguese agenda alignment legend is translated and fits one row', () {

@@ -1270,7 +1270,9 @@ Future<void> defeatMessages(
 }
 
 /// Renders a daily-result message without exposing text from the previous
-/// result when the new localized sentence is shorter.
+/// result when the new localized sentence is shorter. Messages that exceed
+/// the console width wrap onto the following row, which callers clear on the
+/// next message or screen redraw.
 void showAdvanceDayMessage(
   int y,
   int x,
@@ -1278,6 +1280,23 @@ void showAdvanceDayMessage(
   String message, {
   Map<String, dynamic>? params,
 }) {
+  final rendered = LcsI18n.processString(message, params);
   eraseLine(y);
-  mvaddstrcFitted(y, x, color, message, console.width - x, params: params);
+  if (y + 1 < console.height) eraseLine(y + 1);
+  final maxWidth = console.width - x;
+  List<String> lines;
+  if (strLenX(rendered) <= maxWidth) {
+    lines = [rendered];
+  } else {
+    try {
+      lines = wrapConsoleText(rendered, maxWidth, maxLines: 2);
+    } on ArgumentError {
+      lines = [fitConsoleText(rendered, maxWidth)];
+    } on StateError {
+      lines = [fitConsoleText(rendered, maxWidth)];
+    }
+  }
+  for (var i = 0; i < lines.length; i++) {
+    mvaddstrc(y + i, x, color, lines[i], noTranslate: true);
+  }
 }

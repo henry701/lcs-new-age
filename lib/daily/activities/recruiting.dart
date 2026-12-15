@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:lcs_new_age/common_display/common_display.dart';
 import 'package:lcs_new_age/common_display/print_creature_info.dart';
 import 'package:lcs_new_age/creature/creature.dart';
@@ -52,21 +53,7 @@ Future<void> doActivityRecruit(Creature cr) async {
     await getKey();
     return;
   } else if (recruitCount == 1) {
-    mvaddstr(
-      11,
-      0,
-      "{name} managed to set up a meeting with ",
-      params: {"name": cr.name},
-    );
-    addstrc(
-      encounter[0].align.color,
-      "{name} {ageGender}",
-      params: {
-        "name": localizedCreatureName(encounter[0]),
-        "ageGender": creatureAgeAndGender(encounter[0]),
-      },
-    );
-    addstrc(lightGray, ".");
+    printRecruitMeetingConfirmation(cr, encounter[0]);
     await getKey();
 
     erase();
@@ -133,6 +120,33 @@ Future<void> doActivityRecruit(Creature cr) async {
     }
     encounter.clear();
   }
+}
+
+@visibleForTesting
+void printRecruitMeetingConfirmation(Creature recruiter, Creature recruit) {
+  final prefix = LcsI18n.processString(
+    "{name} managed to set up a meeting with ",
+    {"name": recruiter.name},
+  );
+  final candidate = LcsI18n.processString("{name} {ageGender}", {
+    "name": localizedCreatureName(recruit),
+    "ageGender": creatureAgeAndGender(recruit),
+  });
+  final suffix = LcsI18n.tr(".");
+  setColor(lightGray);
+  addparagraph(
+    11,
+    0,
+    "{prefix}&{candidateColor}{candidate}&w{suffix}",
+    x2: console.width,
+    params: {
+      "prefix": prefix,
+      "candidateColor": recruit.align.colorKey,
+      "candidate": candidate,
+      "suffix": suffix,
+    },
+    noTranslate: true,
+  );
 }
 
 void _printRecruitFailure(Creature cr, String recruitTypeName) {

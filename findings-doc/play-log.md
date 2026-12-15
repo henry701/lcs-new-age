@@ -9434,3 +9434,43 @@ reached. Captures and source hashes are under
   status page 1; ticket `TICKET-ptbr-agenda-suprema-corte-ingles.md`). Fixes
   pending integration; `lcsna-0ez`/`lcsna-d0j` still pending natural live
   re-encounter. Evidence under `evidence/2026-12-15-8d637772/`.
+
+### Campaign 7524786 continued — 1º/mar–1º/abr/2073
+
+- On 1–15/mar/2073 on builds `8d637772`/`dbd54b1b` the campaign recovered from
+  the Lactadrene story and finished March at 78.84% average with the state
+  near 80%. Fixes verified in game: `lcsna-jbp` (agenda court heading became
+  `SUPREMA`/`CORTE`; `dbd54b1b`), `lcsna-i2o` (`Equip. de Laboratório` complete
+  on lab maps; `23399c55`), `lcsna-99y` (planned-activity messages wrap in two
+  rows; `fc93d4f7`) and `lcsna-8x0` (`vai parar de ensinar Artes Liberais`;
+  `4dcf2169`). New tickets fixed: `lcsna-9gu` (prison line wrap, merged
+  `227e2108`, live replay pending until the monthly prison scene occurs) and
+  `lcsna-d0j` (healthy sleepers at university hospitals no longer discharged;
+  merged `8d637772`, live replay pending). `lcsna-0ez` (long conversation
+  header wrap) also remains pending natural live re-encounter.
+- On 15–25/mar repeated short safe lab/textile raids (Zeke at Genética
+  Lowcourt 87; Romi/Lance at Cosméticos Holder 16 / Confecções Olbermann 25,
+  after a 15→16 lockpick alarm retreat) plus a rare CIA hack by Faye
+  (`intelligence 48.31→54.51`, heat spiked to 28 then cooled) lifted the pauta
+  average past the >80% convention threshold to 80.44% by 25/03/2073, with
+  approval 99.12%, animalResearch 97.90%, genetics 79.02%, funds US$868.
+- On 25/mar–1º/abr the campaign continued daily Zeke/Lance raids and reached the
+  April 1 monthly closing on build `4dcf2169`. Selected by visible text
+  `D - Arquivos corporativos secretos`; published the memorable-memo corporate
+  story (`CORPORATE CORRUPTION EXPOSED`, Lauren Mondale; womensRights +0.023,
+  ceoSalary +11.39, corporateCulture +0.191). Secretary of State Sidebottom
+  resigned and Clarissa Washington became eliteLiberal (Executive 3/4 elite).
+  Congress passed animal welfare (`animalRights moderate→liberal`, laws 14
+  liberal / 11 moderate). A National Convention proposed Amendment XXVIII
+  (one-term limits with immediate elections); states voted 28 Yea / 22 Nay —
+  rejected (34 needed), `termLimitsPassed=false`, no new elections or Court
+  purge. Pautas rose 81.06→81.94%, approval 99.64%, cash US$1068, net assets
+  US$4551. Exports: `…20_43_57-505.json` (28/03), `…20_53_31-130.json`
+  (31/03 pre-closing), final `…20_56_00-155.json` (01/04, US$1068, 42
+  infiltrated, 0 pending sessions, Faye heat 12, Site36 protection 80 /
+  corporate offense 7 / rural 0; remaining loot: 1 corporate file, 1 AM memo,
+  1 cable-news memo, 1 elder-abuse proof). New ticket `lcsna-f95` (residual
+  prompt text on rejected amendment line 24) with fix pending integration.
+  The Dylan Bump monthly prison scene did not fire this closing, so
+  `lcsna-9gu` remains pending live replay. Evidence under
+  `evidence/2026-12-15-4dcf2169/`.

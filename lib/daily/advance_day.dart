@@ -52,7 +52,7 @@ Future<void> advanceDay() async {
     await _advanceSquads();
   }
   await soloActivities(disbanding);
-  if (!disbanding) await _dailyHealing();
+  if (!disbanding) await dailyHealing();
   await dispersalCheck();
   await _doRent();
   await meetWithPotentialRecruits();
@@ -789,7 +789,8 @@ Future<Creature?> _promoteSubordinates(Creature cr) async {
   return newboss;
 }
 
-Future<void> _dailyHealing() async {
+@visibleForTesting
+Future<void> dailyHealing() async {
   // Healing - determine medical support at each location
   Map<Site, int> medical = {}, injuries = {};
   for (Site site in sites) {
@@ -816,7 +817,7 @@ Future<void> _dailyHealing() async {
 
   //HEAL PEOPLE AND TRAIN
   for (Creature p in pool) {
-    bool hospital = p.site?.type == SiteType.universityHospital;
+    bool hospital = p.hospitalized;
     if (hospital) {
       p.daysHospitalized++;
     } else {

@@ -9311,3 +9311,46 @@ reached. Captures and source hashes are under
   width 80, over-wide 0, strict HeadlessChrome 470/470, and no post-locale raw-
   English hits. Evidence is under
   `/home/henry/tmp/agent-tmp/lcs-new-age-playtest/playtester-strategy81-victory-20260825/`.
+
+## 2026-12-15 — Campaign 7524786 pt-BR replay (builds 3fd808a0 and 36ec1a9e)
+
+- Resumed the paused legitimate campaign `7524786` in strict-headless pt-BR on
+  build `3fd808a0` (commit `3fd808a0`), served at `127.0.0.1:7361` with session
+  `lcs-playtest-main`. Imported checkpoint `lcsna_7524786_2073-02-01_pausado.json`
+  through the normal game menu and confirmed 01/fev/2073, US$1096, laws 12
+  liberal / 13 moderate, 25 pautas at 77.25%, approval 96.34%, and campaign state.
+- On 01/fev/2073 moved the AM radio memo to NYC — Condomínios (Site36), set Faye
+  to low-profile, made a short Apoio visit to Parque Gelbart (LA), and verified
+  the district/site/speaker/target prompts in Portuguese:
+  `Para onde o Esquadrão vai?`, `Qual Liberal vai falar?`, `A quem?`.
+  Advanced one day to 02/fev/2073 and handled all seven pending recruitment
+  meetings with `B`; no blank screen. Restored Apoio tasks and exported
+  `lcsna_presidente_2026_12_15-14_35_36-519.json`
+  (SHA-256 `ec34ab50c4fd5c5babea5019a3b0e4d0a16e6c901e5335c07586cf0715026475`).
+- Logged three new findings with tickets and beads: `lcsna-pgz` (base upgrade
+  labels collide), `lcsna-des` (recruitment meeting header truncates location
+  and touches `Dinheiro`), and `lcsna-4tf` (stolen vehicle color agreement).
+  Fix agents implemented them in isolated worktrees and the orchestrator merged
+  each atomically into `feature/localization`: `ecffee08` (base labels),
+  `840cee38` (vehicle color), `67cfe66f` (meeting header). Combined targeted
+  tests (145), full suite (969/969), analysis, catalog and prefix checks passed.
+- Rebuilt `36ec1a9e` at `127.0.0.1:7362` (`main.dart.js` SHA-256
+  `137091a5c571e1273d38495fa5e001fa7f42ca5fbffb70a64efd2be1dcc4629a`),
+  imported the pinned 02/fev checkpoint via the menu and confirmed pt-BR and
+  date. Verified in game: Site47 row 4 shows `ESTÚDIO DE VÍDEO  COVIL DE
+  HACKERS`; squad C vehicle menu shows `Picape Vermelha` / `Van Vermelha`;
+  recruitment headers preserve name/location and separate `Dinheiro`. Also
+  tested `D - Interromper as reuniões` on Ransom Chung after six `B` meetings:
+  returned directly to base in 03/fev/2073 with no blank screen; six recruitment
+  sessions remain. Exported
+  `lcsna_presidente_2026_12_15-15_09_22-955.json`
+  (SHA-256 `eb2b92b073ff5c7362596fcfc9678f64416a46df8bc9eef437398000cbb53664`):
+  03/fev/2073, US$1097, approval 97.46%, pautas 77.25%; Faye heat 10@Site47,
+  Anya heat 1@Site108; five publicists on `writeGuardian`, Sanders sleeper at
+  Site107, Apoio restored. Evidence under
+  `/home/henry/tmp/agent-tmp/lcs-new-age-playthrough/evidence/2026-12-15-3fd808a0/`
+  and `.../evidence/2026-12-15-36ec1a9e/`.
+- Queued status: slogan intact in campaign screen/exports but typed disposable
+  test still pending; site/conversation prompts verified pt-BR; blank screen not
+  reproduced with B or D on these builds. No new issues logged in the second
+  session; campaign remains paused at 03/fev/2073, no victory yet.

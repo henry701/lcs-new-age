@@ -5,25 +5,31 @@ build, played in Brazilian Portuguese.
 
 ## Next pt-BR playthrough
 
-Keep both reports below in the reproduction queue. Record the build commit,
-locale, keys pressed and visible console text at each step. A passing automated
-test alone does not close either report.
+Record the build commit, locale, keys pressed and visible console text at each
+step. A passing automated test alone does not close a playtest report.
 
-1. **Custom slogan loses its final letter (unconfirmed).** When the player
-   next changes the slogan, compare the submitted text with the base screen,
-   the next ordinary save and a newspaper quotation. In a disposable game,
-   enter `Liberdade em todas as frentes` using the base's S option, then
-   save and reopen it. Check where, if anywhere, the final `s` disappears.
-   Keep custom text exactly as typed.
-2. **Site and conversation prompts appear in English (unconfirmed).** Check
-   both district and site selection. At a site with multiple squad members and
-   contacts, press T and check both selection screens. Expect
-   `Para onde o Esquadrão vai?`, `Qual Liberal vai falar?` and `A quem?`.
-   Record which screen and which prompt reverted to English, if any.
+1. **Custom slogan loses its final letter (typed-input test pending).** The
+   campaign base screen and exports of 01–03/fev/2073 retain the full
+   `Liberdade em todas as frentes` with the final `s`; no loss was observed
+   there. Still run the disposable-game test: enter
+   `Liberdade em todas as frentes` using the base's S option, save and reopen,
+   and compare with a newspaper quotation. Keep custom text exactly as typed.
+2. **Site and conversation prompts** — verified in game on `3fd808a0`
+   (Parque Gelbart, LA, 01/fev/2073): district/site selection showed
+   `Para onde o Esquadrão vai?`, speaker selection showed `Qual Liberal vai
+   falar?`, and target selection showed `A quem?`, with localized headers and
+   target rows. No English prompt was observed.
+3. **Blank screen after recruitment** — not reproduced on `3fd808a0` with
+   `B` across seven meetings (01→02/fev/2073), nor on `36ec1a9e` with `D` on
+   the final meeting (02→03/fev/2073): both returned directly to the next
+   meeting or the base. The original report remains open for the older build
+   cause; if it recurs, capture the console text and display before pressing
+   another key.
 
-Separately, the **blank screen after recruitment** remains open. After B or
-D, note whether the next screen is the base or a news story. If the screen
-is blank, capture the console text and display before pressing another key.
+The 2026-12-15 pt-BR replay also resolved and verified three layout/grammar
+tickets in game on `36ec1a9e`: base upgrade labels (`lcsna-pgz`), recruitment
+meeting headers (`lcsna-des`) and stolen vehicle color agreement
+(`lcsna-4tf`). Details are in `play-log.md`.
 
 ## Sessions
 
@@ -41,6 +47,8 @@ is blank, capture the console text and display before pressing another key.
 - Latest bounded route: 2026-08-24 strict-headless Portuguese Strategy 61 r3
   replay, recorded in `play-log.md`; it reached a durable May 1 checkpoint with
   no natural victory, game-over, or new ticket.
+- Latest campaign replay: 2026-12-15 resumed campaign `7524786` in pt-BR on
+  builds `3fd808a0` and `36ec1a9e`, 01–03/fev/2073; recorded in `play-log.md`.
 
 ## Lightweight agent method
 

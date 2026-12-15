@@ -252,18 +252,18 @@ void printLocation(Site loc) {
       }
     }
     if (loc.compound.fortified) {
-      mvaddstrc(4, 1, white, "FORTIFIED COMPOUND");
+      mvaddstrcFitted(4, 1, white, "FORTIFIED COMPOUND", 21);
     }
     if (loc.compound.videoRoom) {
-      mvaddstrc(4, 24, lightBlue, "VIDEO STUDIO");
+      mvaddstrcFitted(4, 24, lightBlue, "VIDEO STUDIO", 16);
     }
     if (loc.compound.hackerDen) {
-      mvaddstrc(4, 41, blue, "HACKER DEN");
+      mvaddstrcFitted(4, 42, blue, "HACKER DEN", 16);
     }
     if (loc.businessFront) {
-      mvaddstrc(4, 56, pink, "BUSINESS FRONT");
+      mvaddstrcFitted(4, 60, pink, "BUSINESS FRONT", 20);
     } else if (loc.discreet) {
-      mvaddstrc(4, 56, darkGray, "HIDDEN LOCATION");
+      mvaddstrcFitted(4, 60, darkGray, "HIDDEN LOCATION", 20);
     }
     if (loc.compound.cameras) {
       if (loc.siege.underSiege && loc.siege.camerasOff) {

@@ -349,15 +349,15 @@ void printTopSkills(
     String value;
     if (knowledge > i + 2) {
       if (levelXP < 100) {
-        final paddedLevel = levelXP < 10 ? '0' : '';
+        final xpPadding = levelXP < 10 ? '0' : '';
         value =
-            (StringBuffer(levelXP)
+            (StringBuffer(level)
                   ..write('.')
-                  ..write(paddedLevel)
+                  ..write(xpPadding)
                   ..write(levelXP))
                 .toString();
       } else {
-        value = (StringBuffer(levelXP)..write('.99+')).toString();
+        value = (StringBuffer(level)..write('.99+')).toString();
       }
     } else {
       value = "?";

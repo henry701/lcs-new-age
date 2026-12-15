@@ -45,11 +45,35 @@ class Vehicle {
       _ => "{vehicle}",
     };
     final fullName = LcsI18n.processString(template, {
-      "color": LcsI18n.tr(color),
+      "color": _localizedVehicleColor(
+        color,
+        feminine: _feminineVehicleTypes.contains(typeName),
+      ),
       "year": year,
       "vehicle": LcsI18n.tr(vehicle),
     });
     if (!lowercaseFirst || fullName.isEmpty) return fullName;
     return fullName[0].toLowerCase() + fullName.substring(1);
   }
+}
+
+const _feminineVehicleTypes = <String>{
+  VehicleTypeIds.pickup,
+  VehicleTypeIds.stationWagon,
+  VehicleTypeIds.van,
+};
+
+String _localizedVehicleColor(String color, {required bool feminine}) {
+  if (!feminine) return LcsI18n.tr(color);
+  return switch (color) {
+    'Red' => LcsI18n.tr('Red (feminine vehicle color)'),
+    'White' => LcsI18n.tr('White (feminine vehicle color)'),
+    'Blue' => LcsI18n.tr('Blue (feminine vehicle color)'),
+    'Beige' => LcsI18n.tr('Beige (feminine vehicle color)'),
+    'Black' => LcsI18n.tr('Black (feminine vehicle color)'),
+    'Green' => LcsI18n.tr('Green (feminine vehicle color)'),
+    'Orange' => LcsI18n.tr('Orange (feminine vehicle color)'),
+    'Golden' => LcsI18n.tr('Golden (feminine vehicle color)'),
+    _ => LcsI18n.tr(color),
+  };
 }

@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:lcs_new_age/common_display/common_display.dart';
 import 'package:lcs_new_age/common_display/print_creature_info.dart';
 import 'package:lcs_new_age/creature/creature.dart';
@@ -38,24 +39,31 @@ String _localizedCountLabel(int count, String singular, String plural) {
   return count == 1 ? LcsI18n.tr(singular) : LcsI18n.tr(plural);
 }
 
+@visibleForTesting
+void printTalkHeader(Creature speaker, Creature target) {
+  setColor(white);
+  addparagraph(
+    9,
+    1,
+    "{name:white} talks to {target:color} {ageGender}:",
+    x2: console.width,
+    params: {
+      "name": speaker.name,
+      "target": localizedCreatureName(target),
+      "targetColor": target.align.colorKey,
+      "ageGender": creatureAgeAndGender(target),
+    },
+  );
+}
+
 Future<bool> talkOutsideCombat(Creature a, Creature tk) async {
   String optionText(String normal, String naked) => a.indecent ? naked : normal;
   clearSceneAreas();
-  mvaddstrcx(
-    9,
-    1,
-    white,
-    "{name:white} talks to {target:color} {ageGender}:",
-    params: {
-      "name": a.name,
-      "target": localizedCreatureName(tk),
-      "targetColor": tk.align.colorKey,
-      "ageGender": creatureAgeAndGender(tk),
-    },
-  );
+  printTalkHeader(a, tk);
+  final optionsTop = console.y + 1;
 
   addOptionText(
-    console.y + 2,
+    optionsTop,
     1,
     "A",
     optionText(
@@ -64,7 +72,7 @@ Future<bool> talkOutsideCombat(Creature a, Creature tk) async {
     ),
   );
   addOptionText(
-    console.y + 1,
+    optionsTop + 1,
     1,
     "B",
     optionText(
@@ -74,7 +82,7 @@ Future<bool> talkOutsideCombat(Creature a, Creature tk) async {
     enabledWhen: tk.canDate(a),
   );
   addOptionText(
-    console.y + 1,
+    optionsTop + 2,
     1,
     "C",
     optionText(
@@ -86,14 +94,14 @@ Future<bool> talkOutsideCombat(Creature a, Creature tk) async {
   if (tk.type.id == CreatureTypeIds.landlord) {
     if (activeSite?.controller == SiteController.unaligned) {
       addOptionText(
-        14,
+        optionsTop + 3,
         1,
         "D",
         optionText("D - Rent a room.", "D - Rent a room while naked."),
       );
     } else if (activeSite?.controller == SiteController.lcs) {
       addOptionText(
-        14,
+        optionsTop + 3,
         1,
         "D",
         optionText(
@@ -105,14 +113,14 @@ Future<bool> talkOutsideCombat(Creature a, Creature tk) async {
   } else if (tk.type.id == CreatureTypeIds.gangMember ||
       tk.type.id == CreatureTypeIds.merc) {
     addOptionText(
-      14,
+      optionsTop + 3,
       1,
       "D",
       optionText("D - Buy weapons.", "D - Buy weapons while naked."),
     );
   } else if (tk.type.id == CreatureTypeIds.bankTeller) {
     addOptionText(
-      14,
+      optionsTop + 3,
       1,
       "D",
       optionText("D - Rob the bank.", "D - Rob the bank while naked."),

@@ -9354,3 +9354,38 @@ reached. Captures and source hashes are under
   test still pending; site/conversation prompts verified pt-BR; blank screen not
   reproduced with B or D on these builds. No new issues logged in the second
   session; campaign remains paused at 03/fev/2073, no victory yet.
+
+### Campaign 7524786 continued — 03–13/fev/2073
+
+- On 03–06/fev/2073 (build `36ec1a9e`) Esther Read was assigned to teach
+  Liberal Arts; four low-value recruitment sessions were ended with `D` (no
+  blank screen); Osama Talbert and Jeremy Alanson stayed on `B`; Romi
+  Butterman, Amelie Kagan and President Schuster were assigned community
+  service. Exports: `lcsna_presidente_2026_12_15-15_20_32-680.json` (04/fev,
+  US$1078, approval 97.88%) and `…15_25_44-280.json` (06/fev, US$1026,
+  approval 98.67%, Faye heat 7).
+- On 06–10/fev/2073 Faye hacked a CIA network (intelligence 53.54→72.09,
+  pressure 47=4, heat 25) and returned to low-profile. Three Liberal judges
+  (Francis Nash, Satya Shurin, Fabio Olds) were recruited and converted to
+  `sleeperLiberal`; Stanley He and Reginald LaRussa were recruited as
+  Veterans. Exports `…15_37_44-604.json` (07/fev, US$994), `…15_48_47-755.json`
+  and final `…15_51_12-479.json` (10/fev, US$905, approval 99.48%, pautas
+  77.99%, intelligence 72.09%). New tickets: `lcsna-kpo` (recruitment meeting
+  confirmation clipped at 80 cols), `lcsna-133` (`Respected` title untranslated)
+  and `lcsna-56t` (compact profile showed XP percent instead of skill level).
+  Fixes `452cb069`, `699927ff` and `d5c15740` were merged atomically and built
+  as `4d9f32f0`; full suite passed 976/976.
+- On 10–13/fev/2073 on build `4d9f32f0` all three fixes were verified in game:
+  compact profiles show `12.17`/`3.08`/`6.99+`, recruitment confirmation wraps
+  across two lines with the complete trans/non-binary age description, and
+  Reginald LaRussa's meeting header shows `Respeitado`. Joyce Santiago
+  recruited another Liberal judge (Ricardo Kunstler, `rawE=4`); Scott Childs
+  recruited Veterans Taylor Flórez and Jordan Butt; Taylor Flórez, Jordan Butt,
+  Stanley He and Reginald LaRussa were converted to `sleeperLiberal` (38
+  infiltrated total). Exports `…16_14_42-543.json` (11/fev, US$880, approval
+  99.60%) and final `…16_20_01-218.json` (13/fev, US$827, approval 99.75%,
+  pautas 77.99%, Faye heat 22). New ticket `lcsna-0ez`: long conversation
+  header truncated at 80 cols (`Joyce Santiago fala com Juiz Liberal (Não
+  binário, na casa dos 40, pessoa trans` missing `):`). Evidence under
+  `evidence/2026-12-15-36ec1a9e/`, `.../evidence/2026-12-15-4d9f32f0/` and
+  `.../evidence/2026-12-15-3fd808a0/`.

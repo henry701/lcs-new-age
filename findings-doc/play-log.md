@@ -9389,3 +9389,48 @@ reached. Captures and source hashes are under
   binário, na casa dos 40, pessoa trans` missing `):`). Evidence under
   `evidence/2026-12-15-36ec1a9e/`, `.../evidence/2026-12-15-4d9f32f0/` and
   `.../evidence/2026-12-15-3fd808a0/`.
+
+### Campaign 7524786 continued — 16/fev–1º/mar/2073
+
+- On 16–19/fev/2073 on build `32b6262c` Zeke Zhao was removed from teaching
+  Liberal Arts (training spend `$60→$40/day`) and put on community service;
+  Joyce recruited Irene Hammond (Liberal Judge), converted to `sleeperLiberal`
+  at SEA — Fórum. Exports `…16_51_49-624.json` / `…16_52_35-349.json`
+  (18–19/fev, US$711–722, approval 99.93–99.95%, pautas 78.01%).
+- On 19–23/fev Joyce recruited Beatrice Rivera (Nurse, genetics coverage),
+  converted to `sleeperLiberal` at SEA — Centro Médico UW; Margarita Annan,
+  Cindy Pendergrass and Hannibal Ericson joined community service. Exports
+  `…16_58_35-299.json` / `…17_00_45-199.json` (21–23/fev, US$668–688,
+  approval 99.98–99.99%, 42 infiltrated).
+- On 23–26/fev Joyce's last slot was found full (5/5); an unintended Alphonse
+  Tanner session was closed with `D` (no blank screen). Beatrice Rivera, a
+  healthy infiltrated nurse at `SEA — Centro Médico UW`, got an erroneous
+  `recebeu alta` message on day advance, lost `sleeperLiberal` activity and
+  moved Site13→Site21 (`lcsna-d0j`). Fix `0cdfd22c` excludes `sleeperAgent`
+  from `Creature.hospitalized` and routes `_dailyHealing` through it; merged as
+  `8d637772`, full suite 983/983 passed. Exports `…17_06_40-324.json` /
+  `…17_07_42-474.json` (25–26/fev, US$642, approval 100.00%, 42 infiltrated).
+- On 26/fev–1º/mar/2073 on build `8d637772` the campaign reached the March 1
+  monthly closing. The player selected by visible text
+  `C - Arquivos corporativos secretos`; published `CORRUPÇÃO CORPORATIVA
+  EXPOSTA` (`um esquema fiscal intrincado`, Cecil Earle; LCS support +0.0%,
+  taxes +0.5%, income inequality +6.6%, corporations +0.3%, media +7.4%).
+  Attorney General Wuornos adopted elite liberal policies (Executive 2/4:
+  President + AG elite). Congress passed `Aumentar Impostos sobre Rendas
+  Altas` (House 324–111, Senate 70–30) → `taxes: moderate→liberal` (laws 13
+  liberal / 12 moderate); police misconduct (215–220 / 39–61) and barbaric
+  executions (210–225 / 52–48) died in Congress. No convention/purge
+  (average 78.77%). Pautas 78.02→78.77% (military 42.27, genetics 61.18,
+  LGBT 62.92, prisons 61.66, work 61.72; intelligence 73.20); approval
+  100→98%. Exports `…17_20_46-060.json` (28/fev pre-closing, US$623),
+  `…17_23_20-835.json` and final `…17_26_33-285.json` (01/mar, US$616,
+  Executive 2/4, laws 13/12, 42 infiltrated; monthly finance variation
+  −US$480, training −US$1,360, net assets US$3,849). Remaining Site36 loot:
+  1 corporate file, 1 AM memo, 1 elder-abuse proof; protection 80, corporate
+  offense 5, rural 0, no sieges, all timers −1, Faye heat 7@Site47.
+- New tickets during closing: `lcsna-9gu` (monthly prison line clipped at
+  80 cols: `(+20 juic`, ticket `TICKET-ptbr-frase-prisao-dylan-bump-cortada.md`)
+  and `lcsna-jbp` (vertical `SUPREME COURT` remains English on Liberal agenda
+  status page 1; ticket `TICKET-ptbr-agenda-suprema-corte-ingles.md`). Fixes
+  pending integration; `lcsna-0ez`/`lcsna-d0j` still pending natural live
+  re-encounter. Evidence under `evidence/2026-12-15-8d637772/`.

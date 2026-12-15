@@ -36,6 +36,15 @@ void main() {
     }
   });
 
+  test('Portuguese moderate respected title is localized', () {
+    expect(LcsI18n.tr('Respected'), equals('Respeitado'));
+
+    final title = levelTitle(3, Alignment.moderate);
+
+    expect(title, equals('Respeitado'));
+    expect(strLenX(title), lessThanOrEqualTo(CONSOLE_WIDTH));
+  });
+
   test('Portuguese moderate peacemaker title is localized', () {
     final title = levelTitle(6, Alignment.moderate);
 
@@ -50,6 +59,8 @@ void main() {
     expect(levelTitle(-2, Alignment.liberal), equals('In Crisis'));
     expect(levelTitle(-1, Alignment.moderate), equals('Unstable'));
     expect(levelTitle(0, Alignment.conservative), equals('Struggling'));
+    expect(levelTitle(3, Alignment.moderate), equals('Respected'));
+    expect(LcsI18n.tr('Respected'), equals('Respected'));
     expect(levelTitle(6, Alignment.moderate), equals('Peacemaker'));
   });
 }

@@ -19,6 +19,13 @@ enum AgendaVibe { ongoing, liberalVictory, conservativeVictory }
 
 enum AgendaPage { main, pollsA, pollsB, lawsA, lawsB }
 
+const int _agendaCourtHeadingTopRow = 3;
+const int _agendaCourtHeadingFirstColumn = 52;
+const int _agendaCourtHeadingColumnStride = 2;
+// Rows 10 and 11 hold House and Senate summaries across columns 0-54.
+const int _agendaCourtHeadingMaxRows = 7;
+const int _agendaCourtNamesColumn = 56;
+
 const List<String> disbandConfirmationIssues = [
   "Racial Justice",
   "Free Speech",
@@ -57,6 +64,26 @@ int nextDisbandConfirmationPosition(String phrase, int position) {
     return next + 1;
   }
   return next;
+}
+
+String fitAgendaCourtHeadingWord(String word) {
+  final upper = word.toUpperCase();
+  return upper.length > _agendaCourtHeadingMaxRows
+      ? upper.substring(0, _agendaCourtHeadingMaxRows)
+      : upper;
+}
+
+void _drawAgendaCourtHeading() {
+  final words = [LcsI18n.tr("SUPREME"), LcsI18n.tr("COURT")];
+  for (int wordIndex = 0; wordIndex < words.length; wordIndex++) {
+    final word = fitAgendaCourtHeadingWord(words[wordIndex]);
+    final column =
+        _agendaCourtHeadingFirstColumn +
+        wordIndex * _agendaCourtHeadingColumnStride;
+    for (int i = 0; i < word.length; i++) {
+      mvaddchar(_agendaCourtHeadingTopRow + i, column, word[i]);
+    }
+  }
 }
 
 Future<bool> liberalAgenda([AgendaVibe vibe = AgendaVibe.ongoing]) async {
@@ -208,8 +235,8 @@ void _mainPage(AgendaVibe vibe) {
     printSenate(11, maxWidth: 55);
     for (int c = 0; c < politics.court.length; c++) {
       mvaddstrc(
-        3 + c,
-        56,
+        _agendaCourtHeadingTopRow + c,
+        _agendaCourtNamesColumn,
         politics.court[c].color,
         politics.courtName[c].firstLast,
       );
@@ -218,13 +245,7 @@ void _mainPage(AgendaVibe vibe) {
   }
   setPoliticalBodyColor(summarizePoliticalBody(politics.court));
   if (vibe == AgendaVibe.conservativeVictory) setColor(red);
-  String supreme = "SUPREME", court = "COURT";
-  for (int i = 0; i < supreme.length; i++) {
-    mvaddchar(3 + i, 52, supreme[i]);
-  }
-  for (int i = 0; i < court.length; i++) {
-    mvaddchar(3 + i, 54, court[i]);
-  }
+  _drawAgendaCourtHeading();
   for (int i = 0; i < Law.values.length; i++) {
     _printSingleLaw(vibe, i);
   }

@@ -1,6 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:lcs_new_age/basemode/blind_time_log.dart';
 import 'package:lcs_new_age/common_actions/common_actions.dart';
+import 'package:lcs_new_age/common_display/common_display.dart';
 import 'package:lcs_new_age/creature/attributes.dart';
 import 'package:lcs_new_age/creature/creature.dart';
 import 'package:lcs_new_age/creature/difficulty.dart';
@@ -35,7 +36,14 @@ String _juiceSuffix(int delta) {
 Future<void> _prisonSceneLine(String text) async {
   if (canSeeThings) {
     erase();
-    mvaddstrc(8, 1, white, text);
+    final lines = wrapConsoleText(
+      text,
+      console.width - 1,
+      maxLines: console.height - 8,
+    );
+    for (var i = 0; i < lines.length; i++) {
+      mvaddstrc(8 + i, 1, white, lines[i], noTranslate: true);
+    }
     await getKey();
     erase();
   } else {

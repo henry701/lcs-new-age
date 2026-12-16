@@ -8,7 +8,10 @@ import 'package:lcs_new_age/gamestate/game_mode.dart';
 import 'package:lcs_new_age/gamestate/game_state.dart';
 import 'package:lcs_new_age/i18n/i18n.dart';
 import 'package:lcs_new_age/items/clothing.dart';
+import 'package:lcs_new_age/location/location_type.dart';
+import 'package:lcs_new_age/location/site.dart';
 import 'package:lcs_new_age/politics/alignment.dart';
+import 'package:lcs_new_age/sitemode/chase_sequence.dart';
 import 'package:lcs_new_age/sitemode/site_display.dart';
 
 import '../test_support.dart';
@@ -110,6 +113,78 @@ void main() {
     },
   );
 
+  test(
+    'Portuguese foot chase roster renders police officers without clipping',
+    () {
+      final previousChaseSequence = chaseSequence;
+      try {
+        final observer = Creature()
+          ..align = Alignment.liberal
+          ..rawAttributes[Attribute.intelligence] = 12;
+        pool.add(observer);
+        mode = GameMode.footChase;
+        chaseSequence = ChaseSequence(Site(SiteType.armsDealer));
+        const healthValues = [80, 70, 60, 50, 40, 30];
+        final officers = [
+          for (var i = 0; i < 6; i++)
+            Creature.fromId(CreatureTypeIds.cop, align: Alignment.conservative)
+              ..blood = healthValues[i],
+        ];
+        for (final officer in officers) {
+          officer.giveWeaponAndAmmo('WEAPON_9MM_HANDGUN', 4);
+          officer.reload(false);
+        }
+        encounter.addAll(officers);
+
+        printChaseEncounter();
+
+        for (var i = 0; i < officers.length; i++) {
+          final row = _consoleCells(12 + i, 0, console.width);
+          expect(row, isNot(contains('…')));
+          expect(strLenX(row.trimRight()), lessThanOrEqualTo(console.width));
+          expect(_consoleCells(12 + i, 0, 1).trim(), equals('${i + 1}'));
+          expect(
+            _consoleCells(12 + i, 2, 19).trimRight(),
+            equals('Of. Polícia'),
+          );
+          expect(
+            _consoleCells(12 + i, 20, 36).trimRight(),
+            equals('Unif. Policial'),
+          );
+          expect(
+            _consoleCells(12 + i, 37, 48).trimRight(),
+            equals('Pist. 9 mm'),
+          );
+          final health = _consoleCells(12 + i, 49, 55);
+          expect(health, isNot(contains('…')));
+          expect(health.trimRight(), equals('${healthValues[i]} +80'));
+        }
+      } finally {
+        chaseSequence = previousChaseSequence;
+      }
+    },
+  );
+
+  test('Portuguese compact encounter police labels preserve full names', () {
+    final officer = Creature.fromId(
+      CreatureTypeIds.cop,
+      align: Alignment.conservative,
+    );
+    expect(localizedCreatureName(officer), equals('Oficial de Polícia'));
+    expect(localizedEncounterCreatureName(officer), equals('Of. Polícia'));
+
+    final negotiator = Creature.fromId(
+      CreatureTypeIds.cop,
+      align: Alignment.conservative,
+    )..name = 'Police Negotiator';
+    expect(localizedCreatureName(negotiator), equals('Negociador Policial'));
+    expect(localizedEncounterCreatureName(negotiator), equals('Neg. Policial'));
+
+    final uniform = Clothing('CLOTHING_POLICEUNIFORM');
+    expect(LcsI18n.tr(uniform.shortName), equals('Uniforme Policial'));
+    expect(localizedEncounterClothingName(uniform), equals('Unif. Policial'));
+  });
+
   test('Portuguese encounter health cells mark armor without clipping', () {
     final observer = Creature()
       ..align = Alignment.liberal
@@ -129,13 +204,11 @@ void main() {
   });
 
   test('dead encounter rows do not expose negative health values', () {
-    final dead = Creature.fromId(
-      CreatureTypeIds.swat,
-      align: Alignment.conservative,
-    )
-      ..alive = false
-      ..blood = -400
-      ..equippedClothing = Clothing('CLOTHING_SWATARMOR');
+    final dead =
+        Creature.fromId(CreatureTypeIds.swat, align: Alignment.conservative)
+          ..alive = false
+          ..blood = -400
+          ..equippedClothing = Clothing('CLOTHING_SWATARMOR');
     encounter.add(dead);
 
     printEncounter();

@@ -1,4 +1,5 @@
 /* politics - causes the supreme court to hand down decisions */
+import 'dart:ui';
 
 import 'package:collection/collection.dart';
 import 'package:lcs_new_age/common_display/common_display.dart';
@@ -15,19 +16,55 @@ import 'package:lcs_new_age/utils/colors.dart';
 import 'package:lcs_new_age/utils/lcsrandom.dart';
 
 const supremeCourtVoteColumn = 63;
+const supremeCourtLeftColumnWidth = supremeCourtVoteColumn - 1;
+const maxSupremeCourtPrecedentLines = 2;
 
 String localizedSupremeCourtAlignment(DeepAlignment alignment) =>
     LcsI18n.tr(alignment.label);
 
-/// Fits a localized precedent into the left column of the surveillance vote.
+/// Returns the complete localized precedent phrase without truncation.
+String fitSupremeCourtPrecedent(String precedent) =>
+    LcsI18n.processString(precedent, null);
+
+/// Wraps the full localized precedent sentence within the left vote column.
 ///
-/// Vote totals start at [supremeCourtVoteColumn], so the description must
-/// leave room for the translated prefix, its trailing period, and a separator
-/// before the right-hand vote totals.
-String fitSupremeCourtPrecedent(String precedent) {
+/// Vote totals start at [supremeCourtVoteColumn], leaving cell 62 as a
+/// separator on the first row and one spare row below each precedent for
+/// translations that do not fit on a single row.
+List<String> wrapSupremeCourtPrecedent(String precedent) {
   final prefix = LcsI18n.processString("A new precedent would ", null);
-  final availableWidth = supremeCourtVoteColumn - strLenX(prefix) - 2;
-  return fitConsoleText(LcsI18n.processString(precedent, null), availableWidth);
+  return wrapConsoleText(
+    [prefix, fitSupremeCourtPrecedent(precedent), '.'].join(),
+    supremeCourtLeftColumnWidth,
+    maxLines: maxSupremeCourtPrecedentLines,
+  );
+}
+
+List<String> renderSupremeCourtPrecedent(int y, String precedent, Color color) {
+  final prefix = LcsI18n.processString("A new precedent would ", null);
+  final lines = wrapSupremeCourtPrecedent(precedent);
+  for (var i = 0; i < lines.length; i++) {
+    final row = y + i;
+    var text = lines[i];
+    if (i == 0 && text.startsWith(prefix)) {
+      mvaddstrc(row, 0, lightGray, prefix, noTranslate: true);
+      text = text.substring(prefix.length);
+    } else {
+      move(row, 0);
+    }
+    final hasPeriod = text.endsWith('.');
+    if (hasPeriod) {
+      text = text.substring(0, text.length - 1);
+    }
+    if (text.isNotEmpty) {
+      setColor(color);
+      addstr(text, noTranslate: true);
+    }
+    if (hasPeriod) {
+      addstrc(lightGray, '. ');
+    }
+  }
+  return lines;
 }
 
 Future<void> supremeCourt() async {
@@ -112,12 +149,6 @@ Future<void> supremeCourt() async {
         params: {"name1": name1, "versus": "v.", "name2": name2},
       );
 
-      final precedentPrefix = LcsI18n.processString(
-        "A new precedent would ",
-        null,
-      );
-      mvaddstr(c * 3 + 3, 0, precedentPrefix, noTranslate: true);
-      setColor(scasedir[c] == 1 ? lightGreen : red);
       String precedent = "";
       switch (scase[c]) {
         case Law.animalRights:
@@ -275,8 +306,11 @@ Future<void> supremeCourt() async {
             precedent = "limit retirement benefits";
           }
       }
-      addstr(fitSupremeCourtPrecedent(precedent), noTranslate: true);
-      addstrc(lightGray, ". ");
+      renderSupremeCourtPrecedent(
+        c * 3 + 3,
+        precedent,
+        scasedir[c] == 1 ? lightGreen : red,
+      );
 
       refresh();
     }

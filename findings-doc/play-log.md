@@ -9729,3 +9729,37 @@ reached. Captures and source hashes are under
   raising amRadio to 91.99. By 01/05/2074: pautas 83.63%, approval 100.00%,
   US$12,263, 15 Site22 inventory items, 37 sleepers promoting liberalism.
   Pinned post-closing export: `…06_49_54-200.json`.
+
+### Campaign 7524786 continued — June–August 1, 2074 closings; Supreme Court 2074
+
+- June 1, 2074 closing on build `7116c660`: Supreme Court screen
+  `Vigilância da Suprema Corte 2074` appeared with five cases. Nuclear
+  restriction was rejected (2–7); three precedents passed — `Sowell, Corp. v.
+  United States` (8–1, labor eliteLiberal→liberal), `Louisiana v. New Jersey`
+  (7–2, civilRights eliteLiberal→liberal), `Musharraf v. Tampa, FL` (7–2,
+  privacy moderate→liberal) — and `Farnsworth v. United States` passed 5–4
+  (torture liberal→moderate), leaving laws **4 eliteLiberal / 17 liberal / 4
+  moderate**. No justice retired. `lcsna-6bs` (clean prompt) and `lcsna-88v`
+  (long precedents wrap without clipping) were verified live and closed.
+  Congress's `Proteger o nascituro` was vetoed; Amendment XXVIII ratification
+  proposal was rejected 29–21; finance net +US$1198, cash US$13,461. Export:
+  `…07_17_37-383.json`. The browser/controller later went stale after a long
+  wait; server was restarted and a fresh operator recovered cleanly.
+- Further fixes in this span: `lcsna-gja` audited all 51 pt_BR Supreme Court
+  precedents and changed 12 non-infinitive translations (`seria permitir
+  tortura em interrogatórios`, `f5c46ca3`); `lcsna-w82` changed drug-panic
+  consequence `cheiram` → `cheirar` after auditing all 9 options
+  (`2f7d095b`); both merged/build `fe9625af` (1075 tests passed).
+- June 8–24, 2074 ran on build `fe9625af` with safe Site22 rest and weekly
+  exports. July 1 closing: animal-research deregulation bill vetoed;
+  Amendment XXVIII rejected; finance net +US$1126, cash US$14,587; pautas
+  80.87%, approval 99.99%. New `lcsna-430` fixed standalone ratification
+  labels `Yea/Nay` → `Sim/Não` (`cb00aa30`, build `42e34e80`; also made
+  the wedding-article test template selection deterministic, 1077 tests).
+- August 1 closing on build `42e34e80`: `Parar os excessos feministas`
+  passed Congress and was vetoed; Amendment XXVIII ratification rejected 25–25
+  (`lcsna-430` **verified live**: per-state labels `Sim/Não`, counters and
+  prompt clean; `lcsna-f95` clean); no Guardian edition, White House, Supreme
+  Court, or Dylan monthly screen (Site36 loot empty; `month != 6`). Finance:
+  net +US$1169, cash US$15,756, net assets US$16,829; pautas 80.30%, approval
+  99.00%; pinned export `…14_40_26-698.json`.

@@ -300,6 +300,100 @@ Future<void> presidentialElection() async {
   }
 }
 
+abstract final class BallotMeasureLayout {
+  static const int leftX = 0;
+  static const int leftGap = 2;
+  static const int measureRowStride = 3;
+  static const int promptRow = 23;
+  static const int firstMeasureRow = 2;
+
+  static int rightWidth() {
+    final yesWidth = strLenX(
+      LcsI18n.processString("Yes: {yesPercent}%", {
+        "yesPercent": "100.0",
+        "yes": "Yes",
+      }),
+    );
+    final noWidth = strLenX(
+      LcsI18n.processString("No: {noPercent}%", {
+        "noPercent": "100.0",
+        "no": "No",
+      }),
+    );
+    return yesWidth > noWidth ? yesWidth : noWidth;
+  }
+
+  static int rightX() => console.width - rightWidth();
+
+  static int leftWidth() => rightX() - leftX - leftGap;
+
+  static int measureRow(int measureIndex) =>
+      measureIndex * measureRowStride + firstMeasureRow;
+}
+
+void drawBallotMeasureLabel({
+  required int measureIndex,
+  required String proposalNumber,
+  required Law law,
+  required bool progressive,
+}) {
+  final prefix = LcsI18n.processString("{prop}: ", {"prop": proposalNumber});
+  final name = LcsI18n.processString(billName(law, progressive), null);
+  final maxWidth = BallotMeasureLayout.leftWidth();
+  final fittedPrefix = fitConsoleText(prefix, maxWidth);
+  final remaining = maxWidth - strLenX(fittedPrefix);
+  final fittedName = remaining > 0 ? fitConsoleText(name, remaining) : "";
+  move(BallotMeasureLayout.measureRow(measureIndex), BallotMeasureLayout.leftX);
+  setColor(white);
+  addstr(fittedPrefix, noTranslate: true);
+  setColor(progressive ? lightGreen : red);
+  addstr(fittedName, noTranslate: true);
+  setColor(lightGray);
+}
+
+void drawBallotMeasureTallies({
+  required int measureIndex,
+  required int electionStep,
+  required int yesVotes,
+  required bool yesWin,
+  required int direction,
+}) {
+  final x = BallotMeasureLayout.rightX();
+  final yesRow = BallotMeasureLayout.measureRow(measureIndex);
+  final noRow = yesRow + 1;
+
+  if ((electionStep != 999 && yesVotes > (electionStep / 2 + 10)) ||
+      (electionStep == 999 && yesWin)) {
+    setColor(direction == 1 ? lightGreen : red);
+  } else if (yesVotes < (electionStep / 2 + 10) || electionStep == 999) {
+    setColor(darkGray);
+  } else {
+    setColor(lightGray);
+  }
+  mvaddstr(
+    yesRow,
+    x,
+    "Yes: {yesPercent}%",
+    params: {"yesPercent": "${yesVotes ~/ 10}.${yesVotes % 10}", "yes": "Yes"},
+  );
+
+  if ((electionStep != 999 && yesVotes < (electionStep / 2 + 10)) ||
+      (electionStep == 999 && !yesWin)) {
+    setColor(white);
+  } else if (yesVotes > (electionStep / 2 + 10) || electionStep == 999) {
+    setColor(darkGray);
+  } else {
+    setColor(lightGray);
+  }
+  final noVotes = electionStep + 1 - yesVotes;
+  mvaddstr(
+    noRow,
+    x,
+    "No: {noPercent}%",
+    params: {"noPercent": "${noVotes ~/ 10}.${noVotes % 10}", "no": "No"},
+  );
+}
+
 Future<void> ballotMeasures() async {
   //PROPOSITIONS
   if (canSeeThings) {
@@ -374,18 +468,23 @@ Future<void> ballotMeasures() async {
     propdir[p] = lawdir[prop[p]]!;
 
     if (canSeeThings) {
-      move(p * 3 + 2, 0);
-      setColor(white);
-      addstr("{prop}: ", params: {"prop": propnums[p]});
-      setColor(propdir[p] > 0 ? lightGreen : red);
-      addstr(billName(prop[p], propdir[p] > 0));
-      setColor(lightGray);
+      drawBallotMeasureLabel(
+        measureIndex: p,
+        proposalNumber: propnums[p],
+        law: prop[p],
+        progressive: propdir[p] > 0,
+      );
     }
   }
 
   if (canSeeThings) {
-    eraseLine(23);
-    mvaddstrc(23, 0, lightGray, "Press any key to watch the elections unfold.");
+    eraseLine(BallotMeasureLayout.promptRow);
+    mvaddstrc(
+      BallotMeasureLayout.promptRow,
+      0,
+      lightGray,
+      "Press any key to watch the elections unfold.",
+    );
     checkKey();
     await getKey();
   }
@@ -412,44 +511,22 @@ Future<void> ballotMeasures() async {
       }
 
       if (canSeeThings && (l % 10 == 9)) {
-        if ((l != 999 && yesvotes > (l / 2 + 10)) || (l == 999 && yeswin)) {
-          setColor(propdir[p] == 1 ? lightGreen : red);
-        } else if (yesvotes < (l / 2 + 10) || l == 999) {
-          setColor(darkGray);
-        } else {
-          setColor(lightGray);
-        }
-        mvaddstr(
-          p * 3 + 2,
-          70,
-          "Yes: {yesPercent}%",
-          params: {
-            "yesPercent": "${yesvotes ~/ 10}.${yesvotes % 10}",
-            "yes": "Yes",
-          },
-        );
-
-        if ((l != 999 && yesvotes < (l / 2 + 10)) || (l == 999 && !yeswin)) {
-          setColor(white);
-        } else if (yesvotes > (l / 2 + 10) || l == 999) {
-          setColor(darkGray);
-        } else {
-          setColor(lightGray);
-        }
-        mvaddstr(
-          p * 3 + 3,
-          70,
-          "No: {noPercent}%",
-          params: {
-            "noPercent":
-                "${(l + 1 - yesvotes) ~/ 10}.${(l + 1 - yesvotes) % 10}",
-            "no": "No",
-          },
+        drawBallotMeasureTallies(
+          measureIndex: p,
+          electionStep: l,
+          yesVotes: yesvotes,
+          yesWin: yeswin,
+          direction: propdir[p],
         );
       }
 
       if (canSeeThings && recount) {
-        mvaddstrc(p * 3 + 3, 0, white, "A Recount was Necessary");
+        mvaddstrc(
+          BallotMeasureLayout.measureRow(p) + 1,
+          0,
+          white,
+          "A Recount was Necessary",
+        );
       }
 
       if (yeswin) {
@@ -462,9 +539,9 @@ Future<void> ballotMeasures() async {
   }
 
   if (canSeeThings) {
-    eraseLine(23);
+    eraseLine(BallotMeasureLayout.promptRow);
     mvaddstrc(
-      23,
+      BallotMeasureLayout.promptRow,
       0,
       lightGray,
       "Press any key to reflect on what has happened.",

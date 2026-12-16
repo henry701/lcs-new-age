@@ -12,6 +12,9 @@ late Map<String, List<List<int>>> letters5x5;
 late Map<String, List<List<int>>> letters4x5;
 late Map<String, List<List<int>>> letters3x5;
 late Map<String, List<List<int>>> letters3x3;
+late Map<String, List<List<int>>> letters5x4;
+late Map<String, List<List<int>>> letters4x4;
+late Map<String, List<List<int>>> letters3x4;
 
 Future<void> loadCpcGraphics() async {
   loadingFeedback("largecap.cpc");
@@ -24,6 +27,9 @@ Future<void> loadCpcGraphics() async {
   letters3x5 = await readCapTextFile("assets/art/3x5caps.txt", 3, 5);
   loadingFeedback("3x3caps.txt");
   letters3x3 = await readCapTextFile("assets/art/3x3caps.txt", 3, 3);
+  letters5x4 = condenseNewsFont(letters5x5);
+  letters4x4 = condenseNewsFont(letters4x5);
+  letters3x4 = condenseNewsFont(letters3x5);
   loadingFeedback("newstops.cpc");
   newstops = await readCPCFile("assets/art/newstops.cpc");
   loadingFeedback("newspic.cpc");
@@ -85,17 +91,139 @@ void print5x5NewsText(int y, int x, String s) {
   printNewsText(s, letters5x5);
 }
 
-String newsFontGlyphKey(String character) => switch (character) {
-  'À' || 'Á' || 'Â' || 'Ã' || 'Ä' || 'Å' => 'A',
-  'Ç' => 'C',
-  'È' || 'É' || 'Ê' || 'Ë' => 'E',
-  'Ì' || 'Í' || 'Î' || 'Ï' => 'I',
-  'Ñ' => 'N',
-  'Ò' || 'Ó' || 'Ô' || 'Õ' || 'Ö' => 'O',
-  'Ù' || 'Ú' || 'Û' || 'Ü' => 'U',
-  'Ý' => 'Y',
-  _ => character,
-};
+enum NewsFontAccent {
+  acute,
+  grave,
+  circumflex,
+  tilde,
+  diaeresis,
+  ring,
+  cedilla,
+}
+
+({String base, NewsFontAccent? accent}) _newsFontGlyphSpec(String character) {
+  final normalized = character.toUpperCase();
+  return switch (normalized) {
+    'À' => (base: 'A', accent: NewsFontAccent.grave),
+    'Á' => (base: 'A', accent: NewsFontAccent.acute),
+    'Â' => (base: 'A', accent: NewsFontAccent.circumflex),
+    'Ã' => (base: 'A', accent: NewsFontAccent.tilde),
+    'Ä' => (base: 'A', accent: NewsFontAccent.diaeresis),
+    'Å' => (base: 'A', accent: NewsFontAccent.ring),
+    'Ç' => (base: 'C', accent: NewsFontAccent.cedilla),
+    'È' => (base: 'E', accent: NewsFontAccent.grave),
+    'É' => (base: 'E', accent: NewsFontAccent.acute),
+    'Ê' => (base: 'E', accent: NewsFontAccent.circumflex),
+    'Ë' => (base: 'E', accent: NewsFontAccent.diaeresis),
+    'Ì' => (base: 'I', accent: NewsFontAccent.grave),
+    'Í' => (base: 'I', accent: NewsFontAccent.acute),
+    'Î' => (base: 'I', accent: NewsFontAccent.circumflex),
+    'Ï' => (base: 'I', accent: NewsFontAccent.diaeresis),
+    'Ñ' => (base: 'N', accent: NewsFontAccent.tilde),
+    'Ò' => (base: 'O', accent: NewsFontAccent.grave),
+    'Ó' => (base: 'O', accent: NewsFontAccent.acute),
+    'Ô' => (base: 'O', accent: NewsFontAccent.circumflex),
+    'Õ' => (base: 'O', accent: NewsFontAccent.tilde),
+    'Ö' => (base: 'O', accent: NewsFontAccent.diaeresis),
+    'Ù' => (base: 'U', accent: NewsFontAccent.grave),
+    'Ú' => (base: 'U', accent: NewsFontAccent.acute),
+    'Û' => (base: 'U', accent: NewsFontAccent.circumflex),
+    'Ü' => (base: 'U', accent: NewsFontAccent.diaeresis),
+    'Ý' => (base: 'Y', accent: NewsFontAccent.acute),
+    'Ÿ' => (base: 'Y', accent: NewsFontAccent.diaeresis),
+    _ => (base: normalized, accent: null),
+  };
+}
+
+String newsFontGlyphKey(String character) => _newsFontGlyphSpec(character).base;
+
+NewsFontAccent? newsFontAccent(String character) =>
+    _newsFontGlyphSpec(character).accent;
+
+bool _newsFontHasTopAccent(String s) {
+  for (final rune in s.toUpperCase().runes) {
+    final accent = newsFontAccent(String.fromCharCode(rune));
+    if (accent != null && accent != NewsFontAccent.cedilla) return true;
+  }
+  return false;
+}
+
+bool _newsFontHasCedilla(String s) {
+  for (final rune in s.toUpperCase().runes) {
+    if (newsFontAccent(String.fromCharCode(rune)) == NewsFontAccent.cedilla) {
+      return true;
+    }
+  }
+  return false;
+}
+
+String? _newsFontAccentPattern(int width, NewsFontAccent accent) =>
+    switch (width) {
+      5 => switch (accent) {
+        NewsFontAccent.acute => '  ▄▀ ',
+        NewsFontAccent.grave => '  ▀▄ ',
+        NewsFontAccent.circumflex => ' ▄█▄ ',
+        NewsFontAccent.tilde => ' ▄▀▄ ',
+        NewsFontAccent.diaeresis => ' █ █ ',
+        NewsFontAccent.ring => '  ▀  ',
+        NewsFontAccent.cedilla => '  █  ',
+      },
+      4 => switch (accent) {
+        NewsFontAccent.acute => '  ▄▀',
+        NewsFontAccent.grave => '  ▀▄',
+        NewsFontAccent.circumflex => ' ▄█▄',
+        NewsFontAccent.tilde => ' ▄▀▄',
+        NewsFontAccent.diaeresis => ' █ █',
+        NewsFontAccent.ring => '  ▀ ',
+        NewsFontAccent.cedilla => '  █ ',
+      },
+      3 => switch (accent) {
+        NewsFontAccent.acute => ' ▄▀',
+        NewsFontAccent.grave => ' ▀▄',
+        NewsFontAccent.circumflex => '▄█▄',
+        NewsFontAccent.tilde => '▄▀▄',
+        NewsFontAccent.diaeresis => '█ █',
+        NewsFontAccent.ring => ' ▀ ',
+        NewsFontAccent.cedilla => ' █ ',
+      },
+      _ => null,
+    };
+
+int newsFontTextHeight(String s, Map<String, List<List<int>>> letters) {
+  final glyphHeight = (letters['A'] ?? letters.values.first).length;
+  return glyphHeight +
+      (_newsFontHasTopAccent(s) ? 1 : 0) +
+      (_newsFontHasCedilla(s) ? 1 : 0);
+}
+
+/// Builds a condensed copy of a newspaper font by dropping its middle column.
+/// The 5-column assets become 4 columns, keeping the original height and
+/// legibility while letting long localized headlines fit in 80 columns.
+Map<String, List<List<int>>> condenseNewsFont(
+  Map<String, List<List<int>>> letters,
+) {
+  final sample = letters['A'];
+  if (sample == null || sample.isEmpty) return letters;
+  final width = sample[0].length;
+  if (width <= 3) {
+    return {
+      for (final entry in letters.entries)
+        entry.key: [for (final row in entry.value) List<int>.of(row)],
+    };
+  }
+  final omittedColumn = width ~/ 2;
+  final keptColumns = [
+    for (var column = 0; column < width; column++)
+      if (column != omittedColumn) column,
+  ];
+  return {
+    for (final entry in letters.entries)
+      entry.key: [
+        for (final row in entry.value)
+          [for (final column in keptColumns) row[column]],
+      ],
+  };
+}
 
 int newsFontTextWidth(String s, Map<String, List<List<int>>> letters) {
   s = s.toUpperCase();
@@ -135,10 +263,11 @@ String fitNewsTextToWidth(
 
 void printNewsText(String s, Map<String, List<List<int>>> letters) {
   s = s.toUpperCase();
-  int startX = console.x;
-  int startY = console.y;
+  final startX = console.x;
+  final startY = console.y;
+  final baseY = startY + (_newsFontHasTopAccent(s) ? 1 : 0);
+  final hasCedilla = _newsFontHasCedilla(s);
   int posX = startX;
-  int posY = startY;
 
   void drawNewsChar(int y, int x, String character) {
     if (y < 0 || y >= console.buffer.length) return;
@@ -146,8 +275,17 @@ void printNewsText(String s, Map<String, List<List<int>>> letters) {
     mvaddchar(y, x, character);
   }
 
+  void drawAccentPattern(int y, int x, String pattern) {
+    for (var i = 0; i < pattern.length; i++) {
+      if (pattern[i] == ' ') continue;
+      drawNewsChar(y, x + i, pattern[i]);
+    }
+  }
+
   for (int i = 0; i < s.length; i++) {
-    String letter = newsFontGlyphKey(s[i]);
+    final original = s[i];
+    final letter = newsFontGlyphKey(original);
+    final accent = newsFontAccent(original);
     if (letter == ' ') {
       if (letters['A']![0].length > 3) {
         posX = posX + 3;
@@ -156,9 +294,9 @@ void printNewsText(String s, Map<String, List<List<int>>> letters) {
       }
       continue;
     }
-    if (letter == '\'') {
-      drawNewsChar(posY, posX, '█');
-      drawNewsChar(posY + 1, posX, '▀');
+    if (letter == "'") {
+      drawNewsChar(baseY, posX, '█');
+      drawNewsChar(baseY + 1, posX, '▀');
       posX = posX + 2;
       continue;
     }
@@ -167,14 +305,25 @@ void printNewsText(String s, Map<String, List<List<int>>> letters) {
       posX = posX + letters['A']![0].length + 1;
       continue;
     }
+    final glyphWidth = glyph[0].length;
+    if (accent != null && accent != NewsFontAccent.cedilla) {
+      final pattern = _newsFontAccentPattern(glyphWidth, accent);
+      if (pattern != null) drawAccentPattern(startY, posX, pattern);
+    }
     for (int y = 0; y < glyph.length; y++) {
       for (int x = 0; x < glyph[y].length; x++) {
         //debugPrint(
         //    "${s[i]} glyph[$y][$x]: ${glyph[y][x]} ${String.fromCharCode(glyph[y][x])}");
-        drawNewsChar(posY + y, posX + x, String.fromCharCode(glyph[y][x]));
+        drawNewsChar(baseY + y, posX + x, String.fromCharCode(glyph[y][x]));
       }
     }
-    posX = posX + glyph[0].length + 1;
+    if (hasCedilla && accent == NewsFontAccent.cedilla) {
+      final pattern = _newsFontAccentPattern(glyphWidth, accent!);
+      if (pattern != null) {
+        drawAccentPattern(baseY + glyph.length, posX, pattern);
+      }
+    }
+    posX = posX + glyphWidth + 1;
   }
 }
 

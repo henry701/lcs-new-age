@@ -439,7 +439,12 @@ void main() {
       returnsNormally,
     );
     expect(console.buffer.every((line) => line.length == 80), isTrue);
-    expect(_consoleLine(12), contains('…'));
+    final caption = LcsI18n.tr(
+      'A T-shirt in a store is found scrawled with a message from a sweatshop worker.',
+    );
+    final lines = [_consoleLine(11).trim(), _consoleLine(12).trim()];
+    expect(lines.where((line) => line.isNotEmpty).join(' '), equals(caption));
+    expect(lines.join(' '), isNot(contains('…')));
   });
 
   test('Portuguese gun-control story translates the shooter pronoun', () {

@@ -34,20 +34,32 @@ String _juiceSuffix(int delta) {
 }
 
 Future<void> _prisonSceneLine(String text) async {
+  await _prisonSceneBlocks([text]);
+}
+
+Future<void> _prisonSceneBlocks(List<String> texts) async {
   if (canSeeThings) {
     erase();
-    final lines = wrapConsoleText(
-      text,
-      console.width - 1,
-      maxLines: console.height - 8,
-    );
-    for (var i = 0; i < lines.length; i++) {
-      mvaddstrc(8 + i, 1, white, lines[i], noTranslate: true);
+    var row = 8;
+    for (var i = 0; i < texts.length; i++) {
+      final lines = wrapConsoleText(
+        texts[i],
+        console.width - 1,
+        maxLines: console.height - row,
+      );
+      for (final line in lines) {
+        mvaddstrc(row++, 1, white, line, noTranslate: true);
+      }
+      if (i < texts.length - 1) {
+        row++;
+      }
     }
     await getKey();
     erase();
   } else {
-    logBlindEvent(text);
+    for (final text in texts) {
+      logBlindEvent(text);
+    }
   }
 }
 
@@ -561,21 +573,26 @@ Future<void> prisonScene(Creature g) async {
     "name": g.name,
   });
 
+  if (escaped > 0) {
+    await _prisonSceneBlocks([renderedExperience]);
+    final escapeResult = _applyEscape(g, escaped == 2);
+    await _prisonSceneBlocks([
+      LcsI18n.processString("{experience}{suffix}", {
+        "experience": escapeResult.notice,
+        "suffix": _juiceSuffix(escapeResult.juiceDelta),
+      }),
+      if (escapeResult.friendsMessage != null) escapeResult.friendsMessage!,
+    ]);
+    return;
+  }
+
   erase();
   mvaddstrc(8, 1, white, experience, params: {"name": g.name});
 
   await getKey();
 
   move(10, 1);
-  if (escaped > 0) {
-    erase();
-    mvaddstrc(8, 1, white, renderedExperience, noTranslate: true);
-
-    await getKey();
-
-    move(10, 1);
-    escape(g, escaped == 2);
-  } else if (effect > 0) {
+  if (effect > 0) {
     mvaddstr(
       10,
       1,
@@ -614,19 +631,21 @@ Future<void> prisonScene(Creature g) async {
   );
 }
 
-void escape(Creature g, bool withFriends) {
+({
+  String notice,
+  String? friendsMessage,
+  String? blindFriendsMessage,
+  int juiceDelta,
+})
+_applyEscape(Creature g, bool withFriends) {
   Location? prison = g.location;
-  mvaddstrc(
-    console.y,
-    console.x,
-    white,
-    "{name} escaped from prison!",
-    params: {"name": g.name},
-  );
+  int before = g.juice;
   addjuice(g, 50, 1000);
   criminalize(g, Crime.escapingPrison);
   g.location = findSiteInSameCity(g.site?.city, SiteType.homelessEncampment);
 
+  String? friendsMessage;
+  String? blindFriendsMessage;
   if (withFriends) {
     int numEscaped = 0;
     for (Creature p in pool) {
@@ -637,17 +656,34 @@ void escape(Creature g, bool withFriends) {
       }
     }
     if (numEscaped == 1) {
-      mvaddstr(11, 1, "Another imprisoned LCS member also gets out!");
-      if (!canSeeThings) {
-        logBlindEvent("Another imprisoned LCS member also gets out!");
-      }
+      const message = "Another imprisoned LCS member also gets out!";
+      friendsMessage = LcsI18n.processString(message, null);
+      blindFriendsMessage = message;
     } else if (numEscaped > 1) {
-      mvaddstr(
-        11,
-        1,
+      friendsMessage = LcsI18n.processString(
         "{count} other LCS members escape in the riot!",
-        params: {"count": numEscaped},
+        {"count": numEscaped.toString()},
       );
     }
+  }
+
+  return (
+    notice: LcsI18n.processString("{name} escaped from prison!", {
+      "name": g.name,
+    }),
+    friendsMessage: friendsMessage,
+    blindFriendsMessage: blindFriendsMessage,
+    juiceDelta: g.juice - before,
+  );
+}
+
+void escape(Creature g, bool withFriends) {
+  final result = _applyEscape(g, withFriends);
+  mvaddstrc(console.y, console.x, white, result.notice, noTranslate: true);
+  if (result.friendsMessage != null) {
+    mvaddstr(11, 1, result.friendsMessage!, noTranslate: true);
+  }
+  if (!canSeeThings && result.blindFriendsMessage != null) {
+    logBlindEvent(result.blindFriendsMessage!);
   }
 }

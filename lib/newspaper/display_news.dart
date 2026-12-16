@@ -1,7 +1,6 @@
 /* news - show major news story */
 
 import 'dart:math';
-import 'dart:ui';
 
 import 'package:collection/collection.dart';
 import 'package:lcs_new_age/common_display/common_display.dart';
@@ -31,6 +30,7 @@ Future<void> displayStory(NewsStory ns, View? header) async {
   bool liberalguardian = ns.publication == Publication.liberalGuardian;
   erase();
   preparePage(ns, liberalguardian);
+  final pager = NewsStoryPager();
 
   String story = '';
   List<int> storyXStart = [for (var i = 0; i < 25; i++) 1];
@@ -46,7 +46,7 @@ Future<void> displayStory(NewsStory ns, View? header) async {
 
   switch (ns.type) {
     case NewsStories.majorEvent:
-      displayMajorEventStory(ns, storyXStart, storyXEnd);
+      displayMajorEventStory(ns, storyXStart, storyXEnd, pager: pager);
     case NewsStories.ccsNoBackers:
     case NewsStories.ccsDefeated:
     case NewsStories.squadSiteAction:
@@ -687,7 +687,7 @@ Future<void> displayStory(NewsStory ns, View? header) async {
       }
 
       story += generateFiller(200);
-      displayNewsStory(story, storyXStart, storyXEnd, y, ns);
+      displayNewsStory(story, storyXStart, storyXEnd, y, ns, false, pager);
 
       if (ns.type == NewsStories.ccsSiteAction ||
           ns.type == NewsStories.ccsKilledInSiteAction) {
@@ -880,7 +880,7 @@ Future<void> displayStory(NewsStory ns, View? header) async {
       story += "&r";
 
       story += generateFiller(200);
-      displayNewsStory(story, storyXStart, storyXEnd, y, ns);
+      displayNewsStory(story, storyXStart, storyXEnd, y, ns, false, pager);
     case NewsStories.kidnapReport:
       int y = 2;
 
@@ -958,19 +958,28 @@ Future<void> displayStory(NewsStory ns, View? header) async {
       )..write("&r")).toString();
 
       story += generateFiller(200);
-      displayNewsStory(story, storyXStart, storyXEnd, y, ns);
+      displayNewsStory(story, storyXStart, storyXEnd, y, ns, false, pager);
 
     default:
       story = LcsI18n.tr(
         "The news is not yet written. Report this as a bug.&r",
       );
-      displayNewsStory(story, storyXStart, storyXEnd, 3, ns);
+      displayNewsStory(story, storyXStart, storyXEnd, 3, ns, false, pager);
   }
 
-  int c;
-  do {
-    c = await getKey();
-  } while (!isBackKey(c));
+  while (true) {
+    final c = await getKey();
+    if (pager.hasNextPage &&
+        (c == Key.space || c == Key.rightArrow || c == Key.downArrow)) {
+      pager.nextPage();
+      continue;
+    }
+    if (pager.hasPreviousPage && (c == Key.leftArrow || c == Key.upArrow)) {
+      pager.previousPage();
+      continue;
+    }
+    if (isBackKey(c)) break;
+  }
 }
 
 int displayCenteredNewsFont(
@@ -1138,21 +1147,66 @@ void renderNewsPic(int p, int y, [bool remapSkinTones = false]) {
   }
 }
 
-/* news - draws the specified block of text to the screen */
-void displayNewsStory(
+class NewsStoryPager {
+  void Function(int page)? _renderPage;
+  int _page = 0;
+  int _pageCount = 1;
+
+  int get page => _page;
+  int get pageCount => _pageCount;
+  bool get hasNextPage => _page + 1 < _pageCount;
+  bool get hasPreviousPage => _page > 0;
+
+  void _configure(int pageCount, void Function(int page) renderPage) {
+    _pageCount = pageCount;
+    _page = 0;
+    _renderPage = renderPage;
+    renderPage(0);
+  }
+
+  void nextPage() {
+    if (!hasNextPage) return;
+    _page++;
+    _renderPage?.call(_page);
+  }
+
+  void previousPage() {
+    if (!hasPreviousPage) return;
+    _page--;
+    _renderPage?.call(_page);
+  }
+}
+
+/// Separates generated filler (which uses `~` words) from readable article
+/// paragraphs so overflow pagination never turns decorative filler into pages.
+({String body, String filler}) _splitNewsStoryFiller(String story) {
+  final paragraphs = story.split("&r");
+  for (var i = 0; i < paragraphs.length; i++) {
+    if (!paragraphs[i].contains("~")) continue;
+    var fillerStart = i;
+    if (i > 0 &&
+        RegExp(r'^&[A-Za-z][^&]*$').hasMatch(paragraphs[i - 1].trim())) {
+      fillerStart = i - 1;
+    }
+    return (
+      body: paragraphs.sublist(0, fillerStart).join("&r"),
+      filler: paragraphs.sublist(fillerStart).join("&r"),
+    );
+  }
+  return (body: story, filler: '');
+}
+
+({List<String> lines, List<bool> centered}) _layoutNewsStoryText(
   String story,
   List<int> storyXStart,
   List<int> storyXEnd,
-  int y,
-  NewsStory? ns, [
-  bool noTranslate = false,
-]) {
-  ns?.body = newsprintToWebFormat(story);
-  List<String> text = [];
-  List<bool> centered = [];
-
-  List<String> paragraphs = story.split("&r");
-  List<String> lines = [];
+  int y, {
+  int initialLineCount = 0,
+  required int rowCycle,
+}) {
+  final lines = <String>[];
+  final centered = <bool>[];
+  final paragraphs = story.split("&r");
   for (String paragraph in paragraphs) {
     bool isCentered = paragraph.contains("&c");
     if (isCentered) {
@@ -1164,7 +1218,8 @@ void displayNewsStory(
     int lineLength = 0;
     for (String word in words) {
       while (true) {
-        int lineY = min(y + lines.length, storyXStart.length - 1);
+        final rowOffset = (initialLineCount + lines.length) % rowCycle;
+        int lineY = min(y + rowOffset, storyXStart.length - 1);
         int span = max(1, storyXEnd[lineY] - storyXStart[lineY] + 1);
         int wordLength = strLenX(word);
 
@@ -1222,51 +1277,100 @@ void displayNewsStory(
     lines.add(line.join(' '));
     centered.add(isCentered);
   }
+  return (lines: lines, centered: centered);
+}
 
-  Color bgColor = (ns?.publication ?? Publication.times).backgroundColor;
-  setColor(black, background: bgColor);
-  for (int cury = y; cury < 25; cury++) {
-    if (lines.isEmpty) break;
-    if (lines.first.isEmpty) {
+/* news - draws the specified block of text to the screen */
+void displayNewsStory(
+  String story,
+  List<int> storyXStart,
+  List<int> storyXEnd,
+  int y,
+  NewsStory? ns, [
+  bool noTranslate = false,
+  NewsStoryPager? pager,
+]) {
+  ns?.body = newsprintToWebFormat(story);
+  final split = _splitNewsStoryFiller(story);
+  final capacity = max(1, 25 - y);
+  final bodyLayout = _layoutNewsStoryText(
+    split.body,
+    storyXStart,
+    storyXEnd,
+    y,
+    rowCycle: capacity,
+  );
+  var contentLineCount = bodyLayout.lines.length;
+  while (contentLineCount > 0 &&
+      bodyLayout.lines[contentLineCount - 1].isEmpty) {
+    contentLineCount--;
+  }
+  final pageCount = max(1, (contentLineCount + capacity - 1) ~/ capacity);
+  final bgColor = (ns?.publication ?? Publication.times).backgroundColor;
+
+  void renderPage(int page) {
+    if (page > 0) {
+      setColor(black, background: bgColor);
+      for (var row = y; row < 25; row++) {
+        final start = storyXStart[row];
+        final end = storyXEnd[row];
+        if (end < start) continue;
+        move(row, start);
+        for (var x = start; x <= end; x++) {
+          addchar(' ');
+        }
+      }
+    }
+
+    final start = page * capacity;
+    final end = min(start + capacity, bodyLayout.lines.length);
+    final pageLines = List<String>.of(bodyLayout.lines.sublist(start, end));
+    final pageCentered = List<bool>.of(bodyLayout.centered.sublist(start, end));
+    if (page == pageCount - 1 && split.filler.isNotEmpty) {
+      final fillerLayout = _layoutNewsStoryText(
+        split.filler,
+        storyXStart,
+        storyXEnd,
+        y,
+        initialLineCount: pageLines.length,
+        rowCycle: capacity,
+      );
+      pageLines.addAll(fillerLayout.lines);
+      pageCentered.addAll(fillerLayout.centered);
+    }
+
+    final lines = List<String>.of(pageLines);
+    final centered = List<bool>.of(pageCentered);
+    setColor(black, background: bgColor);
+    for (int cury = y; cury < 25; cury++) {
+      if (lines.isEmpty) break;
+      if (lines.first.isEmpty) {
+        lines.removeAt(0);
+        centered.removeAt(0);
+        continue;
+      }
+      if (centered.first) {
+        move(
+          cury,
+          (storyXStart[cury] + storyXEnd[cury] - lines.first.length + 1) >> 1,
+        );
+      } else {
+        move(cury, storyXStart[cury]);
+      }
+      // Story text is already translated and may contain inline color markers
+      // from generated filler (for example, `&R{city}`). Parse those markers
+      // instead of writing them as visible article text.
+      addstrx(lines.first, noTranslate: true);
       lines.removeAt(0);
       centered.removeAt(0);
-      continue;
     }
-    lines.first.trim();
-    if (centered.first) {
-      move(
-        cury,
-        (storyXStart[cury] + storyXEnd[cury] - lines.first.length + 1) >> 1,
-      );
-    } else {
-      move(cury, storyXStart[cury]);
-    }
-    // Story text is already translated and may contain inline color markers
-    // from generated filler (for example, `&R{city}`). Parse those markers
-    // instead of writing them as visible article text.
-    addstrx(lines.first, noTranslate: true);
-    lines.removeAt(0);
-    centered.removeAt(0);
   }
 
-  setColor(black, background: bgColor);
-  for (int t = 0; t < text.length; t++) {
-    if (y + t >= 25) break;
-    if (text[t].endsWith(' ')) {
-      // remove trailing space
-      // (necessary for proper centering and to not overwrite borders around an ad)
-      text[t] = text[t].substring(0, text[t].length - 2);
-    }
-    if (centered[t]) {
-      move(
-        y + t,
-        (storyXStart[y + t] + storyXEnd[y + t] - text[t].length + 1) >> 1,
-      );
-    } else {
-      mvaddstr(y + t, storyXStart[y + t], text[t]);
-    }
+  if (pager != null) {
+    pager._configure(pageCount, renderPage);
+  } else {
+    renderPage(0);
   }
-  text.clear();
 }
 
 void archiveNewsStory(NewsStory ns) {

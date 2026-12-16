@@ -167,8 +167,9 @@ const int pictureTshirtWithPleaForHelp = 12;
 void displayMajorEventStory(
   NewsStory ns,
   List<int> storyXStart,
-  List<int> storyXEnd,
-) {
+  List<int> storyXEnd, {
+  NewsStoryPager? pager,
+}) {
   MajorEventContent content = generateMajorEventContent(
     ns.view!,
     ns.liberalSpin,
@@ -218,7 +219,15 @@ void displayMajorEventStory(
     final body = StringBuffer(content.storyText!)
       ..write('&r')
       ..write(generateFiller(200));
-    displayNewsStory(body.toString(), storyXStart, storyXEnd, startLine, ns);
+    displayNewsStory(
+      body.toString(),
+      storyXStart,
+      storyXEnd,
+      startLine,
+      ns,
+      false,
+      pager,
+    );
   }
 }
 

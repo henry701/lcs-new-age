@@ -9672,3 +9672,28 @@ reached. Captures and source hashes are under
   Schuster was confirmed healthy/free at Site108 (`_blood=1` is normalized
   blood, not injury). Pautas 83.97%, approval recovered to 99.51%, funds
   US$5559; pinned export `…04_43_12-256.json`.
+
+### Campaign 7524786 continued — December 2073 and January 1, 2074 closings
+
+- After Schuster's acquittal, play continued on builds `8b025a3a`,
+  `ac75d1f2` and `077140ca` with 14 Guardian writers active at Site22/Site70
+  and Schuster staying safe at Site108. December news events moved lgbtRights
+  `84.27→58.99` (`QUE AMOR É ESSE`), corporateCulture `99.99→53.36`
+  (`NOVOS EMPREGOS`) and justices `96.42→97.42` (`EM DESACATO`). Two new pt_BR
+  findings were logged and fixed: `lcsna-njo` (wedding article articles and
+  possessive determiners; `fedcc758`/`ac75d1f2`) and `lcsna-7w8` (`EM DESACATO`
+  article-bearing labels and segregation quote; `085ce10e`/`077140ca`). Both
+  await natural in-game re-verification, as do `lcsna-17x`, `lcsna-zvq`,
+  `lcsna-kuh`, `lcsna-8ss`, `lcsna-ca9`, `lcsna-0ez` and `lcsna-d0j`.
+- December 1, 2073 closing on build `8b025a3a`: all three Congress bills were
+  vetoed, laws stayed **6 eliteLiberal / 15 liberal / 4 moderate**; Amendment
+  XXVIII rejected 31–19 (`lcsna-f95` clean); no Guardian edition (Site36 loot
+  empty), no Supreme Court screen; Dylan Bump sentence 16→15; finance net
+  +US$1106, cash US$6482, net assets US$7555. Pautas 83.83%, approval 99.00%.
+- January 1, 2074 closing on build `077140ca`: TV event `Capital Informante`
+  lifted cableNews to 81.93%; all three Congress bills were again vetoed
+  (`Parar os excessos feministas`, `Desregular Pesquisa Animal`, `Acabar com a
+  Discriminação Reversa`), laws unchanged; Amendment XXVIII rejected 29–21
+  (`lcsna-f95` clean); Dylan Bump sentence 15→14. Finance: net +US$1166, cash
+  US$7648, net assets US$8721. Pautas **82.35%**, approval **98.99%**.
+  Pinned export: `…05_43_21-850.json`.

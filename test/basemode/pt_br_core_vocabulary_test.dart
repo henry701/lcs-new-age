@@ -1140,6 +1140,37 @@ void main() {
     expect(header, isNot(contains('Mantendo Discrição')));
   });
 
+  test('Portuguese siege header keeps a long location name at 40 columns', () {
+    gameState.date = DateTime(2073, 9, 1);
+    final city = City('Washington DC', 'DC', '');
+    gameState.cities.add(city);
+    final district = city.addDistrict('Industrial', 'Industrial');
+    final site = Site(SiteType.warehouse, city, district)
+      ..rename('Siderúrgica Esquecida', 'Siderúrgica Esquecida');
+    district.sites.add(site);
+    site.siege
+      ..activeSiegeType = SiegeType.corporateMercs
+      ..underAttack = true;
+    activeSquad = null;
+    activeSafehouse = site;
+
+    baseModeSquadSafehouseDisplay(site);
+
+    final header = _consoleCells(0, 0, 40).trimRight();
+    expect(header, startsWith('DC — Siderúrgica Esquecida'));
+    expect(header, isNot(contains('Side…')));
+    expect(header.length, lessThanOrEqualTo(40));
+    expect(
+      _consoleCells(1, 0, 40).trimRight(),
+      equals('Nenhum Esquadrão Selecionado'),
+    );
+    expect(console.buffer[0].length, equals(console.width));
+    expect(
+      console.buffer[0].map((character) => character.glyph).join(),
+      contains('Dinheiro: US\$ 0'),
+    );
+  });
+
   test('Portuguese flag action stays readable inside the activism column', () {
     _founder();
     baseModeOptionsDisplay(_homelessCamp);

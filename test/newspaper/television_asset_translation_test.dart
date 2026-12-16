@@ -120,7 +120,19 @@ void main() {
   test('PT-465 glam-show animation title glyphs are Portuguese', () async {
     final pictures = await _moviePictures('glamshow_pt_BR.cmv');
 
-    expect(_slotText(pictures, _estateSlots), equals('MoradiasdeElite'));
+    final estateFirstLine = _slotText(
+      pictures,
+      _slotsOnPicture(_estateSlots.take(8), 3),
+    );
+    final estateSecondLine = _slotText(
+      pictures,
+      _slotsOnPicture(_estateSlots.skip(8), 3),
+    );
+    expect(estateFirstLine, equals('Moradias'));
+    expect(estateSecondLine, equals('de Luxo'));
+    expect('$estateFirstLine $estateSecondLine', equals('Moradias de Luxo'));
+    expect(_slotText(pictures, _estateSlots), equals('Moradiasde Luxo'));
+    expect(_slotText(pictures, _estateSlots), isNot(contains('deElite')));
     expect(_slotText(pictures, _diningSlots), equals('JantarSuntuoso'));
     expect(_slotText(pictures, _moneySlots), equals('GRANA'));
 
@@ -133,7 +145,7 @@ void main() {
     for (var picture = 2; picture <= 3; picture++) {
       expect(
         _slotText(pictures, _slotsOnPicture(_estateSlots.skip(8), picture)),
-        equals('deElite'),
+        equals('de Luxo'),
       );
     }
     for (var picture = 5; picture <= 7; picture++) {
@@ -194,6 +206,7 @@ void main() {
     expect(titleGlyphs, isNot(contains('Decadent')));
     expect(titleGlyphs, isNot(contains('Dining')));
     expect(titleGlyphs, isNot(contains('MONEY')));
+    expect(titleGlyphs, isNot(contains('deElite')));
   });
 
   test('PT-465 keeps the source animation unchanged for English', () async {

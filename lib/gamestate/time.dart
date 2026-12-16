@@ -32,9 +32,13 @@ const _monthShortNames = [
 
 String getMonth(int month) => LcsI18n.tr(_monthNames[month - 1]);
 
-String getMonthInSentence(int month) {
-  final name = getMonth(month);
-  return LcsI18n.currentLocale.startsWith('pt') ? name.toLowerCase() : name;
-}
+String _lowercaseMonthInPortuguese(String month) =>
+    LcsI18n.currentLocale.startsWith('pt') ? month.toLowerCase() : month;
+
+String getMonthInSentence(int month) =>
+    _lowercaseMonthInPortuguese(getMonth(month));
 
 String getMonthShort(int month) => LcsI18n.tr(_monthShortNames[month - 1]);
+
+String getMonthShortInSentence(int month) =>
+    _lowercaseMonthInPortuguese(getMonthShort(month));

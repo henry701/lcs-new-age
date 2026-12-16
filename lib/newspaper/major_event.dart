@@ -49,18 +49,32 @@ String translateMilitaryIncident(String incident) {
   return LcsI18n.tr(incident);
 }
 
+const Set<String> _feminineAmRadioShowNouns = {"Talk", "Discussion"};
+
 /// Builds an AM radio title from context-aware labels.
 ///
 /// The generic `Show` translation is a verb in Portuguese (`Mostrar`), while
 /// this generator needs the noun `Programa`.  Keeping the modifier and noun
 /// labels separate lets the Portuguese template also reorder them naturally.
+/// Feminine show nouns select an agreeing modifier variant so titles such as
+/// `Conversa Verdadeira` keep gender agreement.
 String localizedAmRadioShowName(String first, String second) {
+  final feminine = _feminineAmRadioShowNouns.contains(second);
   final localizedFirst = switch (first) {
     "Morning" => LcsI18n.tr("AM radio show modifier: Morning"),
     "Commuter" => LcsI18n.tr("AM radio show modifier: Commuter"),
     "Jam" => LcsI18n.tr("AM radio show modifier: Jam"),
     "Talk" => LcsI18n.tr("AM radio show modifier: Talk"),
     "Radio" => LcsI18n.tr("AM radio show modifier: Radio"),
+    "Straight" when feminine => LcsI18n.tr(
+      "AM radio show modifier: Straight (feminine radio show title)",
+    ),
+    "Straight" => LcsI18n.tr("AM radio show modifier: Straight"),
+    "Real" => LcsI18n.tr("AM radio show modifier: Real"),
+    "True" when feminine => LcsI18n.tr(
+      "AM radio show modifier: True (feminine radio show title)",
+    ),
+    "True" => LcsI18n.tr("AM radio show modifier: True"),
     _ => first,
   };
   final localizedSecond = switch (second) {
@@ -69,6 +83,9 @@ String localizedAmRadioShowName(String first, String second) {
     "Club" => LcsI18n.tr("AM radio show noun: Club"),
     "Show" => LcsI18n.tr("AM radio show noun: Show"),
     "Fandango" => LcsI18n.tr("AM radio show noun: Fandango"),
+    "Talk" => LcsI18n.tr("AM radio show noun: Talk"),
+    "Chat" => LcsI18n.tr("AM radio show noun: Chat"),
+    "Discussion" => LcsI18n.tr("AM radio show noun: Discussion"),
     _ => second,
   };
   return LcsI18n.processString("AM radio show title: {first} {second}", {
@@ -758,10 +775,10 @@ MajorEventContent generateMajorEventContent(
         );
       case View.amRadio:
         FullName radioHost = generateFullName(Gender.whiteMalePatriarch);
-        String showName = LcsI18n.processString("{adjective} {noun}", {
-          "adjective": LcsI18n.tr(["Straight", "Real", "True"].random),
-          "noun": LcsI18n.tr(["Talk", "Chat", "Discussion"].random),
-        });
+        String showName = localizedAmRadioShowName(
+          ["Straight", "Real", "True"].random,
+          ["Talk", "Chat", "Discussion"].random,
+        );
         String wildQuote = LcsI18n.tr(
           [
             "and the Grays are going to take over the planet in the End Times",

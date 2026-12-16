@@ -9509,3 +9509,65 @@ reached. Captures and source hashes are under
   `…23_04_44-945.json` (01/05, US$977, 15 liberal/10 moderate, 42 infiltrated,
   Apoio 2 and Esther recovered, Faye heat 8@Site47, 0 pending sessions).
   Evidence under `evidence/2026-12-15-d2e8912c/`.
+
+### Campaign 7524786 continued — 1º/jun–21/ago/2073
+
+- June 1, 2073 closing on build `d2e8912c`: selected by visible text
+  `B - Memorandos da Rádio AM` (amRadio +29.93, headline `AM RADIO
+  PROPAGANDA EXPOSED`, Agnes Downing); Site36 remained with one cable-news
+  memo and one elder-abuse proof, heat 0 / corporate offense 11 / rural 0.
+  Congress passed political-corruption and pension-guarantee resolutions
+  (`elections moderate→liberal`, laws 16 liberal / 9 moderate). The Supreme
+  Court screen produced two findings: `lcsna-88v` (precedent clipped to
+  `cuidados de….`) and `lcsna-6bs` (residual period in the final prompt);
+  fixes were merged later on build `1c95af43`. National Convention proposed
+  Amendment XXVIII; states voted 33 Yea / 17 Nay (34 needed) — rejected,
+  `termLimitsPassed=false`; `lcsna-f95` remained clean. Pautas rose
+  83.63→84.05%, approval 100.00%, funds US$1148. Evidence under
+  `evidence/2026-12-15-d2e8912c/`.
+- On 01/jun–01/jul, play continued on build `1c95af43`; a browser relaunch
+  without `--download-path` briefly sent exports to `~/Downloads`; both files
+  were moved immediately to the state `exports/` directory and subsequent
+  launches pinned both the env var and the flag. Verified live in this span:
+  `lcsna-i2o` (`Equip. de Laboratório` map label), `lcsna-99y` (planned
+  activity wrap), `lcsna-8x0` (`vai parar de ensinar Artes Liberais`),
+  `lcsna-rue` (travel currency), `lcsna-9gu` (Dylan Bump prison line) and
+  `lcsna-f95` (rejected-amendment line).
+- July 1, 2073 closing on build `1c95af43`: selected by visible text
+  `B - Memorandos das Notícias a Cabo` (cableNews +49.57, headline `CABLE NEWS
+  BIAS REVEALED`, Agnes Downing); Site36 kept its last elder-abuse proof
+  (`LOOT_RETIREMENT_DOCUMENTS`), heat 0 / corporate offense 11 / rural 2.
+  Congress passed the anti-executions bill (`deathPenalty moderate→liberal`,
+  laws 17 liberal / 8 moderate). The Supreme Court screen was absent as
+  expected (`advance_month.dart` calls `supremeCourt()` only when
+  `month == 6`), so `lcsna-6bs`/`lcsna-88v` cannot be re-verified before
+  June 1, 2074. Convention proposed Amendment XXVIII again; states voted 31
+  Yea / 19 Nay — rejected, `termLimitsPassed=false`, `lcsna-f95` clean.
+  Dylan Bump appeared with the complete prison line (`+20 juice`). Pautas
+  rose 83.23→83.67%, approval 97.99%, funds US$1002. Evidence under
+  `evidence/2026-12-15-1c95af43/` (`evidencia-26jun-01jul-fechamento.md`).
+- August 1, 2073 closing on build `1c95af43`: selected by visible text
+  `A - Provas de abuso contra idosos` (article by Lauren Mondale on
+  discriminatory asylum treatment; civilRights 98.47→99.65, retirement
+  97.00→98.79; only Site36's stack remained). Congress passed workers'
+  rights (`labor moderate→liberal`, laws 18 liberal / 7 moderate); the
+  individual-privacy resolution died. Convention again rejected Amendment
+  XXVIII 31 Yea / 19 Nay; `termLimitsPassed=false`; `lcsna-f95` clean. No
+  monthly prison dialogue fired; Dylan Bump sentence 20→19. Pautas rose
+  84.57→85.00%, approval 100.00%, funds US$2058, net assets US$3731.
+  Evidence: `evidencia-27jul-01ago-fechamento.md`.
+- Between closings (01/jun–21/ago), Apoio 2 (Francisco 190, Scott 190, Amy
+  280 with spraycan) performed repeated short Confecções Olbermann (site 25)
+  raids, picking the entrance, destroying one textile machine per day with no
+  alarms; this lifted immigration 66.54→91.67 and sweatshops 95.73→97.98.
+  Random TV events temporarily moved cableNews and ceoSalary (e.g. `THE
+  AMERICAN DREAM` dropped ceoSalary 99.12→74.34 on 04→05/08). Faye Zapata
+  stayed cooling at heat 8@Site47; five publicists kept `writeGuardian`;
+  Anya Oh remained off field; Seattle Intelligence HQ (site 28) was avoided.
+  Site36 ended 21/08 at heat 0 / corporate offense 13 / rural 4 with one
+  `LOOT_RETIREMENT_DOCUMENTS` preserved. `lcsna-0ez` and `lcsna-d0j` remain
+  pending natural live re-encounter. Latest pinned checkpoint on 21/08 is
+  `…01_38_37-981.json` (pautas 84.15%, approval 99.99%, funds US$2734,
+  0 elite laws / House 141/218 / Senate 28/51 / Court 0/5 / Executive 3/4).
+  Exports are kept only in the state `exports/` directory, pruned to the
+  latest 15 files, with zero JSONs in `~/Downloads`.

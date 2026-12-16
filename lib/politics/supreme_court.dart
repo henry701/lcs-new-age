@@ -283,6 +283,7 @@ Future<void> supremeCourt() async {
   }
 
   if (canSeeThings) {
+    eraseLine(23);
     mvaddstrc(23, 0, lightGray, "Press any key to watch the decisions unfold.");
     checkKey();
     await getKey();
@@ -350,6 +351,7 @@ Future<void> supremeCourt() async {
   }
 
   if (canSeeThings) {
+    eraseLine(23);
     mvaddstrc(
       23,
       0,
@@ -385,6 +387,7 @@ Future<void> supremeCourt() async {
       );
       addstrc(white, " is stepping down.");
 
+      eraseLine(7);
       mvaddstrc(7, 0, lightGray, "Press any key to see what happens.");
       checkKey();
       await getKey();
@@ -439,6 +442,7 @@ Future<void> supremeCourt() async {
         },
       );
 
+      eraseLine(7);
       mvaddstrc(
         7,
         0,

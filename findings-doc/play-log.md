@@ -9610,3 +9610,34 @@ reached. Captures and source hashes are under
   open pending natural in-game re-verification; `lcsna-0ez` and
   `lcsna-d0j` still await natural re-encounter, and `lcsna-6bs`/`lcsna-88v`
   await a June 1 closing (2074).
+
+### Campaign 7524786 continued — 1º–30/set/2073; October 1 closing
+
+- Recovery after the corporate siege stayed on build `cae3f4df`/`bcd8a468`:
+  Apoio 2 camped at Site22 and ran safe short raids on Confecções Olbermann
+  (site 25) while Anya Oh hid at Site105 and Faye stayed cooling (heat 8
+  @Site47). `lcsna-10g` (`Days`→`Dias`, `5ec69f93`) was verified live in the
+  Ausentes/Mortos lists on 09–13/09; `lcsna-91w` (chase roster compact labels)
+  was verified naturally during a site-105 foot chase on 12/09; `lcsna-kuh`
+  (panic template no longer forces masculine `O {name}`) was merged as
+  `a7d4c6f7`/build `bcd8a468` but has not yet recurred in play.
+- On 12/09 an angry mob attacked Site105 (Acampamento sem-teto); Esther Read
+  was killed and Anya escaped and hid for three days. The site lost its loot
+  and remains at heat 2. Vive count dropped to 78 (41 regular + 37
+  infiltrated). On 21→22/09 a site-25 raid triggered `CONSERVADORES ALARMADOS`
+  (two workers and an armed guard); Apoio 2 fled unharmed with no pursuit, and
+  site 25 is now marked for avoidance. Random events moved pollution
+  `94.58→70.94` (`MELHORANDO`), ceoSalary `74.59→82.22` (`CEO AMERICANO`) and
+  deathPenalty `73.24→52.73` (`VAMOS FRITAR`) before the October closing.
+- October 1, 2073 closing on build `bcd8a468`: Site36 loot was empty, so no
+  Guardian edition prompt appeared; White House and Supreme Court screens were
+  absent (`month != 6`). Congress passed environmental protection (pollution
+  moderate→liberal) and gun-control restrictions (gunControl moderate→liberal),
+  raising laws to **20 liberal / 5 moderate**. Convention/Amendment XXVIII was
+  rejected 28 Yea / 22 Nay; `termLimitsPassed=false`, `lcsna-f95` clean. Dylan
+  Bump had no monthly dialogue; sentence 18→17. Presidente Schuster appeared as
+  `Presidente Schuster segue para o tribunal para julgamento.` and the export
+  places him alive at Site102 (DC courthouse) in prisoner clothes; the trial
+  itself is expected at the November 1 closing. Finance: net +US$1098 (+41),
+  cash US$4248, net assets US$5321. Pautas **83.69%**, approval **97.90%**.
+  Pinned post-closing export: `…03_48_23-615.json`.

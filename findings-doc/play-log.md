@@ -9641,3 +9641,34 @@ reached. Captures and source hashes are under
   itself is expected at the November 1 closing. Finance: net +US$1098 (+41),
   cash US$4248, net assets US$5321. Pautas **83.69%**, approval **97.90%**.
   Pinned post-closing export: `…03_48_23-615.json`.
+
+### Campaign 7524786 continued — October and November 1, 2073 closings; Schuster acquitted
+
+- October on build `bcd8a468` was mostly safe rest at Site22 with 14
+  Guardian writers assigned (11 new at Site22/Site70, plus Anya Oh, Cecil
+  Earle and Lauren Mondale). October 1 closing: no edition (Site36 loot
+  empty); Congress passed environment and gun-control restrictions
+  (`pollution` and `gunControl` moderate→liberal, laws 20 liberal / 5
+  moderate); Amendment XXVIII rejected 28–20 (`lcsna-f95` clean).
+  Presidente Schuster was moved to Site102 (DC courthouse) and the trial
+  was deferred to the November closing.
+- `lcsna-kuh` (no forced masculine article in panic reactions; `a7d4c6f7`,
+  build `bcd8a468`) was merged and asset-verified but not yet seen in play.
+- November 1, 2073 closing and trial: no Guardian edition; Congress passed
+  green energy (`nuclearPower` moderate→liberal) while interrogation tactics
+  died. All six ballot measures passed, upgrading `abortion`, `animalRights`,
+  `labor`, `genderEquality`, `civilRights` and `retirement` to
+  **eliteLiberal** — laws reached **6 eliteLiberal / 15 liberal / 4 moderate**.
+  Amendment XXVIII was rejected 32–18 (`lcsna-f95` clean; `termLimitsPassed=false`).
+  Presidente Schuster's trial chose `E — Joy Butler pro bono`; defence
+  `"A defesa faz a acusação parecer amadora."`; verdict **NÃO CULPADO!** and
+  `Presidente Schuster está livre!`. He returned alive/free at Site108. Finance:
+  net +US$1128, cash US$5376, net assets US$6449; pautas 83.97%, approval
+  98.00%. New findings `lcsna-17x` (stale `ições.` on ballot prompt row) and
+  `lcsna-zvq` (juror line clipped to `ol`) were fixed in `a00f1946`/`09822b2b`
+  and merged into build `8b025a3a` (1039 tests passing; pending natural
+  re-verification). Export `…04_20_41-965.json`.
+- On build `8b025a3a`, 01→06/11/2073 was safe rest with all 14 writers active;
+  Schuster was confirmed healthy/free at Site108 (`_blood=1` is normalized
+  blood, not injury). Pautas 83.97%, approval recovered to 99.51%, funds
+  US$5559; pinned export `…04_43_12-256.json`.

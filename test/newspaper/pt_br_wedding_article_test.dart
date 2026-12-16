@@ -102,7 +102,11 @@ void main() {
   test('pt_BR wedding article handles a nonbinary partner', () {
     final english = _loadLocaleCatalog('en_US');
     final template = english.keys.firstWhere(
-      (key) => key.startsWith('{city} - A local wedding venue'),
+      (key) =>
+          key.startsWith('{city} - A local wedding venue') &&
+          !key.endsWith('(male)') &&
+          !key.endsWith('(female)') &&
+          !key.endsWith('(nonbinary)'),
     );
     final rendered = LcsI18n.processStringGendered(template, {
       'city': 'Springfield, IL',

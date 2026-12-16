@@ -3,9 +3,50 @@ import 'package:lcs_new_age/engine/console.dart';
 import 'package:lcs_new_age/engine/engine.dart';
 import 'package:lcs_new_age/i18n/i18n.dart';
 import 'package:lcs_new_age/politics/supreme_court.dart';
+import 'package:lcs_new_age/utils/colors.dart';
 
 String _consoleLine(int y) =>
     console.buffer[y].map((character) => character.glyph).join();
+
+String _leftColumnLine(int y) => console.buffer[y]
+    .take(supremeCourtLeftColumnWidth)
+    .map((character) => character.glyph)
+    .join()
+    .trimRight();
+
+String _renderedPrecedent(int row) => [
+  _leftColumnLine(row),
+  _leftColumnLine(row + 1),
+].where((line) => line.isNotEmpty).join(' ');
+
+void _expectVoteColumns(int caseRow, String change, String status) {
+  expect(
+    _consoleLine(caseRow).substring(supremeCourtVoteColumn),
+    startsWith(LcsI18n.processString('{votes} for Change', {'votes': change})),
+  );
+  expect(
+    _consoleLine(caseRow + 1).substring(supremeCourtVoteColumn),
+    startsWith(
+      LcsI18n.processString('{votes} for Status Quo', {'votes': status}),
+    ),
+  );
+  expect(_consoleLine(caseRow + 1)[supremeCourtVoteColumn - 1], equals(' '));
+}
+
+void _drawVoteLabels(int caseRow, String change, String status) {
+  mvaddstr(
+    caseRow,
+    supremeCourtVoteColumn,
+    '{votes} for Change',
+    params: {'votes': change},
+  );
+  mvaddstr(
+    caseRow + 1,
+    supremeCourtVoteColumn,
+    '{votes} for Status Quo',
+    params: {'votes': status},
+  );
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -22,53 +63,49 @@ void main() {
   });
 
   test(
-    'long Portuguese Supreme Court precedents leave room for both vote labels',
+    'long Portuguese Supreme Court precedents wrap completely and leave both vote columns intact',
     () {
       const precedents = [
         'expand landlord rights',
         'curtail abusive police behavior',
+        'require prisons to focus on rehabilitation',
+        'bias elections toward incumbents',
       ];
 
       for (var index = 0; index < precedents.length; index++) {
-        final precedentRow = index * 3 + 3;
-        mvaddstr(
+        final caseRow = index * 3 + 2;
+        final precedentRow = caseRow + 1;
+        renderSupremeCourtPrecedent(
           precedentRow,
-          0,
-          LcsI18n.tr('A new precedent would '),
-          noTranslate: true,
+          precedents[index],
+          lightGreen,
         );
-        addstr(fitSupremeCourtPrecedent(precedents[index]), noTranslate: true);
-        addstr('. ', noTranslate: true);
+        _drawVoteLabels(caseRow, '4', '6');
 
-        mvaddstr(
-          precedentRow - 1,
-          supremeCourtVoteColumn,
-          '{votes} for Change',
-          params: {'votes': '4'},
-        );
-        mvaddstr(
-          precedentRow,
-          supremeCourtVoteColumn,
-          '{votes} for Status Quo',
-          params: {'votes': '6'},
-        );
-
-        final line = _consoleLine(precedentRow);
-        expect(line.length, equals(CONSOLE_WIDTH));
-        expect(
-          line.substring(supremeCourtVoteColumn),
-          startsWith('6 pelo Status Quo'),
-        );
-        expect(
-          line.substring(0, supremeCourtVoteColumn - 1),
-          equals(
+        final expected =
             '${LcsI18n.tr('A new precedent would ')}'
-            '${fitSupremeCourtPrecedent(precedents[index])}.',
-          ),
+            '${LcsI18n.tr(precedents[index])}.';
+        expect(
+          _renderedPrecedent(precedentRow),
+          equals(expected),
+          reason: precedents[index],
         );
-        expect(line[supremeCourtVoteColumn - 1], equals(' '));
-        expect(line, isNot(contains('expand landlord rights')));
-        expect(line, isNot(contains('curtail abusive police behavior')));
+        expect(_renderedPrecedent(precedentRow), isNot(contains('…')));
+        expect(_renderedPrecedent(precedentRow), isNot(contains('...')));
+        expect(
+          strLenX(_leftColumnLine(precedentRow)),
+          lessThanOrEqualTo(supremeCourtLeftColumnWidth),
+        );
+        expect(
+          strLenX(_leftColumnLine(precedentRow + 1)),
+          lessThanOrEqualTo(supremeCourtLeftColumnWidth),
+        );
+        expect(
+          strLenX(_consoleLine(precedentRow)),
+          lessThanOrEqualTo(console.width),
+        );
+        expect(_consoleLine(precedentRow).length, equals(CONSOLE_WIDTH));
+        _expectVoteColumns(caseRow, '4', '6');
       }
 
       expect(
@@ -80,6 +117,77 @@ void main() {
         startsWith('4 pela Mudança'),
       );
       expect(LcsI18n.getMissingTranslations(), isEmpty);
+    },
+  );
+
+  test('pt_BR extend healthcare rights displays the complete sentence', () {
+    const precedent = 'extend healthcare rights';
+    expect(
+      fitSupremeCourtPrecedent(precedent),
+      equals('alargar os direitos dos cuidados de saúde'),
+    );
+    expect(fitSupremeCourtPrecedent(precedent), isNot(contains('…')));
+    const caseRow = 2;
+    const precedentRow = caseRow + 1;
+    renderSupremeCourtPrecedent(precedentRow, precedent, lightGreen);
+    _drawVoteLabels(caseRow, '4', '6');
+
+    final rendered = _renderedPrecedent(precedentRow);
+    expect(
+      rendered,
+      equals(
+        'Um novo precedente seria alargar os direitos dos cuidados de saúde.',
+      ),
+    );
+    expect(rendered, isNot(contains('…')));
+    expect(_leftColumnLine(precedentRow), contains('cuidados de'));
+    expect(_leftColumnLine(precedentRow + 1), equals('saúde.'));
+    expect(_consoleLine(precedentRow).length, equals(CONSOLE_WIDTH));
+    expect(strLenX(_leftColumnLine(precedentRow)), lessThanOrEqualTo(62));
+    expect(
+      strLenX(_consoleLine(precedentRow)),
+      lessThanOrEqualTo(console.width),
+    );
+    _expectVoteColumns(caseRow, '4', '6');
+  });
+
+  test(
+    'en_US Supreme Court precedents keep their single-line layout',
+    () async {
+      LcsI18n.reset();
+      erase();
+      await LcsI18n.initialize('en_US');
+
+      const precedent = 'extend healthcare rights';
+      const caseRow = 2;
+      const precedentRow = caseRow + 1;
+      renderSupremeCourtPrecedent(precedentRow, precedent, lightGreen);
+      _drawVoteLabels(caseRow, '4', '6');
+
+      expect(
+        _leftColumnLine(precedentRow),
+        equals('A new precedent would extend healthcare rights.'),
+      );
+      expect(_leftColumnLine(precedentRow + 1), isEmpty);
+      expect(_leftColumnLine(precedentRow), isNot(contains('…')));
+      expect(_consoleLine(precedentRow).length, equals(CONSOLE_WIDTH));
+      expect(strLenX(_leftColumnLine(precedentRow)), lessThanOrEqualTo(62));
+      _expectVoteColumns(caseRow, '4', '6');
+
+      erase();
+      const longPrecedent = 'require prisons to focus on rehabilitation';
+      renderSupremeCourtPrecedent(precedentRow, longPrecedent, lightGreen);
+      _drawVoteLabels(caseRow, '4', '6');
+      expect(
+        _renderedPrecedent(precedentRow),
+        equals(
+          'A new precedent would require prisons to focus on rehabilitation.',
+        ),
+      );
+      expect(_renderedPrecedent(precedentRow), isNot(contains('…')));
+      expect(_leftColumnLine(precedentRow), isNot(contains('…')));
+      expect(_leftColumnLine(precedentRow + 1), isNot(contains('…')));
+      _expectVoteColumns(caseRow, '4', '6');
     },
   );
 }

@@ -323,9 +323,6 @@ void locHeader([Site? loc]) {
     } else if (loc.siege.underSiege) {
       setColor(yellow);
     }
-    final locationPrefix = activeSquad == null
-        ? LcsI18n.tr("No Squad Selected, ")
-        : "";
     final locationText = StringBuffer()
       ..write(loc.getName(short: true, includeCity: true))
       ..write(', ');
@@ -335,10 +332,21 @@ void locHeader([Site? loc]) {
       "year": year,
     });
     final header = StringBuffer()
-      ..write(locationPrefix)
       ..write(locationText)
       ..write(dateText);
     mvaddstrFitted(0, 0, header.toString(), 40, noTranslate: true);
+    // Keep the no-squad status off the location line so the localized site
+    // name (not the status prefix) is what gets clipped at 40 columns.
+    if (activeSquad == null) {
+      setColor(lightGray);
+      mvaddstrFitted(
+        1,
+        0,
+        LcsI18n.tr("No Squad Selected"),
+        console.width,
+        noTranslate: true,
+      );
+    }
   } else {
     final dateText = LcsI18n.processString("{month} {day}, {year}", {
       "month": getMonthShort(month),

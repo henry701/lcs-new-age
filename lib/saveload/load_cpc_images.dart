@@ -12,6 +12,9 @@ late Map<String, List<List<int>>> letters5x5;
 late Map<String, List<List<int>>> letters4x5;
 late Map<String, List<List<int>>> letters3x5;
 late Map<String, List<List<int>>> letters3x3;
+late Map<String, List<List<int>>> letters5x4;
+late Map<String, List<List<int>>> letters4x4;
+late Map<String, List<List<int>>> letters3x4;
 
 Future<void> loadCpcGraphics() async {
   loadingFeedback("largecap.cpc");
@@ -24,6 +27,9 @@ Future<void> loadCpcGraphics() async {
   letters3x5 = await readCapTextFile("assets/art/3x5caps.txt", 3, 5);
   loadingFeedback("3x3caps.txt");
   letters3x3 = await readCapTextFile("assets/art/3x3caps.txt", 3, 3);
+  letters5x4 = condenseNewsFont(letters5x5);
+  letters4x4 = condenseNewsFont(letters4x5);
+  letters3x4 = condenseNewsFont(letters3x5);
   loadingFeedback("newstops.cpc");
   newstops = await readCPCFile("assets/art/newstops.cpc");
   loadingFeedback("newspic.cpc");
@@ -35,7 +41,10 @@ List<String> getLetters() {
 }
 
 Future<Map<String, List<List<int>>>> readCapTextFile(
-    String s, int y, int x) async {
+  String s,
+  int y,
+  int x,
+) async {
   String text = await rootBundle.loadString(s);
   List<String> lines = text.split('\n');
   List<String> letters = getLetters();
@@ -82,14 +91,201 @@ void print5x5NewsText(int y, int x, String s) {
   printNewsText(s, letters5x5);
 }
 
+enum NewsFontAccent {
+  acute,
+  grave,
+  circumflex,
+  tilde,
+  diaeresis,
+  ring,
+  cedilla,
+}
+
+({String base, NewsFontAccent? accent}) _newsFontGlyphSpec(String character) {
+  final normalized = character.toUpperCase();
+  return switch (normalized) {
+    'À' => (base: 'A', accent: NewsFontAccent.grave),
+    'Á' => (base: 'A', accent: NewsFontAccent.acute),
+    'Â' => (base: 'A', accent: NewsFontAccent.circumflex),
+    'Ã' => (base: 'A', accent: NewsFontAccent.tilde),
+    'Ä' => (base: 'A', accent: NewsFontAccent.diaeresis),
+    'Å' => (base: 'A', accent: NewsFontAccent.ring),
+    'Ç' => (base: 'C', accent: NewsFontAccent.cedilla),
+    'È' => (base: 'E', accent: NewsFontAccent.grave),
+    'É' => (base: 'E', accent: NewsFontAccent.acute),
+    'Ê' => (base: 'E', accent: NewsFontAccent.circumflex),
+    'Ë' => (base: 'E', accent: NewsFontAccent.diaeresis),
+    'Ì' => (base: 'I', accent: NewsFontAccent.grave),
+    'Í' => (base: 'I', accent: NewsFontAccent.acute),
+    'Î' => (base: 'I', accent: NewsFontAccent.circumflex),
+    'Ï' => (base: 'I', accent: NewsFontAccent.diaeresis),
+    'Ñ' => (base: 'N', accent: NewsFontAccent.tilde),
+    'Ò' => (base: 'O', accent: NewsFontAccent.grave),
+    'Ó' => (base: 'O', accent: NewsFontAccent.acute),
+    'Ô' => (base: 'O', accent: NewsFontAccent.circumflex),
+    'Õ' => (base: 'O', accent: NewsFontAccent.tilde),
+    'Ö' => (base: 'O', accent: NewsFontAccent.diaeresis),
+    'Ù' => (base: 'U', accent: NewsFontAccent.grave),
+    'Ú' => (base: 'U', accent: NewsFontAccent.acute),
+    'Û' => (base: 'U', accent: NewsFontAccent.circumflex),
+    'Ü' => (base: 'U', accent: NewsFontAccent.diaeresis),
+    'Ý' => (base: 'Y', accent: NewsFontAccent.acute),
+    'Ÿ' => (base: 'Y', accent: NewsFontAccent.diaeresis),
+    _ => (base: normalized, accent: null),
+  };
+}
+
+String newsFontGlyphKey(String character) => _newsFontGlyphSpec(character).base;
+
+NewsFontAccent? newsFontAccent(String character) =>
+    _newsFontGlyphSpec(character).accent;
+
+bool _newsFontHasTopAccent(String s) {
+  for (final rune in s.toUpperCase().runes) {
+    final accent = newsFontAccent(String.fromCharCode(rune));
+    if (accent != null && accent != NewsFontAccent.cedilla) return true;
+  }
+  return false;
+}
+
+bool _newsFontHasCedilla(String s) {
+  for (final rune in s.toUpperCase().runes) {
+    if (newsFontAccent(String.fromCharCode(rune)) == NewsFontAccent.cedilla) {
+      return true;
+    }
+  }
+  return false;
+}
+
+String? _newsFontAccentPattern(int width, NewsFontAccent accent) =>
+    switch (width) {
+      5 => switch (accent) {
+        NewsFontAccent.acute => '  ▄▀ ',
+        NewsFontAccent.grave => '  ▀▄ ',
+        NewsFontAccent.circumflex => ' ▄█▄ ',
+        NewsFontAccent.tilde => ' ▄▀▄ ',
+        NewsFontAccent.diaeresis => ' █ █ ',
+        NewsFontAccent.ring => '  ▀  ',
+        NewsFontAccent.cedilla => '  █  ',
+      },
+      4 => switch (accent) {
+        NewsFontAccent.acute => '  ▄▀',
+        NewsFontAccent.grave => '  ▀▄',
+        NewsFontAccent.circumflex => ' ▄█▄',
+        NewsFontAccent.tilde => ' ▄▀▄',
+        NewsFontAccent.diaeresis => ' █ █',
+        NewsFontAccent.ring => '  ▀ ',
+        NewsFontAccent.cedilla => '  █ ',
+      },
+      3 => switch (accent) {
+        NewsFontAccent.acute => ' ▄▀',
+        NewsFontAccent.grave => ' ▀▄',
+        NewsFontAccent.circumflex => '▄█▄',
+        NewsFontAccent.tilde => '▄▀▄',
+        NewsFontAccent.diaeresis => '█ █',
+        NewsFontAccent.ring => ' ▀ ',
+        NewsFontAccent.cedilla => ' █ ',
+      },
+      _ => null,
+    };
+
+int newsFontTextHeight(String s, Map<String, List<List<int>>> letters) {
+  final glyphHeight = (letters['A'] ?? letters.values.first).length;
+  return glyphHeight +
+      (_newsFontHasTopAccent(s) ? 1 : 0) +
+      (_newsFontHasCedilla(s) ? 1 : 0);
+}
+
+/// Builds a condensed copy of a newspaper font by dropping its middle column.
+/// The 5-column assets become 4 columns, keeping the original height and
+/// legibility while letting long localized headlines fit in 80 columns.
+Map<String, List<List<int>>> condenseNewsFont(
+  Map<String, List<List<int>>> letters,
+) {
+  final sample = letters['A'];
+  if (sample == null || sample.isEmpty) return letters;
+  final width = sample[0].length;
+  if (width <= 3) {
+    return {
+      for (final entry in letters.entries)
+        entry.key: [for (final row in entry.value) List<int>.of(row)],
+    };
+  }
+  final omittedColumn = width ~/ 2;
+  final keptColumns = [
+    for (var column = 0; column < width; column++)
+      if (column != omittedColumn) column,
+  ];
+  return {
+    for (final entry in letters.entries)
+      entry.key: [
+        for (final row in entry.value)
+          [for (final column in keptColumns) row[column]],
+      ],
+  };
+}
+
+int newsFontTextWidth(String s, Map<String, List<List<int>>> letters) {
+  s = s.toUpperCase();
+  int width = -1;
+  for (int i = 0; i < s.length; i++) {
+    final character = newsFontGlyphKey(s[i]);
+    if (character == ' ') {
+      width += letters['A']![0].length > 3 ? 3 : 2;
+    } else if (character == "'") {
+      width += 2;
+    } else {
+      width += (letters[character] ?? letters['A']!)[0].length + 1;
+    }
+  }
+  return width;
+}
+
+/// Returns the longest prefix that can be drawn by [letters] within
+/// [maxWidth] console columns.  Newspaper headlines are generated content,
+/// so a translation can be wider than the fixed 80-column page even when the
+/// English source fit.  Clipping before drawing keeps the centered origin
+/// non-negative and avoids silently dropping glyphs at the left edge.
+String fitNewsTextToWidth(
+  String s,
+  Map<String, List<List<int>>> letters,
+  int maxWidth,
+) {
+  if (newsFontTextWidth(s, letters) <= maxWidth) return s;
+
+  var end = 0;
+  for (var i = 1; i <= s.length; i++) {
+    if (newsFontTextWidth(s.substring(0, i), letters) > maxWidth) break;
+    end = i;
+  }
+  return s.substring(0, end).trimRight();
+}
+
 void printNewsText(String s, Map<String, List<List<int>>> letters) {
   s = s.toUpperCase();
-  int startX = console.x;
-  int startY = console.y;
+  final startX = console.x;
+  final startY = console.y;
+  final baseY = startY + (_newsFontHasTopAccent(s) ? 1 : 0);
+  final hasCedilla = _newsFontHasCedilla(s);
   int posX = startX;
-  int posY = startY;
+
+  void drawNewsChar(int y, int x, String character) {
+    if (y < 0 || y >= console.buffer.length) return;
+    if (x < 0 || x >= console.buffer[y].length) return;
+    mvaddchar(y, x, character);
+  }
+
+  void drawAccentPattern(int y, int x, String pattern) {
+    for (var i = 0; i < pattern.length; i++) {
+      if (pattern[i] == ' ') continue;
+      drawNewsChar(y, x + i, pattern[i]);
+    }
+  }
+
   for (int i = 0; i < s.length; i++) {
-    String letter = s[i];
+    final original = s[i];
+    final letter = newsFontGlyphKey(original);
+    final accent = newsFontAccent(original);
     if (letter == ' ') {
       if (letters['A']![0].length > 3) {
         posX = posX + 3;
@@ -98,21 +294,36 @@ void printNewsText(String s, Map<String, List<List<int>>> letters) {
       }
       continue;
     }
-    if (letter == '\'') {
-      mvaddchar(posY, posX, '█');
-      mvaddchar(posY + 1, posX, '▀');
+    if (letter == "'") {
+      drawNewsChar(baseY, posX, '█');
+      drawNewsChar(baseY + 1, posX, '▀');
       posX = posX + 2;
       continue;
     }
-    List<List<int>> glyph = letters[letter]!;
+    List<List<int>>? glyph = letters[letter];
+    if (glyph == null) {
+      posX = posX + letters['A']![0].length + 1;
+      continue;
+    }
+    final glyphWidth = glyph[0].length;
+    if (accent != null && accent != NewsFontAccent.cedilla) {
+      final pattern = _newsFontAccentPattern(glyphWidth, accent);
+      if (pattern != null) drawAccentPattern(startY, posX, pattern);
+    }
     for (int y = 0; y < glyph.length; y++) {
       for (int x = 0; x < glyph[y].length; x++) {
         //debugPrint(
         //    "${s[i]} glyph[$y][$x]: ${glyph[y][x]} ${String.fromCharCode(glyph[y][x])}");
-        mvaddchar(posY + y, posX + x, String.fromCharCode(glyph[y][x]));
+        drawNewsChar(baseY + y, posX + x, String.fromCharCode(glyph[y][x]));
       }
     }
-    posX = posX + glyph[0].length + 1;
+    if (hasCedilla && accent == NewsFontAccent.cedilla) {
+      final pattern = _newsFontAccentPattern(glyphWidth, accent!);
+      if (pattern != null) {
+        drawAccentPattern(baseY + glyph.length, posX, pattern);
+      }
+    }
+    posX = posX + glyphWidth + 1;
   }
 }
 
@@ -131,11 +342,7 @@ List<List<List<List<int>>>> readCPCData(ByteData h, [int pos = 0]) {
       dimx,
       (x) => List.generate(
         dimy,
-        (y) => List.generate(
-          4,
-          (z) => h.getUint8(pos++),
-          growable: false,
-        ),
+        (y) => List.generate(4, (z) => h.getUint8(pos++), growable: false),
         growable: false,
       ),
       growable: false,
@@ -144,35 +351,55 @@ List<List<List<List<int>>>> readCPCData(ByteData h, [int pos = 0]) {
   );
 }
 
-Color translateGraphicsColor(int c, bool bright,
-        {bool remapSkinTones = false, Color? remapLightGray}) =>
-    switch ((c, bright)) {
-      (0, true) => darkGray,
-      (0, false) => black,
-      (1, true) => blue,
-      (1, false) => darkBlue,
-      (2, true) => lightGreen,
-      (2, false) => green,
-      (3, true) => lightBlue,
-      (3, false) => blue,
-      (4, true) => red,
-      (4, false) => darkRed,
-      (5, true) => pink,
-      (5, false) => purple,
-      (6, true) => remapSkinTones ? Skin.f : yellow,
-      (6, false) => remapSkinTones ? Skin.b : halfYellow,
-      (7, true) => white,
-      (7, false) => remapLightGray ?? lightGray,
-      _ => purple,
-    };
+Color translateGraphicsColor(
+  int c,
+  bool bright, {
+  bool remapSkinTones = false,
+  Color? remapLightGray,
+}) => switch ((c, bright)) {
+  (0, true) => darkGray,
+  (0, false) => black,
+  (1, true) => blue,
+  (1, false) => darkBlue,
+  (2, true) => lightGreen,
+  (2, false) => green,
+  (3, true) => lightBlue,
+  (3, false) => blue,
+  (4, true) => red,
+  (4, false) => darkRed,
+  (5, true) => pink,
+  (5, false) => purple,
+  (6, true) => remapSkinTones ? Skin.f : yellow,
+  (6, false) => remapSkinTones ? Skin.b : halfYellow,
+  (7, true) => white,
+  (7, false) => remapLightGray ?? lightGray,
+  _ => purple,
+};
 
-void drawCPCGlyph(List<int> glyph,
-    {bool remapSkinTones = false, Color? remapLightGray}) {
+void drawCPCGlyph(
+  List<int> glyph, {
+  bool remapSkinTones = false,
+  Color? remapLightGray,
+}) {
   bool bright = glyph[3] > 0;
-  Color fgColor = translateGraphicsColor(glyph[1], bright,
-      remapSkinTones: remapSkinTones, remapLightGray: remapLightGray);
-  Color bgColor = translateGraphicsColor(glyph[2], false,
-      remapSkinTones: remapSkinTones, remapLightGray: remapLightGray);
+  Color fgColor = translateGraphicsColor(
+    glyph[1],
+    bright,
+    remapSkinTones: remapSkinTones,
+    remapLightGray: remapLightGray,
+  );
+  Color bgColor = translateGraphicsColor(
+    glyph[2],
+    false,
+    remapSkinTones: remapSkinTones,
+    remapLightGray: remapLightGray,
+  );
+  if (console.y < 0 ||
+      console.y >= console.buffer.length ||
+      console.x < 0 ||
+      console.x >= console.buffer[console.y].length) {
+    return;
+  }
   String char = String.fromCharCode(convert437ToUTF(glyph[0]));
   if (char == '█') {
     Color swap = fgColor;
@@ -185,166 +412,166 @@ void drawCPCGlyph(List<int> glyph,
 }
 
 int convert437ToUTF(int code) => switch (code) {
-      0 || (>= 32 && <= 126) => code,
-      1 => 0x263A,
-      2 => 0x263B,
-      3 => 0x2665,
-      4 => 0x2666,
-      5 => 0x2663,
-      6 => 0x2660,
-      7 => 0x2022,
-      8 => 0x25D8,
-      9 => 0x25CB,
-      10 => 0x25D9,
-      11 => 0x2642,
-      12 => 0x2640,
-      13 => 0x266A,
-      14 => 0x266B,
-      15 => 0x263C,
-      16 => 0x25BA,
-      17 => 0x25C4,
-      18 => 0x2195,
-      19 => 0x203C,
-      20 => 0x00B6,
-      21 => 0x00A7,
-      22 => 0x25AC,
-      23 => 0x21A8,
-      24 => 0x2191,
-      25 => 0x2193,
-      26 => 0x2192,
-      27 => 0x2190,
-      28 => 0x221F,
-      29 => 0x2194,
-      30 => 0x25B2,
-      31 => 0x25BC,
-      127 => 0x2302,
-      128 => 0x00C7,
-      129 => 0x00FC,
-      130 => 0x00E9,
-      131 => 0x00E2,
-      132 => 0x00E4,
-      133 => 0x00E0,
-      134 => 0x00E5,
-      135 => 0x00E7,
-      136 => 0x00EA,
-      137 => 0x00EB,
-      138 => 0x00E8,
-      139 => 0x00EF,
-      140 => 0x00EE,
-      141 => 0x00EC,
-      142 => 0x00C4,
-      143 => 0x00C5,
-      144 => 0x00C9,
-      145 => 0x00E6,
-      146 => 0x00C6,
-      147 => 0x00F4,
-      148 => 0x00F6,
-      149 => 0x00F2,
-      150 => 0x00FB,
-      151 => 0x00F9,
-      152 => 0x00FF,
-      153 => 0x00D6,
-      154 => 0x00DC,
-      155 => 0x00A2,
-      156 => 0x00A3,
-      157 => 0x00A5,
-      158 => 0x20A7,
-      159 => 0x0192,
-      160 => 0x00E1,
-      161 => 0x00ED,
-      162 => 0x00F3,
-      163 => 0x00FA,
-      164 => 0x00F1,
-      165 => 0x00D1,
-      166 => 0x00AA,
-      167 => 0x00BA,
-      168 => 0x00BF,
-      169 => 0x2310,
-      170 => 0x00AC,
-      171 => 0x00BD,
-      172 => 0x00BC,
-      173 => 0x00A1,
-      174 => 0x00AB,
-      175 => 0x00BB,
-      176 => 0x2591,
-      177 => 0x2592,
-      178 => 0x2593,
-      179 => 0x2502,
-      180 => 0x2524,
-      181 => 0x2561,
-      182 => 0x2562,
-      183 => 0x2556,
-      184 => 0x2555,
-      185 => 0x2563,
-      186 => 0x2551,
-      187 => 0x2557,
-      188 => 0x255D,
-      189 => 0x255C,
-      190 => 0x255B,
-      191 => 0x2510,
-      192 => 0x2514,
-      193 => 0x2534,
-      194 => 0x252C,
-      195 => 0x251C,
-      196 => 0x2500,
-      197 => 0x253C,
-      198 => 0x255E,
-      199 => 0x255F,
-      200 => 0x255A,
-      201 => 0x2554,
-      202 => 0x2569,
-      203 => 0x2566,
-      204 => 0x2560,
-      205 => 0x2550,
-      206 => 0x255C,
-      207 => 0x2567,
-      208 => 0x2568,
-      209 => 0x2564,
-      210 => 0x2565,
-      211 => 0x2559,
-      212 => 0x2558,
-      213 => 0x2552,
-      214 => 0x2553,
-      215 => 0x256B,
-      216 => 0x256A,
-      217 => 0x2518,
-      218 => 0x250C,
-      219 => 0x2588,
-      220 => 0x2584,
-      221 => 0x258C,
-      222 => 0x2590,
-      223 => 0x2580,
-      224 => 0x03B1,
-      225 => 0x00DF,
-      226 => 0x0393,
-      227 => 0x03C0,
-      228 => 0x03A3,
-      229 => 0x03C3,
-      230 => 0x00B5,
-      231 => 0x03C4,
-      232 => 0x03A6,
-      233 => 0x0398,
-      234 => 0x03A9,
-      235 => 0x03B4,
-      236 => 0x221E,
-      237 => 0x03C6,
-      238 => 0x03B5,
-      239 => 0x2229,
-      240 => 0x2261,
-      241 => 0x00B1,
-      242 => 0x2265,
-      243 => 0x2264,
-      244 => 0x2320,
-      245 => 0x2321,
-      246 => 0x00F7,
-      247 => 0x2248,
-      248 => 0x00B0,
-      249 => 0x2219,
-      250 => 0x00B7,
-      251 => 0x221A,
-      252 => 0x207F,
-      253 => 0x00B2,
-      254 => 0x25A0,
-      255 => 0x00A0,
-      _ => code,
-    };
+  0 || (>= 32 && <= 126) => code,
+  1 => 0x263A,
+  2 => 0x263B,
+  3 => 0x2665,
+  4 => 0x2666,
+  5 => 0x2663,
+  6 => 0x2660,
+  7 => 0x2022,
+  8 => 0x25D8,
+  9 => 0x25CB,
+  10 => 0x25D9,
+  11 => 0x2642,
+  12 => 0x2640,
+  13 => 0x266A,
+  14 => 0x266B,
+  15 => 0x263C,
+  16 => 0x25BA,
+  17 => 0x25C4,
+  18 => 0x2195,
+  19 => 0x203C,
+  20 => 0x00B6,
+  21 => 0x00A7,
+  22 => 0x25AC,
+  23 => 0x21A8,
+  24 => 0x2191,
+  25 => 0x2193,
+  26 => 0x2192,
+  27 => 0x2190,
+  28 => 0x221F,
+  29 => 0x2194,
+  30 => 0x25B2,
+  31 => 0x25BC,
+  127 => 0x2302,
+  128 => 0x00C7,
+  129 => 0x00FC,
+  130 => 0x00E9,
+  131 => 0x00E2,
+  132 => 0x00E4,
+  133 => 0x00E0,
+  134 => 0x00E5,
+  135 => 0x00E7,
+  136 => 0x00EA,
+  137 => 0x00EB,
+  138 => 0x00E8,
+  139 => 0x00EF,
+  140 => 0x00EE,
+  141 => 0x00EC,
+  142 => 0x00C4,
+  143 => 0x00C5,
+  144 => 0x00C9,
+  145 => 0x00E6,
+  146 => 0x00C6,
+  147 => 0x00F4,
+  148 => 0x00F6,
+  149 => 0x00F2,
+  150 => 0x00FB,
+  151 => 0x00F9,
+  152 => 0x00FF,
+  153 => 0x00D6,
+  154 => 0x00DC,
+  155 => 0x00A2,
+  156 => 0x00A3,
+  157 => 0x00A5,
+  158 => 0x20A7,
+  159 => 0x0192,
+  160 => 0x00E1,
+  161 => 0x00ED,
+  162 => 0x00F3,
+  163 => 0x00FA,
+  164 => 0x00F1,
+  165 => 0x00D1,
+  166 => 0x00AA,
+  167 => 0x00BA,
+  168 => 0x00BF,
+  169 => 0x2310,
+  170 => 0x00AC,
+  171 => 0x00BD,
+  172 => 0x00BC,
+  173 => 0x00A1,
+  174 => 0x00AB,
+  175 => 0x00BB,
+  176 => 0x2591,
+  177 => 0x2592,
+  178 => 0x2593,
+  179 => 0x2502,
+  180 => 0x2524,
+  181 => 0x2561,
+  182 => 0x2562,
+  183 => 0x2556,
+  184 => 0x2555,
+  185 => 0x2563,
+  186 => 0x2551,
+  187 => 0x2557,
+  188 => 0x255D,
+  189 => 0x255C,
+  190 => 0x255B,
+  191 => 0x2510,
+  192 => 0x2514,
+  193 => 0x2534,
+  194 => 0x252C,
+  195 => 0x251C,
+  196 => 0x2500,
+  197 => 0x253C,
+  198 => 0x255E,
+  199 => 0x255F,
+  200 => 0x255A,
+  201 => 0x2554,
+  202 => 0x2569,
+  203 => 0x2566,
+  204 => 0x2560,
+  205 => 0x2550,
+  206 => 0x255C,
+  207 => 0x2567,
+  208 => 0x2568,
+  209 => 0x2564,
+  210 => 0x2565,
+  211 => 0x2559,
+  212 => 0x2558,
+  213 => 0x2552,
+  214 => 0x2553,
+  215 => 0x256B,
+  216 => 0x256A,
+  217 => 0x2518,
+  218 => 0x250C,
+  219 => 0x2588,
+  220 => 0x2584,
+  221 => 0x258C,
+  222 => 0x2590,
+  223 => 0x2580,
+  224 => 0x03B1,
+  225 => 0x00DF,
+  226 => 0x0393,
+  227 => 0x03C0,
+  228 => 0x03A3,
+  229 => 0x03C3,
+  230 => 0x00B5,
+  231 => 0x03C4,
+  232 => 0x03A6,
+  233 => 0x0398,
+  234 => 0x03A9,
+  235 => 0x03B4,
+  236 => 0x221E,
+  237 => 0x03C6,
+  238 => 0x03B5,
+  239 => 0x2229,
+  240 => 0x2261,
+  241 => 0x00B1,
+  242 => 0x2265,
+  243 => 0x2264,
+  244 => 0x2320,
+  245 => 0x2321,
+  246 => 0x00F7,
+  247 => 0x2248,
+  248 => 0x00B0,
+  249 => 0x2219,
+  250 => 0x00B7,
+  251 => 0x221A,
+  252 => 0x207F,
+  253 => 0x00B2,
+  254 => 0x25A0,
+  255 => 0x00A0,
+  _ => code,
+};

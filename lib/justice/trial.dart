@@ -292,7 +292,10 @@ Future<void> trial(Creature g) async {
 
     //JURY MAKEUP MESSAGE
     setColor(lightGray);
-    move(5, 1);
+    void showJuryMakeup(String text, {Map<String, dynamic>? params}) {
+      addparagraph(5, 1, text, params: params);
+    }
+
     int jury =
         lcsRandom(61) -
         (60 * politics.publicMood()) ~/
@@ -301,7 +304,7 @@ Future<void> trial(Creature g) async {
     if (defense == 3) // Hired $5000 ace attorney
     {
       if (!oneIn(10)) {
-        addstr(
+        showJuryMakeup(
           "{attorney} ensures the jury is stacked in {name}'s favor!",
           params: {"attorney": attorneyname, "name": g.name},
         );
@@ -310,7 +313,7 @@ Future<void> trial(Creature g) async {
         jury -= 30;
       } else {
         setColor(red);
-        addstr(
+        showJuryMakeup(
           "{attorney}'s CONSERVATIVE ARCH-NEMESIS will represent the prosecution!!!",
           params: {"attorney": attorneyname},
         );
@@ -322,38 +325,40 @@ Future<void> trial(Creature g) async {
       setColor(lightGreen);
       switch (lcsRandom(4)) {
         case 0:
-          addstr(
+          showJuryMakeup(
             "{gname}'s best friend from childhood on the jury.",
             params: {"gname": g.name},
           );
         case 1:
-          addstr("The jury is Flaming Liberal.");
+          showJuryMakeup("The jury is Flaming Liberal.");
         case 2:
-          addstr("A few of the jurors are closet Socialists.");
+          showJuryMakeup("A few of the jurors are closet Socialists.");
         case 3:
-          addstr(
+          showJuryMakeup(
             "One of the jurors flashes a SECRET LIBERAL HAND SIGNAL when no one is looking.",
           );
       }
     } else if (jury <= -15) {
-      addstr("The jury is fairly Liberal.");
+      showJuryMakeup("The jury is fairly Liberal.");
     } else if (jury < 15) {
-      addstr("The jury is quite moderate.");
+      showJuryMakeup("The jury is quite moderate.");
     } else if (jury < 29) {
-      addstr("The jury is a bit Conservative.");
+      showJuryMakeup("The jury is a bit Conservative.");
     } else {
       setColor(yellow);
       switch (lcsRandom(4)) {
         case 0:
-          addstr(
+          showJuryMakeup(
             "Such a collection of Conservative jurors has never before been assembled.",
           );
         case 1:
-          addstr("One of the accepted jurors is a Conservative activist.");
+          showJuryMakeup(
+            "One of the accepted jurors is a Conservative activist.",
+          );
         case 2:
-          addstr("A few of the jurors are members of the KKK.");
+          showJuryMakeup("A few of the jurors are members of the KKK.");
         case 3:
-          addstr("The jury is frighteningly Conservative.");
+          showJuryMakeup("The jury is frighteningly Conservative.");
       }
     }
 

@@ -203,6 +203,75 @@ void main() {
     }
   });
 
+  test('Portuguese corporate raid warning uses clear modern phrasing', () {
+    const warning =
+        'In a groundbreaking act of synergy, the Corporations have decided '
+        'to diversify their operations into a micro-targeted deplatforming '
+        'campaign with the goal of downsizing the LCS '
+        'into a fine red mist.';
+    const expectedWarning =
+        'Em um ato inovador de sinergia, as Corporações decidiram '
+        'diversificar suas operações em uma campanha de banimento '
+        'microdirecionado nas plataformas com o objetivo de reduzir o LCS '
+        'a uma fina névoa vermelha.';
+
+    final renderedWarning = LcsI18n.tr(warning);
+    expect(renderedWarning, expectedWarning);
+    expect(renderedWarning, isNot(contains('desplataformização')));
+    expect(renderedWarning, isNot(contains('microdirecionada')));
+    expect(renderedWarning, isNot(contains('banimento ultrassegmentado')));
+    expect(
+      LcsI18n.tr(
+            'In a groundbreaking act of synergy, the Corporations have decided ',
+          ) +
+          LcsI18n.tr(
+            'to diversify their operations into a micro-targeted deplatforming ',
+          ) +
+          LcsI18n.tr('campaign with the goal of downsizing the LCS ') +
+          LcsI18n.tr('into a fine red mist.'),
+      expectedWarning,
+    );
+
+    const attack =
+        'Leveraging their unparalleled expertise in tactical engagement '
+        'and displacement logistics, a globally recognized private '
+        'military company has initiated a daylight operation against the '
+        '{location} to seamlessly deliver live munitions into your '
+        'skull.';
+    final renderedAttack = LcsI18n.processString(attack, {
+      'location': 'o Antigo Motel',
+    });
+    expect(
+      renderedAttack,
+      'Valendo-se de sua experiência incomparável em combate tático e '
+      'logística de movimentação, uma empresa militar privada mundialmente '
+      'reconhecida iniciou uma operação diurna contra o Antigo Motel para '
+      'entregar munições reais diretamente no seu crânio, sem o menor esforço.',
+    );
+    expect(renderedAttack, isNot(contains('munição viva')));
+    expect(renderedAttack, isNot(contains('com elegância')));
+    expect(renderedAttack, isNot(contains('logística de deslocamento')));
+    expect(
+      LcsI18n.tr(
+            'Leveraging their unparalleled expertise in tactical engagement ',
+          ) +
+          LcsI18n.tr(
+            'and displacement logistics, a globally recognized private ',
+          ) +
+          LcsI18n.tr(
+            'military company has initiated a daylight operation against the ',
+          ) +
+          LcsI18n.processString(
+            '{location} to seamlessly deliver live munitions into your ',
+            {'location': 'o Antigo Motel'},
+          ),
+      'Valendo-se de sua experiência incomparável em combate tático e '
+      'logística de movimentação, uma empresa militar privada mundialmente '
+      'reconhecida iniciou uma operação diurna contra o Antigo Motel para '
+      'entregar munições reais diretamente no seu ',
+    );
+  });
+
   test('Portuguese elite journalist copy agrees with every outlet type', () {
     const template =
         'Elite Journalist {journalist} from the {newsType} {publication} '

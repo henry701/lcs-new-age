@@ -48,7 +48,7 @@ void preparePage(NewsStory ns, bool liberalguardian) {
     // DATE
     setColor(black, background: bgColor);
     final dateText = LcsI18n.processString("{month} {day}, {year}", {
-      "month": getMonthShort(month),
+      "month": getMonthShortInSentence(month),
       "day": day,
       "year": year,
     });

@@ -953,7 +953,7 @@
     {
       "file": "saveload/save_load.dart",
       "line": 238,
-      "text": "${date.day}/${getMonthShort(date.month)}/${date.year}",
+      "text": "${date.day}/${getMonthShortInSentence(date.month)}/${date.year}",
       "reason": "Compact Portuguese date format keeps the save-management date cell within its fixed width."
     },
     {

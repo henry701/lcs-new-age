@@ -178,7 +178,7 @@ Future<bool> loadGameMenu() async {
         String lastPlayedStr;
         if (lastPlayed != null) {
           lastPlayedStr = LcsI18n.processString("{month} {day}, {year}", {
-            "month": getMonthShort(lastPlayed.month),
+            "month": getMonthShortInSentence(lastPlayed.month),
             "day": lastPlayed.day,
             "year": lastPlayed.year,
           });
@@ -235,10 +235,10 @@ Future<bool> loadGameMenu() async {
 
 String _formatSaveMenuDate(DateTime date) {
   if (LcsI18n.currentLocale == 'pt_BR') {
-    return "${date.day}/${getMonthShort(date.month)}/${date.year}";
+    return "${date.day}/${getMonthShortInSentence(date.month)}/${date.year}";
   }
   return LcsI18n.processString("{month} {day}, {year}", {
-    "month": getMonthShort(date.month),
+    "month": getMonthShortInSentence(date.month),
     "day": date.day,
     "year": date.year,
   });

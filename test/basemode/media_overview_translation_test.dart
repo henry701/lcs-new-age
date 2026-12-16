@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lcs_new_age/basemode/media_overview.dart';
+import 'package:lcs_new_age/engine/engine.dart';
+import 'package:lcs_new_age/gamestate/game_state.dart';
 import 'package:lcs_new_age/i18n/i18n.dart';
 import 'package:lcs_new_age/newspaper/news_story.dart';
 import 'package:lcs_new_age/politics/views.dart';
@@ -38,6 +40,26 @@ void main() {
       ),
       equals('Evitar a violência aumentará o apoio público às suas ações.'),
     );
+  });
+
+  test('Portuguese media overview lowercases May in story dates', () async {
+    gameState = GameState();
+    gameState.newsArchive.add(
+      NewsStory()
+        ..date = DateTime(2074, 5, 1)
+        ..headline = 'Test headline'
+        ..publication = Publication.herald,
+    );
+    erase();
+    console.injectKey('Escape');
+
+    await mediaOverview();
+
+    final rendered = console.buffer
+        .map((row) => row.map((cell) => cell.glyph).join())
+        .join('\n');
+    expect(rendered, contains('1 de maio de 2074'));
+    expect(rendered, isNot(contains('Maio')));
   });
 
   test('media overview reserves space for localized dates and sources', () {

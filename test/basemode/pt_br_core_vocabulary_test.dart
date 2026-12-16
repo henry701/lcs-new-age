@@ -1140,6 +1140,58 @@ void main() {
     expect(header, isNot(contains('Mantendo Discrição')));
   });
 
+  test('Portuguese base header lowercases May inside the date', () {
+    _founder();
+    _homelessCamp.rename('Escola', 'Escola');
+    gameState.date = DateTime(2074, 5, 1);
+
+    locHeader(_homelessCamp);
+
+    final header = _consoleCells(0, 0, 40).trimRight();
+    expect(header, equals('SEA — Escola, 1 de maio de 2074'));
+    expect(header, isNot(contains('Maio')));
+    expect(header.length, lessThanOrEqualTo(40));
+  });
+
+  test(
+    'Portuguese location-less base header lowercases May inside the date',
+    () {
+      activeSquad = null;
+      activeSafehouse = null;
+      gameState.date = DateTime(2074, 5, 1);
+
+      locHeader();
+
+      final header = _consoleCells(0, 0, 40).trimRight();
+      expect(header, equals('1 de maio de 2074'));
+      expect(header, isNot(contains('Maio')));
+    },
+  );
+
+  test('Portuguese base header keeps other short months lowercase', () {
+    _founder();
+    gameState.date = DateTime(2074, 3, 1);
+
+    locHeader(_homelessCamp);
+
+    final header = _consoleCells(0, 0, 40).trimRight();
+    expect(header, endsWith(', 1 de mar de 2074'));
+    expect(header, isNot(contains('Mar')));
+  });
+
+  test('English base header keeps May capitalized on 1 May 2074', () async {
+    LcsI18n.reset();
+    await LcsI18n.initialize('en_US');
+    activeSquad = null;
+    activeSafehouse = null;
+    gameState.date = DateTime(2074, 5, 1);
+
+    locHeader();
+
+    final header = _consoleCells(0, 0, 40).trimRight();
+    expect(header, equals('May 1, 2074'));
+  });
+
   test('Portuguese siege header keeps a long location name at 40 columns', () {
     gameState.date = DateTime(2073, 9, 1);
     final city = City('Washington DC', 'DC', '');

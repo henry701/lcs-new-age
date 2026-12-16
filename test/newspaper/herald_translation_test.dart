@@ -70,6 +70,20 @@ void main() {
     expect(console.buffer.every((row) => row.length == 80), isTrue);
   });
 
+  test('Portuguese newspaper header lowercases May in the date', () {
+    final story = NewsStory()
+      ..publication = Publication.herald
+      ..page = 1;
+    gameState.date = DateTime(2074, 5, 1);
+
+    preparePage(story, false);
+
+    final line = _consoleLine(0);
+    expect(line, contains('1 de maio de 2074'));
+    expect(line, isNot(contains('Maio')));
+    expect(console.buffer.every((row) => row.length == 80), isTrue);
+  });
+
   test('translated right-hand newspaper mastheads fit their fixed cells', () {
     conservativeStarTop();
 

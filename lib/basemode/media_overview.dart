@@ -118,7 +118,7 @@ Future<void> mediaOverview() async {
         }
         DateTime date = ns.date;
         String dateString = LcsI18n.processString("{month} {day}, {year}", {
-          "month": getMonthShort(date.month),
+          "month": getMonthShortInSentence(date.month),
           "day": date.day,
           "year": date.year,
         });

@@ -152,6 +152,15 @@ void main() {
     expect(getMonth(5), equals('Maio'));
     expect(getMonthShort(1), equals('jan'));
     expect(getMonthShort(2), equals('fev'));
+    expect(getMonthShort(5), equals('Maio'));
+    expect(getMonthInSentence(5), equals('maio'));
+    expect(getMonthShortInSentence(5), equals('maio'));
+
+    await LcsI18n.initialize('en_US');
+    expect(getMonth(5), equals('May'));
+    expect(getMonthShort(5), equals('May'));
+    expect(getMonthInSentence(5), equals('May'));
+    expect(getMonthShortInSentence(5), equals('May'));
   });
 
   test(

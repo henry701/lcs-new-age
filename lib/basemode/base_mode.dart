@@ -138,7 +138,11 @@ Future<bool> baseMode() async {
               9,
               12,
               "{month} {day}, {year}",
-              params: {"month": getMonth(month), "day": day, "year": year},
+              params: {
+                "month": getMonthInSentence(month),
+                "day": day,
+                "year": year,
+              },
             );
             displayBlindLog();
             refresh();
@@ -327,7 +331,7 @@ void locHeader([Site? loc]) {
       ..write(loc.getName(short: true, includeCity: true))
       ..write(', ');
     final dateText = LcsI18n.processString("{month} {day}, {year}", {
-      "month": getMonthShort(month),
+      "month": getMonthShortInSentence(month),
       "day": day,
       "year": year,
     });
@@ -349,7 +353,7 @@ void locHeader([Site? loc]) {
     }
   } else {
     final dateText = LcsI18n.processString("{month} {day}, {year}", {
-      "month": getMonthShort(month),
+      "month": getMonthShortInSentence(month),
       "day": day,
       "year": year,
     });

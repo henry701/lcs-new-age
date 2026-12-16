@@ -862,19 +862,19 @@
     },
     {
       "file": "politics/elections.dart",
-      "line": 265,
+      "line": 266,
       "text": "${votes[party]! ~/ 10}.${votes[party]! % 10}",
       "reason": "Locale-neutral numeric percentage value passed to a complete translated template or diagnostic."
     },
     {
       "file": "politics/elections.dart",
-      "line": 425,
+      "line": 427,
       "text": "${yesvotes ~/ 10}.${yesvotes % 10}",
       "reason": "Locale-neutral numeric percentage value passed to a complete translated template or diagnostic."
     },
     {
       "file": "politics/elections.dart",
-      "line": 443,
+      "line": 445,
       "text": "${(l + 1 - yesvotes) ~/ 10}.${(l + 1 - yesvotes) % 10}",
       "reason": "Locale-neutral numeric percentage value passed to a complete translated template or diagnostic."
     },

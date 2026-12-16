@@ -9571,3 +9571,42 @@ reached. Captures and source hashes are under
   0 elite laws / House 141/218 / Senate 28/51 / Court 0/5 / Executive 3/4).
   Exports are kept only in the state `exports/` directory, pruned to the
   latest 15 files, with zero JSONs in `~/Downloads`.
+
+### Campaign 7524786 continued — 21/ago–1º/set/2073 and corporate siege
+
+- Safe site-25 raids continued through late August on build `1c95af43`,
+  lifting pautas to 84.73% by the September 1 closing; exports on 23/08,
+  25/08, 28/08 and 31/08 stayed in the state `exports/` directory.
+- September 1, 2073 closing: selected the only edition, `A - Provas de abuso
+  contra idosos` (Agnes Downing; asylum overcharging scandal). Effects:
+  healthcare 96.34→99.10, retirement 98.79→99.70, lcsLiked 98.50→99.16;
+  Site36's last elder-abuse proof was consumed (loot empty). White House
+  unchanged (Quincey resisting); Supreme Court absent (`month != 6`).
+  Congress rejected both bills (`Proteger a Privacidade Individual`;
+  `Permitir novas táticas de interrogatório`), leaving 18 liberal / 7
+  moderate laws. Convention/Amendment XXVIII rejected 30 Yea / 20 Nay;
+  `termLimitsPassed=false`, `lcsna-f95` clean. Dylan Bump prison scene
+  appeared with the full line (`lcsna-9gu` OK); sentence 19→18, juice 700.
+  Finance: net +US$1092 (+40), cash US$3150, total net assets US$4623.
+  Pautas **84.73%**, approval **99.16%**; export `…01_51_29-081.json`
+  (01/09 pre-siege).
+- Immediately after the closing, a corporate mercenary raid (`corporateMercs`)
+  hit Site108 (Siderúrgica Esquecida). Six Liberals defended against five
+  private military mercenaries: Agnes Downing and Justin Wuornos died in the
+  first volley, Lina Maddow and Casimir McPherson died in the second; Anya Oh
+  and President Schuster escaped the building, but only Anya escaped the
+  subsequent foot chase against police. President Schuster was captured
+  alive at Site101 Police Station; squad 116 and base 108's loot were lost.
+  Apoio 2 at Site22 survived intact; Esther and Anya regrouped at base 105;
+  Faye stayed at heat 8@Site47. Post-siege export:
+  `…02_21_15-831.json` (01/09, US$3150, 42 regulars alive, pautas 84.73%).
+- Four new pt_BR findings from the siege screen were logged and fixed in
+  parallel worktrees, merged into build `67d809aa` (full suite 1029 passing):
+  `lcsna-8ss` (corporate raid warning wording, `b602ecf0`/`9cf658fe`),
+  `lcsna-ca9` (“será eliminado” and “o local {location}”, `1a349fad`/
+  `8a004cf5`), `lcsna-wel` (siege/base header location clipping,
+  `dc7c7e9b`/`b596a9d9`), and `lcsna-91w` (foot-chase roster compact labels
+  `Of. Polícia`/`Unif. Policial`, `8cc73cdb`/`67d809aa`). All four remain
+  open pending natural in-game re-verification; `lcsna-0ez` and
+  `lcsna-d0j` still await natural re-encounter, and `lcsna-6bs`/`lcsna-88v`
+  await a June 1 closing (2074).

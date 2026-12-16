@@ -25,12 +25,6 @@
       "reason": "Internal console color-control markup assembled after a complete option label is translated."
     },
     {
-      "file": "politics/elections.dart",
-      "context": "mvaddstr",
-      "text": "${(l + 1 - yesvotes) ~/ 10}.${(l + 1 - yesvotes) % 10}",
-      "reason": "Locale-neutral numeric percentage value passed to a complete translated template."
-    },
-    {
       "file": "sitemode/site_display.dart",
       "context": "mvaddstrc",
       "text": "\\u250C${",
@@ -868,14 +862,14 @@
     },
     {
       "file": "politics/elections.dart",
-      "line": 427,
-      "text": "${yesvotes ~/ 10}.${yesvotes % 10}",
+      "line": 377,
+      "text": "${yesVotes ~/ 10}.${yesVotes % 10}",
       "reason": "Locale-neutral numeric percentage value passed to a complete translated template or diagnostic."
     },
     {
       "file": "politics/elections.dart",
-      "line": 445,
-      "text": "${(l + 1 - yesvotes) ~/ 10}.${(l + 1 - yesvotes) % 10}",
+      "line": 393,
+      "text": "${noVotes ~/ 10}.${noVotes % 10}",
       "reason": "Locale-neutral numeric percentage value passed to a complete translated template or diagnostic."
     },
     {

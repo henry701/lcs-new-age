@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:lcs_new_age/common_display/common_display.dart';
 import 'package:lcs_new_age/creature/gender.dart';
 import 'package:lcs_new_age/creature/name.dart';
@@ -172,31 +174,44 @@ void displayMajorEventStory(
     ns.liberalSpin,
     ns,
   );
-  displayCenteredNewsFont(
+  final caption = content.subheadline == null
+      ? null
+      : LcsI18n.processString(content.subheadline!, null);
+  final captionLines = caption == null
+      ? const <String>[]
+      : wrapConsoleText(caption, console.width - 2, maxLines: 5);
+  final maxHeadlineHeight = captionLines.isEmpty
+      ? null
+      : max(3, 8 - captionLines.length);
+  final headlineHeight = displayCenteredNewsFont(
     content.headline,
     5,
     ns,
     useBigFont: content.useBigFont,
+    maxHeight: maxHeadlineHeight,
   );
   setColor(black, background: ns.publication.backgroundColor);
 
   if (content.pictureId != null) {
-    if (content.subheadline != null) {
-      // Picture captions share a single console row; fit the localized text
-      // before centering so a long translation cannot produce a negative x.
-      final caption = fitConsoleText(
-        LcsI18n.processString(content.subheadline!, null),
-        console.width - 2,
-      );
-      mvaddstrCenter(12, caption, noTranslate: true);
+    if (caption != null) {
+      // Localized captions may need more than one row; they occupy the rows
+      // between the headline and the fixed picture area without losing text.
+      final startRow = max(0, 13 - captionLines.length);
+      for (var i = 0; i < captionLines.length; i++) {
+        mvaddstrCenter(startRow + i, captionLines[i], noTranslate: true);
+      }
       ns.body = content.subheadline!;
     }
     displayNewsPicture(content.pictureId!, 13, ns, content.remapSkinTones);
   } else if (content.storyText != null) {
-    int startLine = 11;
+    var startLine = max(11, 5 + headlineHeight);
     if (content.subheadline != null) {
-      displayCenteredNewsFont(content.subheadline!, 11, ns);
-      startLine = 17;
+      final subheadlineHeight = displayCenteredNewsFont(
+        content.subheadline!,
+        11,
+        ns,
+      );
+      startLine = max(17, 11 + subheadlineHeight);
     }
     // Keep generated filler on a separate paragraph even when a localized
     // story template omitted its terminal marker.

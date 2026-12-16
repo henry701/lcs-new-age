@@ -886,7 +886,7 @@
     },
     {
       "file": "saveload/load_cpc_images.dart",
-      "line": 173,
+      "line": 316,
       "text": "${s[i]} glyph[$y][$x]: ${glyph[y][x]} ${String.fromCharCode(glyph[y][x])}",
       "reason": "Developer diagnostic or commented-out diagnostic; never rendered to players."
     },

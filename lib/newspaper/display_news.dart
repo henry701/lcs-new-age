@@ -973,12 +973,13 @@ Future<void> displayStory(NewsStory ns, View? header) async {
   } while (!isBackKey(c));
 }
 
-void displayCenteredNewsFont(
+int displayCenteredNewsFont(
   String str,
   int y,
   NewsStory ns, {
   bool? useBigFont,
   bool noTranslate = false,
+  int? maxHeight,
 }) {
   if (!noTranslate) {
     str = LcsI18n.tr(str);
@@ -991,54 +992,47 @@ void displayCenteredNewsFont(
       "str": str,
     });
   }
-  int width = -1;
-  int s;
-  bool isLetter(String letter) =>
-      letter.codePoint >= 'A'.codePoint && letter.codePoint <= 'Z'.codePoint;
-  for (s = 0; s < str.length; s++) {
-    if (isLetter(str[s].toUpperCase())) {
-      width += 6;
-    } else if (str[s] == '\'') {
-      width += 4;
-    } else {
-      width += 3;
-    }
-  }
 
-  Map<String, List<List<int>>>? newsFont;
-  if (useBigFont != true) {
-    width = newsFontTextWidth(str, letters5x5);
-    newsFont = letters5x5;
-    if (width > 78) {
-      final compactWidth = newsFontTextWidth(str, letters4x5);
-      if (compactWidth <= 78) {
-        width = compactWidth;
-        newsFont = letters4x5;
+  var drawStr = str.toUpperCase();
+  bool isBigFontLetter(int codeUnit) =>
+      codeUnit >= 'A'.codeUnitAt(0) && codeUnit <= 'Z'.codeUnitAt(0);
+  int bigFontWidth(String value) {
+    var width = -1;
+    for (final codeUnit in value.codeUnits) {
+      if (isBigFontLetter(codeUnit)) {
+        width += 6;
+      } else if (codeUnit == "'".codeUnitAt(0)) {
+        width += 4;
       } else {
-        width = newsFontTextWidth(str, letters3x5);
-        newsFont = letters3x5;
+        width += 3;
       }
     }
-    if (width > 78) {
-      str = fitNewsTextToWidth(str, newsFont, 78);
-      width = newsFontTextWidth(str, newsFont);
-    }
+    return width;
   }
 
-  int x = max(0, 39 - width ~/ 2);
+  bool bigFontSupports(String value) => value.codeUnits.every(
+    (codeUnit) =>
+        isBigFontLetter(codeUnit) ||
+        codeUnit == "'".codeUnitAt(0) ||
+        codeUnit == ' '.codeUnitAt(0),
+  );
 
-  if (useBigFont == true) {
-    for (s = 0; s < str.length; s++) {
-      if (isLetter(str[s]) || str[s] == '\'') {
-        int p;
-        if (isLetter(str[s])) {
-          p = str[s].codePoint - 'A'.codePoint;
-        } else {
-          p = 26;
-        }
-        int lim = 6;
-        if (str[s] == '\'') lim = 4;
-        if (s == str.length - 1) lim--;
+  final bigWidth = bigFontWidth(drawStr);
+  final canUseBigFont =
+      useBigFont == true &&
+      bigFontSupports(drawStr) &&
+      bigWidth <= 78 &&
+      (maxHeight == null || maxHeight >= 7);
+  if (canUseBigFont) {
+    var x = max(0, 39 - bigWidth ~/ 2);
+    for (int s = 0; s < drawStr.length; s++) {
+      final codeUnit = drawStr.codeUnitAt(s);
+      if (isBigFontLetter(codeUnit) || codeUnit == "'".codeUnitAt(0)) {
+        final int p = isBigFontLetter(codeUnit)
+            ? codeUnit - 'A'.codeUnitAt(0)
+            : 26;
+        var lim = codeUnit == "'".codeUnitAt(0) ? 4 : 6;
+        if (s == drawStr.length - 1) lim--;
         for (int x2 = 0; x2 < lim; x2++) {
           for (int y2 = 0; y2 < 7; y2++) {
             move(y + y2, x + x2);
@@ -1072,12 +1066,47 @@ void displayCenteredNewsFont(
         x += 3;
       }
     }
-  } else {
-    // Keep long localized headlines readable within the 80-column console.
-    setColor(black, background: ns.publication.backgroundColor);
-    move(y, x);
-    printNewsText(str, newsFont!);
+    return 7;
   }
+
+  // Keep localized headlines readable within the 80-column console. Try the
+  // regular block font, condensed 4-column variants, and finally the 3x3
+  // fallback before clipping an extreme headline.
+  final accentRows =
+      newsFontTextHeight(drawStr, letters5x5) - letters5x5['A']!.length;
+  final candidates = [
+    letters5x5,
+    letters5x4,
+    letters4x5,
+    letters4x4,
+    letters3x5,
+    letters3x4,
+    letters3x3,
+  ];
+  Map<String, List<List<int>>>? newsFont;
+  var width = -1;
+  for (final candidate in candidates) {
+    final candidateHeight = candidate['A']!.length + accentRows;
+    if (maxHeight != null && candidateHeight > maxHeight) continue;
+    final candidateWidth = newsFontTextWidth(drawStr, candidate);
+    if (candidateWidth <= 78) {
+      newsFont = candidate;
+      width = candidateWidth;
+      break;
+    }
+  }
+  if (newsFont == null) {
+    newsFont = letters3x3;
+    drawStr = fitNewsTextToWidth(drawStr, newsFont, 78);
+    width = newsFontTextWidth(drawStr, newsFont);
+  }
+
+  final x = max(0, 39 - width ~/ 2);
+  final height = newsFontTextHeight(drawStr, newsFont);
+  setColor(black, background: ns.publication.backgroundColor);
+  move(y, x);
+  printNewsText(drawStr, newsFont);
+  return height;
 }
 
 void displayCenteredSmallNews(String str, int y, NewsStory ns) {

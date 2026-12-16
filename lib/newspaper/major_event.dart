@@ -679,10 +679,10 @@ MajorEventContent generateMajorEventContent(
             "the prostitute hollering like a cowboy astride the judge",
           ].random,
         );
-        String prostituteLabel = LcsI18n.tr("prostitute");
+        String prostituteLabel = LcsI18n.tr("a prostitute");
         if (noProfanity &&
             ns.publicationAlignment != DeepAlignment.eliteLiberal) {
-          prostituteLabel = LcsI18n.tr("[civil servant]");
+          prostituteLabel = LcsI18n.tr("a [civil servant]");
         }
         String whatTheJudgeOffered = LcsI18n.tr(
           [
@@ -695,7 +695,7 @@ MajorEventContent generateMajorEventContent(
         return MajorEventContent(
           headline: "IN CONTEMPT",
           storyText: LcsI18n.processString(
-            "{city} - Conservative federal judge {judge} has resigned in disgrace after being caught with a {prostituteLabel}.&r  {judgeLast}, who once {judgeDid}, was found with {prostitute} last week in a hotel during a police sting operation.  According to sources familiar with the particulars, when police broke into the hotel room they saw {whatPoliceSaw}.  {judgeLast} reportedly offered {whatTheJudgeOffered} in exchange for their silence.&r  {judgeLast} could not be reached for comment, although an aide stated that the judge would be going on a Bible retreat for a few weeks to \"Make things right with the Almighty Father.\"&r",
+            "{city} - Conservative federal judge {judge} has resigned in disgrace after being caught with {prostituteLabel}.&r  {judgeLast}, who once {judgeDid}, was found with {prostitute} last week in a hotel during a police sting operation.  According to sources familiar with the particulars, when police broke into the hotel room they saw {whatPoliceSaw}.  {judgeLast} reportedly offered {whatTheJudgeOffered} in exchange for their silence.&r  {judgeLast} could not be reached for comment, although an aide stated that the judge would be going on a Bible retreat for a few weeks to \"Make things right with the Almighty Father.\"&r",
             {
               "city": randomCityName(),
               "judge": judge.firstLast,

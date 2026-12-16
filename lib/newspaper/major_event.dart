@@ -1388,7 +1388,10 @@ MajorEventContent generateMajorEventContent(
                         "name": firstName(Gender.female),
                       })
                     : LcsI18n.processString("{pronoun} goldfish", {
-                        "pronoun": LcsI18n.tr(gender.hisHer),
+                        "pronoun": LcsI18n.translatePronoun(
+                          gender.hisHer,
+                          role: PronounRole.possessive,
+                        ),
                       }),
               1 =>
                 firstPerson ? LcsI18n.tr("baby grands") : LcsI18n.tr("a piano"),
@@ -1398,7 +1401,10 @@ MajorEventContent generateMajorEventContent(
                 firstPerson
                     ? LcsI18n.tr("my ringa-ding-dingle")
                     : LcsI18n.processString("{pronoun} cellphone", {
-                        "pronoun": LcsI18n.tr(gender.hisHer),
+                        "pronoun": LcsI18n.translatePronoun(
+                          gender.hisHer,
+                          role: PronounRole.possessive,
+                        ),
                       }),
               4 =>
                 firstPerson
@@ -1425,13 +1431,19 @@ MajorEventContent generateMajorEventContent(
                         "name": firstName(Gender.female),
                       })
                     : LcsI18n.processString("{pronoun} anime waifu", {
-                        "pronoun": LcsI18n.tr(gender.hisHer),
+                        "pronoun": LcsI18n.translatePronoun(
+                          gender.hisHer,
+                          role: PronounRole.possessive,
+                        ),
                       }),
               9 =>
                 firstPerson
                     ? LcsI18n.tr("big fluffy ears and a tail")
                     : LcsI18n.processString("{pronoun} fursona", {
-                        "pronoun": LcsI18n.tr(gender.hisHer),
+                        "pronoun": LcsI18n.translatePronoun(
+                          gender.hisHer,
+                          role: PronounRole.possessive,
+                        ),
                       }),
               _ =>
                 firstPerson
@@ -1442,14 +1454,17 @@ MajorEventContent generateMajorEventContent(
             FullName activist = generateFullName(Gender.whiteMalePatriarch);
             return MajorEventContent(
               headline: "WHAT THE LOVE",
-              storyText: LcsI18n.processString(
+              storyText: LcsI18n.processStringGendered(
                 "{city} - A local wedding venue has conducted a so-called \"wedding\" between a {person} and {partner}.  The {person}, {primaryPartner}, was escorted down the aisle by {pronoun} spiritual guru, {spiritualGuide}.&r  \"I'm so happy to be here today,\" said {primaryPartner}.  \"I've been waiting for this day for so long.  I'm so glad to be able to share my love of {firstPersonPartner}.\"&r  Others haven't been so celebratory.  \"When we said the LGBTQ agenda was undermining the sanctity of marriage and the moral fabric of this country, this is exactly what we were talking about,\" said {activist}, a local activist who is clearly not a fan of the LGBTQ agenda.  \"I said it, didn't I? I said we were going to see somebody try to marry {partner}.  I literally said exactly that.\"&r  At press time, {spiritualGuideLast}, {activistLast}, and {primaryPartnerLast} were all seen making out in the parking lot, leading to some confusion in our press room about what the relationship between these people is and why we're reporting on any of this.&r",
                 {
                   "city": randomCityName(),
                   "person": LcsI18n.tr(gender.manWoman),
                   "partner": inappropriatePartner(),
                   "primaryPartner": primaryPartner.firstLast,
-                  "pronoun": LcsI18n.tr(gender.hisHer),
+                  "pronoun": LcsI18n.translatePronoun(
+                    gender.hisHer,
+                    role: PronounRole.determiner,
+                  ),
                   "spiritualGuide": spiritualGuide.firstLast,
                   "firstPersonPartner": inappropriatePartner(firstPerson: true),
                   "activist": activist.firstLast,
@@ -1457,6 +1472,7 @@ MajorEventContent generateMajorEventContent(
                   "activistLast": activist.last,
                   "primaryPartnerLast": primaryPartner.last,
                 },
+                gender: gender,
               ),
             );
           default:

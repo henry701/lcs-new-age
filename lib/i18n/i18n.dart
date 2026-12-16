@@ -19,7 +19,7 @@ class LcsI18nException implements Exception {
   String toString() => 'LcsI18nException: $message';
 }
 
-enum PronounRole { subject, object, possessive }
+enum PronounRole { subject, object, possessive, determiner }
 
 /// Central translation interface for LCS New Age
 ///
@@ -54,6 +54,11 @@ class LcsI18n {
     'himself',
     'herself',
     'themselves',
+  };
+  static const Map<String, String> _possessiveDeterminerKeys = {
+    'his': 'his (determiner)',
+    'her': 'her (determiner)',
+    'their': 'their (determiner)',
   };
 
   static String _localeScopedKey(String locale, String englishText) =>
@@ -335,6 +340,7 @@ class LcsI18n {
 
     final key = switch (role) {
       PronounRole.possessive => '$pronoun (possessive)',
+      PronounRole.determiner => _possessiveDeterminerKeys[pronoun] ?? pronoun,
       PronounRole.subject || PronounRole.object => pronoun,
     };
     return translate(key);

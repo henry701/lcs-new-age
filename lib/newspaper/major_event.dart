@@ -2292,7 +2292,7 @@ MajorEventContent generateMajorEventContent(
 
         return MajorEventContent(
           headline: "JUSTICE AMOK",
-          storyText: LcsI18n.processString(
+          storyText: LcsI18n.processStringGendered(
             "{city} - The conviction of confessed serial killer {serialKiller} was overturned by a federal judge yesterday.  Judge {judge} of the notoriously liberal court of appeals here made the decision based on {judgePossessive} {judgeReason}, despite the confession of {serialKillerLast}, which even Judge {judgeLast} grants was not coerced in any way.&r  Ten years ago, {serialKillerLast} was convicted of the now-infamous {slayingName} slayings.  After an intensive manhunt, {serialKillerLast} was found with the murder weapon covered in the victims' blood.  {serialKillerLast} confessed and was sentenced to life, saying \"Thank you for saving me from myself.  If I were to be released, I would surely kill again.\"&r  A spokesperson for the district attorney has stated that the case will not be retried, due to the current economic doldrums that have left the state completely strapped for cash.&r",
             {
               "city": randomCityName(),
@@ -2307,6 +2307,7 @@ MajorEventContent generateMajorEventContent(
               "judgeLast": judge.last,
               "slayingName": lastName(),
             },
+            gender: serialKiller.gender,
           ),
         );
       case View.sweatshops:

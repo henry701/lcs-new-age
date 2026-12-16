@@ -1831,15 +1831,60 @@ void main() {
   });
 
   test('major newspaper satire keeps ironic voice and grammar', () {
+    final justiceValues = catalog.entries
+        .where(
+          (entry) => entry.key.startsWith(
+            '{city} - The conviction of confessed serial killer '
+            '{serialKiller}',
+          ),
+        )
+        .map((entry) => entry.value)
+        .toList();
+    expect(justiceValues, hasLength(4));
+    for (final value in justiceValues) {
+      expect(
+        value,
+        allOf(
+          contains('tribunal de apelações notoriamente liberal daqui'),
+          contains('crise econômica atual'),
+        ),
+      );
+    }
     expect(
-      catalog.values.singleWhere(
+      justiceValues.where(
         (value) => value.contains('assassino em série confesso'),
       ),
-      allOf(
-        contains('tribunal de apelações notoriamente liberal daqui'),
-        contains('Obrigado por me salvar de mim mesmo'),
-        contains('crise econômica atual'),
+      hasLength(2),
+    );
+    expect(
+      justiceValues.where(
+        (value) => value.contains('Obrigado por me salvar de mim mesmo'),
       ),
+      hasLength(2),
+    );
+    expect(
+      justiceValues.where(
+        (value) => value.contains('assassina em série confessa'),
+      ),
+      hasLength(1),
+    );
+    expect(
+      justiceValues.where(
+        (value) => value.contains('Obrigada por me salvar de mim mesma'),
+      ),
+      hasLength(1),
+    );
+    expect(
+      justiceValues.where(
+        (value) => value.contains('assassine em série confesse'),
+      ),
+      hasLength(1),
+    );
+    expect(
+      justiceValues.where(
+        (value) => value.contains('Obrigade por me salvar de mim mesme'),
+      ),
+      hasLength(1),
     );
     expect(
       catalog.values.singleWhere(

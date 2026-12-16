@@ -100,15 +100,34 @@ String localizedAboutLocation(Location location) {
 /// cannot fit the full Portuguese translation.
 String localizedEncounterCreatureName(Creature creature) {
   final localizedName = localizedCreatureName(creature);
+  final normalizedName = creature.name.trim().toLowerCase();
   final isGeneratedRole =
-      creature.name.trim().toLowerCase() ==
-      creature.type.name.trim().toLowerCase();
-  if (LcsI18n.currentLocale == 'pt_BR' &&
-      creature.type.id == CreatureTypeIds.officeWorker &&
-      isGeneratedRole) {
-    return LcsI18n.tr('Office Worker (compact encounter label)');
+      normalizedName == creature.type.name.trim().toLowerCase();
+  if (LcsI18n.currentLocale == 'pt_BR') {
+    if (creature.type.id == CreatureTypeIds.officeWorker && isGeneratedRole) {
+      return LcsI18n.tr('Office Worker (compact encounter label)');
+    }
+    if (creature.type.id == CreatureTypeIds.cop) {
+      if (isGeneratedRole) {
+        return LcsI18n.tr('Police Officer (compact encounter label)');
+      }
+      if (normalizedName == 'police negotiator') {
+        return LcsI18n.tr('Police Negotiator (compact encounter label)');
+      }
+    }
   }
   return localizedName;
+}
+
+/// Uses a compact outfit label only where the fixed-width encounter roster
+/// cannot fit the full Portuguese translation.
+String localizedEncounterClothingName(Clothing clothing) {
+  if (LcsI18n.currentLocale == 'pt_BR' &&
+      (clothing.typeName == 'CLOTHING_POLICEUNIFORM' ||
+          clothing.typeName == 'CLOTHING_POLICEARMOR')) {
+    return LcsI18n.tr('Police Uniform (compact encounter label)');
+  }
+  return LcsI18n.tr(clothing.shortName);
 }
 
 /// Lowercases a leading ordinary word while preserving leading acronyms.

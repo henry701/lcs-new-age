@@ -1203,7 +1203,7 @@ void printBasicEncounter() {
     mvaddstrFitted(
       y,
       20,
-      LcsI18n.tr(e.clothing.shortName),
+      localizedEncounterClothingName(e.clothing),
       16,
       noTranslate: true,
     );

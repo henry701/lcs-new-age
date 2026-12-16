@@ -124,25 +124,25 @@
     },
     {
       "file": "common_display/common_display.dart",
-      "line": 220,
+      "line": 239,
       "text": "$line $word",
       "reason": "Layout-only join of adjacent words while wrapping prose already localized by the caller."
     },
     {
       "file": "common_display/common_display.dart",
-      "line": 230,
+      "line": 249,
       "text": "Text requires ${lines.length} rows, limit is $maxLines",
       "reason": "Internal layout diagnostic; never rendered as player-facing prose."
     },
     {
       "file": "common_display/common_display.dart",
-      "line": 332,
+      "line": 351,
       "text": "Option requires $width columns, limit is ${console.width}",
       "reason": "Internal layout diagnostic; never rendered as player-facing prose."
     },
     {
       "file": "common_display/common_display.dart",
-      "line": 600,
+      "line": 619,
       "text": "$localizedHealth$armorSeparator$localizedArmor",
       "reason": "Layout-only join of health and armor strings already localized before rendering."
     },

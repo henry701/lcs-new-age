@@ -75,6 +75,7 @@ Future<void> tryToPurgeSupremeCourt() async {
       );
     }
 
+    eraseLine(24);
     mvaddstr(24, 0, "Press 'C' to watch the ratification process unfold.");
 
     while (await getKey() != Key.c) {}
@@ -94,6 +95,7 @@ Future<void> tryToPurgeSupremeCourt() async {
   }
 
   if (canSeeThings) {
+    eraseLine(24);
     mvaddstr(24, 0, "Press any key to reflect on what has happened.");
 
     await getKey();
@@ -149,6 +151,7 @@ Future<void> tryToPassTermLimits() async {
     );
     mvaddstr(7, 0, "ratification of this amendment.");
 
+    eraseLine(24);
     mvaddstr(24, 0, "Press 'C' to watch the ratification process unfold.");
 
     while (await getKey() != Key.c) {}
@@ -161,6 +164,7 @@ Future<void> tryToPassTermLimits() async {
     politics.termLimitsPassed = true;
     politics.laws[Law.elections] = DeepAlignment.eliteLiberal;
     if (canSeeThings) {
+      eraseLine(24);
       mvaddstr(
         24,
         0,
@@ -173,6 +177,7 @@ Future<void> tryToPassTermLimits() async {
     await senateElections(2);
     await houseElections();
   } else if (canSeeThings) {
+    eraseLine(24);
     mvaddstr(24, 0, "Press any key to reflect on what has happened.");
 
     await getKey();
@@ -253,6 +258,7 @@ Future<void> tryToRepealConstitution() async {
     mvaddstr(20, 0, "He will be the only one listening.");
     mvaddstr(22, 5, "Have a nice day.");
 
+    eraseLine(24);
     mvaddstr(24, 0, "Press 'C' to watch the ratification process unfold.");
 
     while (await getKey() != Key.c) {}
@@ -260,6 +266,7 @@ Future<void> tryToRepealConstitution() async {
 
   if (await ratifyConstitutionalAmendment(DeepAlignment.archConservative)) {
     if (canSeeThings) {
+      eraseLine(24);
       mvaddstr(
         24,
         0,
@@ -374,6 +381,7 @@ Future<void> tryToRepealConstitution() async {
     endGame();
   } else {
     if (canSeeThings) {
+      eraseLine(24);
       mvaddstr(
         24,
         0,
@@ -417,6 +425,7 @@ Future<bool> ratifyConstitutionalAmendment(
     if (canSeeThings) {
       mvaddstr(0, 62, "House");
       mvaddstr(0, 70, "Senate");
+      eraseLine(24);
       mvaddstr(
         24,
         0,
@@ -550,6 +559,7 @@ Future<bool> ratifyConstitutionalAmendment(
         addstr(states[s].name);
       }
 
+      eraseLine(24);
       mvaddstr(
         24,
         0,
@@ -626,6 +636,7 @@ Future<bool> ratifyConstitutionalAmendment(
 
   if (canSeeThings) {
     setColor(white);
+    eraseLine(23);
     move(23, 0);
     if (ratified) {
       addstr("AMENDMENT ADOPTED.");

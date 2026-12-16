@@ -9697,3 +9697,35 @@ reached. Captures and source hashes are under
   (`lcsna-f95` clean); Dylan Bump sentence 15→14. Finance: net +US$1166, cash
   US$7648, net assets US$8721. Pautas **82.35%**, approval **98.99%**.
   Pinned export: `…05_43_21-850.json`.
+
+### Campaign 7524786 continued — January–May 2074 closings; more pt_BR fixes
+
+- January through April on builds `8b025a3a`, `ac75d1f2`, `077140ca`,
+  `bb38c66e` and `7116c660` remained safe Site22 rest/Guardian writing with
+  14 writers, while the campaign stayed at **6 eliteLiberal / 15 liberal / 4
+  moderate** laws and Congress bills kept being vetoed. Non-veto period
+  outcomes: January 1 (all 3 bills vetoed, Amendment XXVIII rejected 29–21,
+  finance +US$1166, cash US$7648); February 1 (3 bills vetoed, Amendment XXVIII
+  rejected 32–18, Dylan Bump escaped prison — export shows him alive/free at
+  Site21/Site22 with heat; finance +US$1181, cash US$8829); March 1 (one bill
+  vetoed, convention 26–24, finance +US$1083, cash US$9912); April 1 (one bill
+  vetoed, convention 28–22, finance +US$1209, cash US$11121); May 1 (two bills
+  vetoed, convention 27–23, finance +US$1142, cash US$12263). All have clean
+  `lcsna-f95` prompt rows and no Supreme Court screen (`month != 6`).
+- New pt_BR/gameplay findings fixed in this span: `lcsna-njo` (wedding article
+  `entre mulher` / `de ela guia espiritual`, `fedcc758`/build `ac75d1f2`);
+  `lcsna-7w8` (`EM DESACATO` `com prostituta` / broken segregation quote,
+  `085ce10e`/build `077140ca`); `lcsna-b2i` (prison escape scene repeated and
+  hid escape notice, `19f0e62e`/build `bb38c66e`); `lcsna-2yf` (immigration
+  article `precisamos de para reprimir` / `continuem aumento das taxas`,
+  `70957b18`); `lcsna-2is` (AM radio `sindicado` and gendered show titles,
+  `9efc41ae`); `lcsna-xt1` (month capitalization in date header, `09bad42b`).
+  The last three merged into build `7116c660` (1068 tests). All await natural
+  in-game re-verification except as noted in tickets. Prior pending checks:
+  `lcsna-kuh`, `lcsna-8ss`, `lcsna-ca9`, `lcsna-0ez`, `lcsna-d0j`; and
+  `lcsna-6bs`/`lcsna-88v` await the June 1, 2074 Supreme Court closing.
+- April–May events included `FINALMENTE CAPTURADO` dropping immigration
+  96.99→67.90, `SITE SECRETO` raising torture 68.78→77.52, and `AM IMPLOSION`
+  raising amRadio to 91.99. By 01/05/2074: pautas 83.63%, approval 100.00%,
+  US$12,263, 15 Site22 inventory items, 37 sleepers promoting liberalism.
+  Pinned post-closing export: `…06_49_54-200.json`.

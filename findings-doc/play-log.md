@@ -9474,3 +9474,38 @@ reached. Captures and source hashes are under
   The Dylan Bump monthly prison scene did not fire this closing, so
   `lcsna-9gu` remains pending live replay. Evidence under
   `evidence/2026-12-15-4dcf2169/`.
+
+### Campaign 7524786 continued — 1º/abr–1º/mai/2073
+
+- After the April 1 convention rejection, subsequent sessions on builds
+  `a36d9610`/`d2e8912c` focused on recovering weak pautas (intelligence,
+  military, prisons, LGBT, police, radio/cable) through low-risk actions:
+  Intelligence HQ and base graffiti by Zeke, who was killed by a soldier at
+  Army Base Akin on 12→13/04 (martyr story lifted military +14.71 and
+  approval); Apoio 2 was formed after his death; Romi Butterman died during a
+  McCain Prison graffiti raid on 14→15/04; survivors recovered and continued
+  safe local media graffiti.
+- Fixes verified in this span: `lcsna-jbp` (`SUPREMA`/`CORTE` agenda heading,
+  `dbd54b1b`), `lcsna-i2o` (`Equip. de Laboratório` complete map footer,
+  `23399c55`), `lcsna-99y` (planned-activity messages wrap, `fc93d4f7`),
+  `lcsna-8x0` (`vai parar de ensinar Artes Liberais`, `4dcf2169`),
+  `lcsna-rue` (`Apoio 2 pagou US$ 400...` travel currency, `d2e8912c`).
+  `lcsna-f95` (rejected-amendment row 24 cleared) and `lcsna-9gu` (Dylan Bump
+  monthly prison line complete with `(+20 juice)`) were verified live at the
+  May 1 closing on `d2e8912c`. Only `lcsna-0ez` (long conversation header wrap)
+  and `lcsna-d0j` (healthy sleeper at university hospital) remain pending
+  natural live re-encounter, though both fixes are merged and tested.
+- May 1, 2073 closing on build `d2e8912c`: selected by visible text
+  `D - Arquivos corporativos secretos` (sweatshops +14.34, ceoSalary +2.79;
+  headline `CORPORATE CORRUPTION EXPOSED`, Agnes Downing). Congress passed
+  police misconduct (`policeReform moderate→liberal`, laws 15 liberal / 10
+  moderate); privacy and defense-industry bills died. Vice-President Quincey
+  resisted cabinet change (Executive remained 3/4 elite). The National
+  Convention again proposed Amendment XXVIII; states voted 32 Yea / 18 Nay —
+  rejected (34 needed), `termLimitsPassed=false`, no elections/Court changes.
+  Pautas rose 84.21→85.27%, approval 97.88%, funds US$977, net assets
+  US$3350. Site36 remaining loot: 1 AM memo, 1 cable-news memo, 1 elder-abuse
+  proof; protection 80, corporate offense 9, rural 0. Final checkpoint export:
+  `…23_04_44-945.json` (01/05, US$977, 15 liberal/10 moderate, 42 infiltrated,
+  Apoio 2 and Esther recovered, Faye heat 8@Site47, 0 pending sessions).
+  Evidence under `evidence/2026-12-15-d2e8912c/`.

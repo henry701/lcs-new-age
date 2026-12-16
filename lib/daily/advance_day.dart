@@ -183,7 +183,7 @@ Future<void> _advanceSquads() async {
             "{squad} paid {price} to travel to {site}.",
             params: {
               "squad": localizedSquadName(s.name),
-              "price": price,
+              "price": LcsI18n.currencyAmount(price),
               "site": site.getName(),
             },
           );
@@ -1214,3 +1214,6 @@ Future<void> _doRent() async {
     }
   }
 }
+
+@visibleForTesting
+Future<void> advanceSquadsForTesting() => _advanceSquads();

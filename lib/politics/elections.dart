@@ -201,6 +201,7 @@ Future<void> presidentialElection() async {
     }
 
     if (!disbanding) {
+      eraseLine(8);
       mvaddstrc(8, 0, lightGray, "Press any key to watch the election unfold.");
 
       checkKey();
@@ -383,6 +384,7 @@ Future<void> ballotMeasures() async {
   }
 
   if (canSeeThings) {
+    eraseLine(23);
     mvaddstrc(23, 0, lightGray, "Press any key to watch the elections unfold.");
     checkKey();
     await getKey();
@@ -460,6 +462,7 @@ Future<void> ballotMeasures() async {
   }
 
   if (canSeeThings) {
+    eraseLine(23);
     mvaddstrc(
       23,
       0,
@@ -508,6 +511,7 @@ Future<void> senateElections(int senmod) async {
   }
 
   if (canSeeThings) {
+    eraseLine(23);
     mvaddstrc(23, 0, lightGray, "Press any key to watch the elections unfold.");
     checkKey();
     await getKey();
@@ -605,6 +609,7 @@ Future<void> houseElections() async {
   }
 
   if (canSeeThings) {
+    eraseLine(23);
     mvaddstrc(23, 0, lightGray, "Press any key to watch the elections unfold.");
     checkKey();
     await getKey();

@@ -299,6 +299,13 @@ void printReviewBaseAssignPrompt() {
   );
 }
 
+void _addDaysLabel(int days) {
+  addstr(
+    "{days} Day{s}",
+    params: {"days": days.toString(), "s": days == 1 ? "" : "s"},
+  );
+}
+
 Future<void> reviewMode(ReviewMode mode) async {
   List<Creature> temppool = [];
   Creature? swap;
@@ -451,13 +458,7 @@ Future<void> reviewMode(ReviewMode mode) async {
           }
         case ReviewMode.hostages:
           setColor(purple);
-          addstr(tempp.daysSinceJoined.toString());
-          addstr(" ");
-          if (tempp.daysSinceJoined > 1) {
-            addstr("Days");
-          } else {
-            addstr("Day");
-          }
+          _addDaysLabel(tempp.daysSinceJoined);
         case ReviewMode.justice:
           if (tempp.site?.type == SiteType.prison) {
             if (tempp.deathPenalty && tempp.sentence != 0) {
@@ -495,25 +496,11 @@ Future<void> reviewMode(ReviewMode mode) async {
           addstr(tempp.type.name);
         case ReviewMode.dead:
           setColor(purple);
-          addstr(tempp.daysSinceDeath.toString());
-          addstr(" ");
-          if (tempp.daysSinceDeath > 1) {
-            addstr("Days");
-          } else {
-            addstr("Day");
-          }
+          _addDaysLabel(tempp.daysSinceDeath);
         case ReviewMode.away:
           setColor(lightBlue);
           if (tempp.hidingDaysLeft != -1) {
-            addstr(
-              "{days} ",
-              params: {"days": tempp.vacationDaysLeft + tempp.hidingDaysLeft},
-            );
-            if (tempp.vacationDaysLeft + tempp.hidingDaysLeft > 1) {
-              addstr("Days");
-            } else {
-              addstr("Day");
-            }
+            _addDaysLabel(tempp.vacationDaysLeft + tempp.hidingDaysLeft);
           } else {
             addstr("<No Contact>");
           }

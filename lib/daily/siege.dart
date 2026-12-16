@@ -542,10 +542,10 @@ Future<void> siegeCheck() async {
           red,
           "You have been found redundant and will now be terminated.",
         );
-        mvaddstrc(
+        setColor(red);
+        addparagraph(
           console.y + 1,
           1,
-          red,
           "Corporate mercenaries are moving to liquidate the {location}.",
           params: {"location": l.getName()},
         );

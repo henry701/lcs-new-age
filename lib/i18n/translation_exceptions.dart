@@ -39,6 +39,8 @@ const Set<String> structuralTranslationKeys = {
   '-{amount}',
   '(+{amount})',
   '(-{amount})',
+  // Time digits and period are localized/rendered before insertion.
+  '{hour}:{tens}{ones} {period}',
   // Compact health values are composed from numeric placeholders at runtime.
   '{current}/{max}',
   '~{current}/{max}',

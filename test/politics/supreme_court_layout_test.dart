@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lcs_new_age/engine/console.dart';
 import 'package:lcs_new_age/engine/engine.dart';
@@ -188,6 +190,209 @@ void main() {
       expect(_leftColumnLine(precedentRow), isNot(contains('…')));
       expect(_leftColumnLine(precedentRow + 1), isNot(contains('…')));
       _expectVoteColumns(caseRow, '4', '6');
+    },
+  );
+
+  test(
+    'pt_BR torture precedent composes the complete Farnsworth sentence without clipping',
+    () {
+      const precedent = 'allow torture in interrogations';
+      const caseRow = 2;
+      const precedentRow = caseRow + 1;
+
+      erase();
+      move(caseRow, 0);
+      addstr(
+        '{name1} {versus} {name2}',
+        params: {
+          'name1': 'Farnsworth',
+          'versus': 'v.',
+          'name2': 'United States',
+        },
+      );
+      _drawVoteLabels(caseRow, '5', '4');
+      renderSupremeCourtPrecedent(precedentRow, precedent, red);
+
+      expect(
+        fitSupremeCourtPrecedent(precedent),
+        equals('permitir tortura em interrogatórios'),
+      );
+      final rendered = _renderedPrecedent(precedentRow);
+      expect(
+        rendered,
+        equals('Um novo precedente seria permitir tortura em interrogatórios.'),
+      );
+      expect(rendered, isNot(contains('seria permitem')));
+      expect(rendered, isNot(contains('…')));
+      expect(rendered, isNot(contains('...')));
+      expect(
+        _consoleLine(caseRow).trimRight(),
+        startsWith('Farnsworth v. United States'),
+      );
+      expect(CONSOLE_WIDTH, equals(80));
+      expect(_consoleLine(precedentRow).length, equals(CONSOLE_WIDTH));
+      expect(_consoleLine(precedentRow + 1).length, equals(CONSOLE_WIDTH));
+      expect(
+        strLenX(_leftColumnLine(precedentRow)),
+        lessThanOrEqualTo(supremeCourtLeftColumnWidth),
+      );
+      expect(
+        strLenX(_leftColumnLine(precedentRow + 1)),
+        lessThanOrEqualTo(supremeCourtLeftColumnWidth),
+      );
+      expect(
+        strLenX(_consoleLine(precedentRow)),
+        lessThanOrEqualTo(console.width),
+      );
+      _expectVoteColumns(caseRow, '5', '4');
+      expect(LcsI18n.getMissingTranslations(), isEmpty);
+    },
+  );
+
+  test(
+    'every pt_BR Supreme Court precedent composes as an infinitive without clipping',
+    () {
+      final source = File('lib/politics/supreme_court.dart').readAsStringSync();
+      final precedents = RegExp(
+        r'precedent = "([^"]+)";',
+      ).allMatches(source).map((match) => match.group(1)!).toList();
+
+      expect(precedents, isNotEmpty);
+      expect(precedents.length, equals(precedents.toSet().length));
+      expect(
+        precedents,
+        containsAll([
+          'allow torture in interrogations',
+          'ban torture in interrogations',
+        ]),
+      );
+      expect(CONSOLE_WIDTH, equals(80));
+
+      const prefix = 'Um novo precedente seria ';
+      expect(
+        LcsI18n.processString('A new precedent would ', null),
+        equals(prefix),
+      );
+      final infinitive = RegExp(r'^[a-zà-ÿ]+(?:ar|er|ir)(?:\s|$)');
+      final conjugated = RegExp(
+        r'seria (?:permitem|proíbem|desequilibram|apoiam|exigem|Garantia)\b',
+      );
+      const caseRow = 2;
+      const precedentRow = caseRow + 1;
+
+      for (final precedent in precedents) {
+        erase();
+        _drawVoteLabels(caseRow, '4', '6');
+        renderSupremeCourtPrecedent(precedentRow, precedent, lightGreen);
+
+        final translated = fitSupremeCourtPrecedent(precedent);
+        final rendered = _renderedPrecedent(precedentRow);
+        expect(
+          infinitive.hasMatch(translated),
+          isTrue,
+          reason: '$precedent must compose after "seria": $translated',
+        );
+        expect(
+          conjugated.hasMatch(rendered),
+          isFalse,
+          reason: '$precedent composed with a conjugated verb: $rendered',
+        );
+        expect(rendered, equals('$prefix$translated.'), reason: precedent);
+        expect(rendered, isNot(contains('…')), reason: precedent);
+        expect(rendered, isNot(contains('...')), reason: precedent);
+        expect(
+          wrapSupremeCourtPrecedent(precedent).length,
+          lessThanOrEqualTo(maxSupremeCourtPrecedentLines),
+          reason: precedent,
+        );
+        expect(
+          strLenX(_leftColumnLine(precedentRow)),
+          lessThanOrEqualTo(supremeCourtLeftColumnWidth),
+          reason: precedent,
+        );
+        expect(
+          strLenX(_leftColumnLine(precedentRow + 1)),
+          lessThanOrEqualTo(supremeCourtLeftColumnWidth),
+          reason: precedent,
+        );
+        expect(
+          _consoleLine(precedentRow).length,
+          equals(CONSOLE_WIDTH),
+          reason: precedent,
+        );
+        expect(
+          _consoleLine(precedentRow + 1).length,
+          equals(CONSOLE_WIDTH),
+          reason: precedent,
+        );
+        expect(
+          strLenX(_consoleLine(precedentRow)),
+          lessThanOrEqualTo(console.width),
+          reason: precedent,
+        );
+        _expectVoteColumns(caseRow, '4', '6');
+      }
+      expect(LcsI18n.getMissingTranslations(), isEmpty);
+    },
+  );
+
+  test(
+    'every en_US Supreme Court precedent composes grammatically without clipping',
+    () async {
+      LcsI18n.reset();
+      erase();
+      await LcsI18n.initialize('en_US');
+
+      final source = File('lib/politics/supreme_court.dart').readAsStringSync();
+      final precedents = RegExp(
+        r'precedent = "([^"]+)";',
+      ).allMatches(source).map((match) => match.group(1)!).toList();
+
+      expect(precedents, isNotEmpty);
+      expect(CONSOLE_WIDTH, equals(80));
+      const caseRow = 2;
+      const precedentRow = caseRow + 1;
+
+      for (final precedent in precedents) {
+        erase();
+        _drawVoteLabels(caseRow, '4', '6');
+        renderSupremeCourtPrecedent(precedentRow, precedent, lightGreen);
+
+        final rendered = _renderedPrecedent(precedentRow);
+        expect(
+          rendered,
+          equals('A new precedent would $precedent.'),
+          reason: precedent,
+        );
+        expect(rendered, isNot(contains('…')), reason: precedent);
+        expect(rendered, isNot(contains('...')), reason: precedent);
+        expect(
+          wrapSupremeCourtPrecedent(precedent).length,
+          lessThanOrEqualTo(maxSupremeCourtPrecedentLines),
+          reason: precedent,
+        );
+        expect(
+          strLenX(_leftColumnLine(precedentRow)),
+          lessThanOrEqualTo(supremeCourtLeftColumnWidth),
+          reason: precedent,
+        );
+        expect(
+          strLenX(_leftColumnLine(precedentRow + 1)),
+          lessThanOrEqualTo(supremeCourtLeftColumnWidth),
+          reason: precedent,
+        );
+        expect(
+          _consoleLine(precedentRow).length,
+          equals(CONSOLE_WIDTH),
+          reason: precedent,
+        );
+        expect(
+          _consoleLine(precedentRow + 1).length,
+          equals(CONSOLE_WIDTH),
+          reason: precedent,
+        );
+        _expectVoteColumns(caseRow, '4', '6');
+      }
     },
   );
 }

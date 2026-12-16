@@ -11,6 +11,7 @@ import 'package:lcs_new_age/location/location_type.dart';
 import 'package:lcs_new_age/location/siege.dart';
 import 'package:lcs_new_age/politics/alignment.dart';
 import 'package:lcs_new_age/title_screen/world.dart';
+import 'package:lcs_new_age/utils/colors.dart';
 
 import '../test_support.dart';
 
@@ -165,6 +166,69 @@ void main() {
       ),
       'Quase todos na América foram tocados pelas palavras de Ricardo Mathers.',
     );
+  });
+
+  test('Portuguese corporate raid threat uses lethal wording and article', () {
+    const redundant =
+        'You have been found redundant and will now be terminated.';
+    const mercenaries =
+        'Corporate mercenaries are moving to liquidate the {location}.';
+
+    final warning = LcsI18n.tr(redundant);
+    expect(warning, 'Você foi considerado redundante e agora será eliminado.');
+    expect(warning, isNot(contains('demitido')));
+    expect(warning, isNot(contains('terminated')));
+    expect(warning, isNot(contains('found redundant')));
+
+    for (final location in [
+      'Siderúrgica Esquecida',
+      'Acampamento sem-teto',
+      'Casa Branca',
+    ]) {
+      final rendered = LcsI18n.processString(mercenaries, {
+        'location': location,
+      });
+      expect(
+        rendered,
+        'Mercenários corporativos estão se movendo para liquidar o local '
+        '$location.',
+      );
+      expect(rendered, isNot(contains('liquidar $location')));
+      expect(rendered, isNot(contains('Corporate')));
+      expect(rendered, isNot(contains('liquidate')));
+    }
+
+    final source = File('lib/daily/siege.dart').readAsStringSync();
+    expect(
+      RegExp(
+        r'addparagraph\(\s*console\.y \+ 1,\s*1,\s*'
+        r'"Corporate mercenaries are moving to liquidate the \{location\}\.",\s*'
+        r'params: \{"location": l\.getName\(\)\},',
+      ).hasMatch(source),
+      isTrue,
+    );
+
+    erase();
+    mvaddstrc(14, 1, red, redundant);
+    addparagraph(
+      console.y + 1,
+      1,
+      mercenaries,
+      params: {'location': 'Siderúrgica Esquecida'},
+    );
+    final body = List.generate(
+      4,
+      (offset) => _consoleLine(14 + offset),
+    ).join(' ').replaceAll(RegExp(r'\s+'), ' ').trim();
+    expect(
+      body,
+      'Você foi considerado redundante e agora será eliminado. '
+      'Mercenários corporativos estão se movendo para liquidar o local '
+      'Siderúrgica Esquecida.',
+    );
+    for (var y = 14; y < 18; y++) {
+      expect(_consoleLine(y).length, lessThanOrEqualTo(console.width));
+    }
   });
 
   test('Portuguese rare siege and interview templates stay localized', () {

@@ -1220,13 +1220,93 @@ Future<bool> doYouComeHereOften(Creature a, Creature tk) async {
   return false;
 }
 
+const List<String> churchNameFirstWords = [
+  "Holy",
+  "Sacred",
+  "Abiding",
+  "Faithful",
+  "Eternal",
+];
+
+const List<String> churchNameSecondWords = [
+  "Cross",
+  "Hope",
+  "Flame",
+  "Family",
+  "Refuge",
+];
+
+const List<String> churchNameThirdWords = [
+  "Church",
+  "Church",
+  "Cathedral",
+  "Temple",
+  "Chapel",
+];
+
+const Set<String> _churchNameMasculineSecondWords = {"Refuge"};
+
+const Map<String, String> _churchNameThirdCatalogKeys = {
+  "Church": "Church (church name, feminine)",
+  "Cathedral": "Cathedral (church name, feminine)",
+  "Temple": "Temple (church name, masculine)",
+  "Chapel": "Chapel (church name, feminine)",
+};
+
+const Map<String, String> _churchNameSecondCatalogKeys = {
+  "Cross": "Cross (church name, feminine)",
+  "Hope": "Hope (church name, feminine)",
+  "Flame": "Flame (church name, feminine)",
+  "Family": "Family (church name, feminine)",
+  "Refuge": "Refuge (church name, masculine)",
+};
+
+const Map<String, String> _churchNameFeminineFirstCatalogKeys = {
+  "Holy": "Holy (church name, feminine)",
+  "Sacred": "Sacred (church name, feminine)",
+  "Abiding": "Abiding (church name, feminine)",
+  "Faithful": "Faithful (church name, feminine)",
+  "Eternal": "Eternal (church name, feminine)",
+};
+
+const Map<String, String> _churchNameMasculineFirstCatalogKeys = {
+  "Holy": "Holy (church name, masculine)",
+  "Sacred": "Sacred (church name, masculine)",
+  "Abiding": "Abiding (church name, masculine)",
+  "Faithful": "Faithful (church name, masculine)",
+  "Eternal": "Eternal (church name, masculine)",
+};
+
+String composeChurchName(String first, String second, String third) {
+  final thirdCatalogKey = _churchNameThirdCatalogKeys[third];
+  if (thirdCatalogKey == null) {
+    throw ArgumentError.value(third, "third", "Unknown church name noun");
+  }
+  final secondCatalogKey = _churchNameSecondCatalogKeys[second];
+  if (secondCatalogKey == null) {
+    throw ArgumentError.value(second, "second", "Unknown church name noun");
+  }
+  final feminine = !_churchNameMasculineSecondWords.contains(second);
+  final firstCatalogKey = (feminine
+      ? _churchNameFeminineFirstCatalogKeys
+      : _churchNameMasculineFirstCatalogKeys)[first];
+  if (firstCatalogKey == null) {
+    throw ArgumentError.value(first, "first", "Unknown church name modifier");
+  }
+  return LcsI18n.processString(
+    "Generated church name: {first} {second} {third}",
+    {
+      "first": LcsI18n.tr(firstCatalogKey),
+      "second": LcsI18n.tr(secondCatalogKey),
+      "third": LcsI18n.tr(thirdCatalogKey),
+    },
+  );
+}
+
 String randomChurchName() {
-  String first = ["Holy", "Sacred", "Abiding", "Faithful", "Eternal"].random;
-  String second = ["Cross", "Hope", "Flame", "Family", "Refuge"].random;
-  String third = ["Church", "Church", "Cathedral", "Temple", "Chapel"].random;
-  return LcsI18n.processString("{first} {second} {third}", {
-    "first": LcsI18n.tr(first),
-    "second": LcsI18n.tr(second),
-    "third": LcsI18n.tr(third),
-  });
+  return composeChurchName(
+    churchNameFirstWords.random,
+    churchNameSecondWords.random,
+    churchNameThirdWords.random,
+  );
 }
